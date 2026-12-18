@@ -1,126 +1,555 @@
-<!DOCTYPE html>
-<html lang="en">
+
+<!doctype html>
+<html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#081426">
-<title>AI Trainer Hub</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090f1e">
+<title>GlobalAI Tech | AI Trainer Hub</title>
+
 <style>
-:root{--bg:#081426;--panel:#10213a;--panel2:#142945;--text:#edf4ff;--muted:#9db0ca;--blue:#42a5ff;--cyan:#5eead4;--line:#263d5c;--gold:#f6c85f;--danger:#ff8585}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#081426,#0b1930 55%,#081426);color:var(--text);font:15px/1.5 Arial,Helvetica,sans-serif}
-header{padding:22px 18px 18px;background:#0b1b31;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.wrap{max-width:980px;margin:auto;padding:0 16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#278bff,#5eead4);display:grid;place-items:center;color:#061326;font-weight:900;font-size:19px}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
-nav{display:flex;gap:8px;overflow:auto;padding-top:16px}nav button{white-space:nowrap;background:#132944;color:#cbdaf0;border:1px solid var(--line);border-radius:20px;padding:9px 14px;cursor:pointer}nav button.active{background:var(--blue);color:#061326;border-color:var(--blue);font-weight:bold}
-main{max-width:980px;margin:22px auto;padding:0 16px 100px}.hero{padding:24px;border:1px solid #29496d;border-radius:22px;background:radial-gradient(circle at 90% 5%,#174b76 0,transparent 38%),linear-gradient(135deg,#142d4b,#10213a);margin-bottom:18px}.eyebrow{color:var(--cyan);font-weight:bold;text-transform:uppercase;letter-spacing:1.2px;font-size:11px}.hero h2{font-size:clamp(25px,5vw,36px);line-height:1.15;margin:9px 0}.hero p{color:#c2d2e8;max-width:650px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary{background:var(--blue);color:#061326}.secondary{background:#1a3656;color:#e8f2ff;border:1px solid #355577}.section{display:none}.section.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:13px}.card h3{margin:0 0 7px;font-size:17px}.card p{color:var(--muted);margin:5px 0}.tag{display:inline-block;background:#18395a;color:#9ed1ff;border-radius:20px;padding:4px 9px;font-size:11px;margin:5px 4px 0 0}.muted{color:var(--muted)}.stars{color:var(--gold)}input,textarea,select{width:100%;padding:12px;border:1px solid #34506e;border-radius:10px;background:#09182b;color:var(--text);margin:6px 0 12px;font:inherit}textarea{min-height:100px;resize:vertical}label{font-size:13px;color:#c4d4e9}button:disabled{opacity:.5}.chatbox{height:310px;overflow:auto;background:#09182b;border:1px solid var(--line);border-radius:14px;padding:13px;margin:12px 0}.bubble{padding:10px 13px;border-radius:13px;margin:8px 0;max-width:88%;white-space:pre-wrap}.bot{background:#173553}.user{background:#1e5d91;margin-left:auto}.chatrow{display:flex;gap:8px}.chatrow input{margin:0}.small{font-size:12px}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#2a2a25;border-radius:7px;color:#e8dfc4;font-size:13px}.review{border-bottom:1px solid var(--line);padding:12px 0}.review:last-child{border:0}.footer{text-align:center;color:#7890ad;font-size:12px;padding:25px 0}
+:root{
+--bg:#080e1b;
+--panel:#111b2d;
+--line:#253653;
+--text:#eef4ff;
+--muted:#9aabc5;
+--blue:#4c8dff;
+--cyan:#42d5e8;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:radial-gradient(ellipse at 50% -15%,#17315a,#080e1b 78%);
+color:var(--text);
+font-family:Arial,system-ui,sans-serif;
+min-height:100vh;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:90px}
+.top{padding:20px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+width:45px;height:45px;border-radius:15px;
+background:linear-gradient(140deg,#4c8dff,#42d5e8);
+display:grid;place-items:center;color:#061426;font-weight:900;
+}
+.brand h1{font-size:18px;margin:0}
+.brand p{font-size:11px;color:var(--muted);margin:4px 0}
+.status{background:#10342f;color:#77edc8;border-radius:20px;padding:7px;font-size:11px}
+main{padding:0 16px}
+.page{display:none}
+.page.active{display:block}
+.welcome{
+padding:22px;border-radius:22px;
+background:linear-gradient(130deg,#172e51,#14243d);
+border:1px solid #2b4568;
+}
+.welcome h2{font-size:26px}
+.welcome p{color:#b7c9e3;font-size:13px;line-height:1.7}
+.sectionhead{display:flex;justify-content:space-between;margin:23px 2px 12px}
+.sectionhead h3{font-size:16px;margin:0}
+.sectionhead span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile,.card{
+background:linear-gradient(145deg,#142139,#101a2c);
+border:1px solid var(--line);
+border-radius:18px;padding:15px;
+}
+.tile{min-height:110px;text-align:left;color:var(--text)}
+.tile b{display:block;font-size:13px;margin-top:10px}
+.tile small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.ico{font-size:22px}
+.card{margin-bottom:12px}
+.card h3,.card h4{margin-top:0}
+.muted{color:var(--muted)}
+.small{font-size:12px;line-height:1.6}
+.primary,.secondary,.danger{
+border:0;border-radius:12px;padding:11px 14px;
+font-weight:700;font-size:12px;
+}
+.primary{background:linear-gradient(120deg,#4b8dff,#3fbedc);color:#061426}
+.secondary{background:#1c2c45;color:#dbe9ff;border:1px solid #344b6b}
+.danger{background:#40232d;color:#ffb4bd}
+.full{width:100%}
+.field{
+width:100%;background:#0b1424;color:var(--text);
+border:1px solid #2a3e5c;border-radius:12px;
+padding:12px;margin:5px 0 10px;outline:none;
+}
+textarea.field{min-height:90px}
+.chatbox{
+height:52vh;min-height:300px;max-height:560px;
+overflow:auto;padding:12px;background:#0b1423;
+border:1px solid var(--line);border-radius:18px;
+}
+.bubble{
+max-width:88%;padding:11px 13px;border-radius:15px;
+margin:8px 0;font-size:13px;line-height:1.6;
+white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.bot{background:#17263e;border:1px solid #2b405e}
+.user{background:#2459a7;margin-left:auto;color:white}
+.chatinput{display:flex;gap:8px;margin-top:10px}
+.chatinput .field{min-width:0}
+.quick{display:flex;gap:7px;overflow:auto;padding:9px 0}
+.quick button{white-space:nowrap}
+.note{
+margin-top:14px;border:1px solid #5d4a2b;
+background:#302617;color:#ffdb9d;
+border-radius:14px;padding:12px;font-size:11px;line-height:1.6;
+}
+.bottom{
+position:fixed;z-index:10;bottom:0;left:0;right:0;
+background:#0a1221ee;border-top:1px solid #263650;
+padding:10px;display:flex;justify-content:space-around;
+}
+.navbtn{
+border:0;background:transparent;color:#8295b2;
+font-size:10px;display:flex;flex-direction:column;
+align-items:center;gap:4px;
+}
+.navbtn span{font-size:19px}
+.navbtn.active{color:#74baff}
+.empty{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+@media(min-width:600px){
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.welcome{padding:28px}
+}
 </style>
 </head>
+
 <body>
-<div id="company-list">Loading companies...</div>
-<header><div class="wrap">
- <div class="brand"><div class="logo">AI</div><div><h1>AI Trainer Hub</h1><p>Learn • Connect • Share Real Experiences</p></div></div>
- <nav id="nav">
-  <button class="active" data-tab="home">Home</button><button data-tab="chat">Trainer Help</button><button data-tab="companies">Companies</button><button data-tab="reviews">Trainer Reviews</button><button data-tab="learn">Learning Guide</button><button data-tab="admin">Admin Tools</button>
- </nav>
-</div></header>
+<div class="app">
+
+<header class="top">
+<div class="brand">
+<div class="logo">GAI</div>
+<div>
+<h1>GlobalAI Tech</h1>
+<p>Innovating Intelligence. Empowering the Future.</p>
+</div>
+</div>
+<div class="status">● Hub Online</div>
+</header>
+
 <main>
-<section id="home" class="section active">
- <div class="hero"><div class="eyebrow">Your AI work companion</div><h2>Build your AI training career with confidence.</h2><p>Explore AI training opportunities, learn from trainer experiences, understand payment and task issues, and share honest feedback with the community.</p>
- <div class="actions"><a class="btn primary" href="https://drive.google.com/file/d/1AnD435IFTFN4Cc-TOUex6C1GbvViK9W5/view?usp=drivesdk" target="_blank" rel="noopener">⬇ Download AI Trainer Hub APK</a><button class="btn secondary" onclick="showTab('reviews')">⭐ Top AI Trainer Reviews & Experiences</button></div></div>
- <div class="card" style="margin:18px 0">
-  <h2 style="margin-top:0">💬 AI Trainer Chat Board</h2>
-  <p class="muted">Ask your question directly from the Home page.</p>
-  <div class="chatbox" id="homeChatbox" style="height:260px"><div class="bubble bot">Welcome to AI Trainer Hub! Ask about AI training jobs, payments, PayPal, rejected tasks or company experiences.</div></div>
-  <div class="chatrow"><input id="homeChatInput" placeholder="Type your question here..." onkeydown="if(event.key==='Enter')sendHomeChat()"><button class="btn primary" onclick="sendHomeChat()">Send</button></div>
-  <p class="small muted">Offline demo answers for now. Live Gemini AI can be connected securely in the next step.</p>
- </div>
- <div class="grid">
-  <div class="card"><h3>💬 Trainer Help</h3><p>Find guidance for common AI training and data annotation questions.</p><button class="btn secondary" onclick="showTab('chat')">Open Help</button></div>
-  <div class="card"><h3>🏢 Company Directory</h3><p>Explore company information and check details before applying.</p><button class="btn secondary" onclick="showTab('companies')">Explore Companies</button></div>
-  <div class="card"><h3>⭐ Trainer Experiences</h3><p>Read community-submitted reviews about work, payments and support.</p><button class="btn secondary" onclick="showTab('reviews')">Read Reviews</button></div>
-  <div class="card"><h3>📘 Learning Guide</h3><p>Learn about safe applications, task quality and account security.</p><button class="btn secondary" onclick="showTab('learn')">Start Learning</button></div>
- </div>
- <div class="notice">Important: Reviews and company information are community guidance, not guarantees. Always verify job offers through official company websites.</div>
+
+<!-- HOME -->
+<section id="home" class="page active">
+<div class="welcome">
+<div>WELCOME TO YOUR TRAINER SPACE</div>
+<h2>Welcome, AI Trainer! 👋</h2>
+<p>AI Data Annotation और Remote AI Jobs की दुनिया में सही जानकारी, सुरक्षित करियर मार्गदर्शन और अनुभवी Trainers के समुदाय से जुड़ें।</p>
+</div>
+
+<div class="sectionhead"><h3>मुख्य सेवाएँ</h3><span>GlobalAI Tech</span></div>
+
+<div class="grid">
+<button class="tile" onclick="showPage('chat')">
+<div class="ico">🤖</div><b>AI Trainer Assistant</b>
+<small>Gemini AI से सवाल पूछें</small>
+</button>
+<button class="tile" onclick="showPage('companies')">
+<div class="ico">🏢</div><b>AI Companies</b>
+<small>कंपनियों की जानकारी</small>
+</button>
+<button class="tile" onclick="showPage('reviews')">
+<div class="ico">⭐</div><b>Trainer Reviews</b>
+<small>अपना अनुभव साझा करें</small>
+</button>
+<button class="tile" onclick="showPage('learn')">
+<div class="ico">📚</div><b>Learning Guide</b>
+<small>काम और टेस्ट की तैयारी</small>
+</button>
+<button class="tile" onclick="showPage('community')">
+<div class="ico">💬</div><b>Community Q&A</b>
+<small>Trainer सवाल-जवाब</small>
+</button>
+<button class="tile" onclick="showPage('profile')">
+<div class="ico">👤</div><b>My Profile</b>
+<small>प्रोफाइल और सेटिंग्स</small>
+</button>
+</div>
+
+<div class="note">
+⚠️ नौकरी के लिए पैसे देने से पहले कंपनी की आधिकारिक वेबसाइट और भुगतान नियम जाँचें। OTP और पासवर्ड किसी से साझा न करें।
+</div>
 </section>
-<section id="chat" class="section">
- <div class="card"><h2>Trainer Help Chat</h2><p class="muted">Ask a question and get instant basic guidance from this offline demo.</p>
- <div class="chatbox" id="chatbox"><div class="bubble bot">Hello! Welcome to AI Trainer Hub. Ask about PayPal payments, rejected tasks, job safety or AI training basics.</div></div>
- <div class="chatrow"><input id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn primary" onclick="sendChat()">Send</button></div>
- <p class="small muted">Demo notice: This chat is not connected to Gemini or a live AI service yet.</p></div>
+
+<!-- GEMINI CHAT -->
+<section id="chat" class="page">
+<div class="sectionhead">
+<h3>🤖 AI Trainer Assistant</h3>
+<span>Gemini AI</span>
+</div>
+
+<div class="quick">
+<button class="secondary" onclick="quickAsk('PayPal में बैंक अकाउंट कैसे जोड़ें?')">PayPal Bank</button>
+<button class="secondary" onclick="quickAsk('Task reject होने पर क्या करें?')">Task Reject</button>
+<button class="secondary" onclick="quickAsk('Payment late हो तो क्या करें?')">Payment</button>
+<button class="secondary" onclick="quickAsk('AI Data Annotation job कैसे मिलेगी?')">AI Jobs</button>
+</div>
+
+<div id="messages" class="chatbox">
+<div class="bubble bot">
+नमस्ते! 👋 मैं GlobalAI Tech का AI Trainer Assistant हूँ। AI Data Annotation, Remote Jobs, Assessment और Payment से जुड़े सवाल पूछें।
+</div>
+</div>
+
+<div class="chatinput">
+<input id="chatInput" class="field" placeholder="अपना सवाल लिखें..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button id="sendBtn" class="primary" onclick="sendMessage()">भेजें</button>
+</div>
+
+<p class="muted small">आपका संदेश Netlify Function के जरिए Gemini AI तक भेजा जाता है।</p>
 </section>
-<section id="companies" class="section">
- <h2>AI Training Companies</h2><p class="muted">Research companies carefully. Status labels are informational and are not accusations.</p>
- <div class="grid">
-  <div class="card"><h3>DataAnnotation</h3><span class="tag">Research before applying</span><p>AI data annotation and model evaluation opportunities may be listed depending on location and availability.</p><p class="small">Check official website, current role eligibility, payment terms and support channels.</p><a href="https://www.dataannotation.tech/" target="_blank" rel="noopener">Official website ↗</a></div>
-  <div class="card"><h3>TELUS Digital AI</h3><span class="tag">Research before applying</span><p>AI data and language-related projects may be available in selected regions.</p><p class="small">Check project requirements, contract details, payment schedule and official communications.</p><a href="https://www.telusdigital.com/" target="_blank" rel="noopener">Official website ↗</a></div>
-  <div class="card"><h3>Before You Apply</h3><span class="tag">Safety checklist</span><p>Never pay a registration fee to an unverified recruiter. Do not share OTPs, passwords or banking PINs.</p><p class="small">Save job descriptions, emails, task records and payment terms.</p></div>
- </div>
+
+<!-- COMPANIES -->
+<section id="companies" class="page">
+<div class="sectionhead"><h3>🏢 AI Companies</h3></div>
+
+<div class="card">
+<h3>DataAnnotation</h3>
+<p class="small muted">AI Training और Data Annotation से जुड़े काम। देश की पात्रता और भुगतान नियम आधिकारिक वेबसाइट पर जाँचें।</p>
+</div>
+
+<div class="card">
+<h3>TELUS Digital AI</h3>
+<p class="small muted">AI Data और Digital Services से जुड़े प्रोजेक्ट। भूमिका और देश के अनुसार पात्रता अलग हो सकती है।</p>
+</div>
+
+<div class="card">
+<h3>Other AI Companies</h3>
+<p class="small muted">अन्य कंपनियों की सत्यापित जानकारी आगे Admin Database से जोड़ी जाएगी।</p>
+</div>
 </section>
-<section id="reviews" class="section">
- <h2>⭐ Top AI Trainer Reviews & Experiences</h2><p class="muted">Real experiences help other trainers make informed decisions.</p>
- <div class="card"><h3>Share Your Experience</h3>
- <form id="reviewForm"><label>Your display name</label><input id="reviewName" maxlength="50" placeholder="Name or nickname" required>
- <label>Company / Platform</label><input id="reviewCompany" maxlength="80" placeholder="Company name" required>
- <label>Rating</label><select id="reviewRating"><option value="5">★★★★★ - 5</option><option value="4">★★★★☆ - 4</option><option value="3">★★★☆☆ - 3</option><option value="2">★★☆☆☆ - 2</option><option value="1">★☆☆☆☆ - 1</option></select>
- <label>Experience category</label><select id="reviewCategory"><option>Payment Experience</option><option>Task Rejection</option><option>Work Availability</option><option>Support Experience</option><option>Application Experience</option><option>Overall Experience</option></select>
- <label>Your review</label><textarea id="reviewText" maxlength="1200" placeholder="Share what happened. Avoid posting private information." required></textarea>
- <button class="btn primary" type="submit">Submit Review</button></form>
- <p class="small muted">Demo: reviews are stored only in this browser on this device. They are not publicly submitted or verified.</p></div>
- <div class="card"><h3>Community Reviews</h3><div id="reviewList"><p class="muted">No reviews yet. Be the first to share an experience.</p></div></div>
+
+<!-- REVIEWS -->
+<section id="reviews" class="page">
+<div class="sectionhead"><h3>⭐ Trainer Reviews</h3></div>
+
+<div class="card">
+<h3>अपना अनुभव साझा करें</h3>
+<input id="reviewCompany" class="field" placeholder="कंपनी का नाम">
+
+<select id="reviewType" class="field">
+<option>अच्छा अनुभव</option>
+<option>मिश्रित अनुभव</option>
+<option>समस्या / शिकायत</option>
+</select>
+
+<textarea id="reviewText" class="field" placeholder="अपना अनुभव लिखें..."></textarea>
+<button class="primary full" onclick="saveReview()">Review Save करें</button>
+</div>
+
+<div class="sectionhead"><h3>Community Reviews</h3></div>
+<div id="reviewList"></div>
 </section>
-<section id="learn" class="section">
- <h2>Learning & Safety Guide</h2>
- <div class="card"><h3>1. Verify the opportunity</h3><p>Apply through the official company website. Check the domain, role description, eligibility and contract terms.</p></div>
- <div class="card"><h3>2. Understand payment terms</h3><p>Check payment method, minimum payout, payment cycle, currency conversion and any documented dispute process before starting.</p></div>
- <div class="card"><h3>3. Keep task records</h3><p>Maintain permitted records of task IDs, dates, instructions and support conversations. Never share confidential project data.</p></div>
- <div class="card"><h3>4. Protect your accounts</h3><p>Never share passwords, OTPs, recovery codes or banking PINs. Use strong unique passwords and two-factor authentication.</p></div>
- <div class="card"><h3>5. Write fair reviews</h3><p>Describe your own experience with dates and relevant facts. Separate personal opinion from confirmed information.</p></div>
+
+<!-- LEARNING -->
+<section id="learn" class="page">
+<div class="sectionhead"><h3>📚 Learning Guide</h3></div>
+
+<div class="card">
+<h4>1. आवेदन से पहले</h4>
+<p class="small muted">कंपनी की आधिकारिक वेबसाइट, Job Role, देश की पात्रता और भुगतान नियम पढ़ें।</p>
+</div>
+
+<div class="card">
+<h4>2. Assessment / Test</h4>
+<p class="small muted">निर्देश ध्यान से पढ़ें, उदाहरण समझें और Assessment के नियमों का पालन करें।</p>
+</div>
+
+<div class="card">
+<h4>3. Task Quality</h4>
+<p class="small muted">Accuracy, consistency और Task Guidelines पर ध्यान दें।</p>
+</div>
+
+<div class="card">
+<h4>4. Payment Safety</h4>
+<p class="small muted">Payment Schedule और Minimum Payout समझें। OTP और PIN साझा न करें।</p>
+</div>
 </section>
-<section id="admin" class="section">
- <h2>Admin Tools (Local Demo)</h2><div class="notice">This is a local demonstration only. It is not a secure admin login and cannot manage reviews or content across users. Add a secure backend and authentication before public launch.</div>
- <div class="card"><h3>Add a Help Question</h3><label>Question</label><input id="newQ" placeholder="Enter question"><label>Answer</label><textarea id="newA" placeholder="Enter answer"></textarea><button class="btn primary" onclick="addQA()">Save Q&A</button></div>
- <div class="card"><h3>Saved Help Questions</h3><div id="qaList"></div></div>
+
+<!-- COMMUNITY Q&A -->
+<section id="community" class="page">
+<div class="sectionhead"><h3>💬 Community Q&A</h3></div>
+
+<div class="card">
+<input id="newQ" class="field" placeholder="अपना सवाल लिखें">
+<textarea id="newA" class="field" placeholder="जवाब या अनुभव लिखें (वैकल्पिक)"></textarea>
+<button class="primary full" onclick="addQA()">सवाल पोस्ट करें</button>
+</div>
+
+<div id="qaList"></div>
+<p class="small muted">अभी Q&A इसी डिवाइस में सेव होते हैं। Public Community के लिए Supabase Database जोड़ना होगा।</p>
 </section>
-<div class="footer">AI Trainer Hub • Community learning platform<br>Verify information independently before making work or payment decisions.</div>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+<div class="sectionhead"><h3>👤 My Profile</h3></div>
+
+<div class="card">
+<h3>GlobalAI Tech</h3>
+<p class="small muted">AI Trainers और Data Annotation Professionals के लिए सहायता और जानकारी।</p>
+</div>
+
+<div class="card">
+<h4>डेटा और प्राइवेसी</h4>
+<p class="small muted">यह बटन इस डिवाइस के Local Q&A और Reviews हटाएगा।</p>
+<button class="danger full" onclick="clearLocalData()">सेव डेटा हटाएँ</button>
+</div>
+</section>
+
 </main>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom">
+<button class="navbtn active" data-page="home" onclick="showPage('home')"><span>⌂</span>होम</button>
+<button class="navbtn" data-page="chat" onclick="showPage('chat')"><span>✦</span>AI Chat</button>
+<button class="navbtn" data-page="companies" onclick="showPage('companies')"><span>▦</span>कंपनी</button>
+<button class="navbtn" data-page="community" onclick="showPage('community')"><span>☷</span>Q&A</button>
+<button class="navbtn" data-page="profile" onclick="showPage('profile')"><span>♙</span>प्रोफाइल</button>
+</nav>
+
 <script>
-const defaultQA=[
- {q:"Why was my task rejected?",a:"Review the project guidelines and feedback carefully. Keep permitted task records and contact official project support if you believe the rejection was incorrect."},
- {q:"When will I receive my payment?",a:"Payment timing depends on the platform, project terms, approval status and payment provider. Check the official payment schedule and your account dashboard."},
- {q:"How do I add a bank account to PayPal?",a:"Open PayPal directly, go to Wallet, choose Link a bank account and follow the on-screen verification steps available in your country. Never share your password or OTP."},
- {q:"How can I avoid fake AI training jobs?",a:"Apply through official websites, verify recruiter email domains, never pay a job registration fee, and do not share OTPs or banking PINs."}
-];
-let qa=JSON.parse(localStorage.getItem("ath_qa")||"null")||defaultQA;
-function showTab(id){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));window.scrollTo({top:0,behavior:"smooth"});}
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
-function replyFor(q){let s=q.toLowerCase();let found=qa.find(x=>s.includes(x.q.toLowerCase().slice(0,12))||x.q.toLowerCase().includes(s));if(found)return found.a;if(s.includes("payment")||s.includes("withdraw"))return qa[1].a;if(s.includes("reject")||s.includes("task"))return qa[0].a;if(s.includes("paypal")||s.includes("bank"))return qa[2].a;if(s.includes("fake")||s.includes("scam")||s.includes("job"))return qa[3].a;return "Thanks for your question. This demo has limited offline answers. Check the official platform guidance and contact its verified support team for account-specific help."}
-function sendHomeChat(){let i=document.getElementById("homeChatInput"),q=i.value.trim();if(!q)return;let box=document.getElementById("homeChatbox");let u=document.createElement("div");u.className="bubble user";u.textContent=q;box.appendChild(u);let a=document.createElement("div");a.className="bubble bot";a.textContent=replyFor(q);box.appendChild(a);i.value="";box.scrollTop=box.scrollHeight;}
-function sendChat(){let i=document.getElementById("chatInput"),q=i.value.trim();if(!q)return;let box=document.getElementById("chatbox");let u=document.createElement("div");u.className="bubble user";u.textContent=q;box.appendChild(u);let a=document.createElement("div");a.className="bubble bot";a.textContent=replyFor(q);box.appendChild(a);i.value="";box.scrollTop=box.scrollHeight;}
-function saveQA(){localStorage.setItem("ath_qa",JSON.stringify(qa));renderQA()}
-function addQA(){let q=document.getElementById("newQ").value.trim(),a=document.getElementById("newA").value.trim();if(!q||!a){alert("Please enter both question and answer.");return;}qa.push({q,a});saveQA();document.getElementById("newQ").value="";document.getElementById("newA").value=""}
-function renderQA(){let el=document.getElementById("qaList");el.innerHTML="";qa.forEach((x,n)=>{let d=document.createElement("div");d.className="review";let t=document.createElement("strong");t.textContent=x.q;let p=document.createElement("p");p.textContent=x.a;let b=document.createElement("button");b.className="btn secondary";b.textContent="Delete";b.onclick=()=>{qa.splice(n,1);saveQA()};d.append(t,p,b);el.appendChild(d)})}
-function renderReviews(){let arr=JSON.parse(localStorage.getItem("ath_reviews")||"[]"),el=document.getElementById("reviewList");el.innerHTML="";if(!arr.length){el.textContent="No reviews yet. Be the first to share an experience.";el.className="muted";return}el.className="";arr.slice().reverse().forEach(r=>{let d=document.createElement("div");d.className="review";let h=document.createElement("h3");h.textContent=r.company+" — "+r.category;let meta=document.createElement("div");meta.className="stars";meta.textContent="★".repeat(r.rating)+"☆".repeat(5-r.rating)+"  ·  "+r.name;let p=document.createElement("p");p.textContent=r.text;let date=document.createElement("div");date.className="small muted";date.textContent=r.date+" · User-submitted, not verified";d.append(h,meta,p,date);el.appendChild(d)})}
-document.getElementById("reviewForm").addEventListener("submit",e=>{e.preventDefault();let arr=JSON.parse(localStorage.getItem("ath_reviews")||"[]");arr.push({name:reviewName.value.trim(),company:reviewCompany.value.trim(),rating:Number(reviewRating.value),category:reviewCategory.value,text:reviewText.value.trim(),date:new Date().toLocaleDateString()});localStorage.setItem("ath_reviews",JSON.stringify(arr));e.target.reset();renderReviews();alert("Review saved on this device. It has not been published online.");});
-renderQA();renderReviews();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const SUPABASE_URL = "https://pbfwnpuckpbhenpljzne.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_U2G9ApbLXybOgBI8ukqcQA_ClurfdzX";
-  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  async function loadCompanies() {
-  const { data } = await supabaseClient.from('companies').select('*');
-  const box = document.getElementById('company-list');
-  if (box && data) {
-    box.innerHTML = data.map(c => `
-      <div style="background:#10213a; border:1px solid #333; padding:14px; margin:10px; border-radius:12px;">
-        <h3 style="margin:0; color:white;">${c.name}</h3>
-        <p style="color:#aaa;">${c.description || ''}</p>
-        <a href="${c.website || '#'}" target="_blank" style="color:#4da3ff;">Website Kholo</a>
-      </div>
-    `).join('');
-  }
+const DEFAULT_QA=[
+{
+q:"PayPal में बैंक कैसे जोड़ें?",
+a:"PayPal में Wallet खोलें और Link a bank चुनें। बैंक विवरण सावधानी से भरें और आधिकारिक verification प्रक्रिया पूरी करें।"
+},
+{
+q:"Task reject हो तो क्या करें?",
+a:"Task Guidelines और Rejection Feedback पढ़ें। उपलब्ध आधिकारिक Support Channel से संपर्क करें।"
+},
+{
+q:"Payment late हो तो क्या करें?",
+a:"Payment Schedule और Minimum Payout जाँचें। अपने Task Records रखें और आधिकारिक Support से संपर्क करें।"
+},
+{
+q:"Job के लिए fee माँगे तो?",
+a:"सावधान रहें। कंपनी की आधिकारिक वेबसाइट से Job Verify करें। OTP, Password या PIN साझा न करें।"
 }
-  
-  loadCompanies();
+];
+
+let qa=JSON.parse(localStorage.getItem("gai_qa")||"null")||DEFAULT_QA;
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.toggle("active",p.id===id);
+});
+
+document.querySelectorAll(".navbtn").forEach(b=>{
+b.classList.toggle("active",b.dataset.page===id);
+});
+
+if(id==="reviews")renderReviews();
+if(id==="community")renderQA();
+
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function addBubble(text,type){
+const box=document.getElementById("messages");
+const d=document.createElement("div");
+
+d.className="bubble "+type;
+d.textContent=text;
+
+box.appendChild(d);
+box.scrollTop=box.scrollHeight;
+}
+
+async function sendMessage(){
+const el=document.getElementById("chatInput");
+const txt=el.value.trim();
+
+if(!txt)return;
+
+addBubble(txt,"user");
+el.value="";
+
+const btn=document.getElementById("sendBtn");
+btn.disabled=true;
+btn.textContent="सोच रहा हूँ...";
+
+try{
+const response=await fetch("/.netlify/functions/gemini",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message:txt})
+});
+
+const data=await response.json().catch(()=>({}));
+
+if(!response.ok){
+throw new Error(data.error||"Gemini request failed");
+}
+
+if(!data.reply){
+throw new Error("AI से जवाब नहीं मिला");
+}
+
+addBubble(data.reply,"bot");
+
+}catch(error){
+console.error("Gemini Error:",error);
+
+addBubble(
+"माफ़ कीजिए, अभी AI सेवा उपलब्ध नहीं है। थोड़ी देर बाद कोशिश करें।",
+"bot"
+);
+
+}finally{
+btn.disabled=false;
+btn.textContent="भेजें";
+el.focus();
+}
+}
+
+function quickAsk(t){
+document.getElementById("chatInput").value=t;
+sendMessage();
+}
+
+function saveQA(){
+localStorage.setItem("gai_qa",JSON.stringify(qa));
+renderQA();
+}
+
+function addQA(){
+const q=document.getElementById("newQ").value.trim();
+const a=document.getElementById("newA").value.trim();
+
+if(!q){
+alert("कृपया सवाल लिखें।");
+return;
+}
+
+qa.unshift({
+q:q,
+a:a||"इस सवाल का जवाब अभी साझा नहीं किया गया है।"
+});
+
+saveQA();
+
+document.getElementById("newQ").value="";
+document.getElementById("newA").value="";
+}
+
+function renderQA(){
+const el=document.getElementById("qaList");
+
+if(!el)return;
+
+el.innerHTML="";
+
+qa.forEach((x,i)=>{
+const d=document.createElement("div");
+d.className="card";
+
+const h=document.createElement("h4");
+h.textContent=x.q;
+
+const p=document.createElement("p");
+p.className="small muted";
+p.textContent=x.a;
+
+const del=document.createElement("button");
+del.className="danger";
+del.textContent="हटाएँ";
+
+del.onclick=()=>{
+qa.splice(i,1);
+saveQA();
+};
+
+d.append(h,p,del);
+el.appendChild(d);
+});
+}
+
+function saveReview(){
+const company=document.getElementById("reviewCompany").value.trim();
+const type=document.getElementById("reviewType").value;
+const body=document.getElementById("reviewText").value.trim();
+
+if(!company||!body){
+alert("कंपनी का नाम और अनुभव लिखें।");
+return;
+}
+
+const arr=JSON.parse(localStorage.getItem("gai_reviews")||"[]");
+
+arr.unshift({
+company,
+type,
+body,
+date:new Date().toLocaleDateString("hi-IN")
+});
+
+localStorage.setItem("gai_reviews",JSON.stringify(arr));
+
+document.getElementById("reviewCompany").value="";
+document.getElementById("reviewText").value="";
+
+renderReviews();
+alert("Review सेव हो गया।");
+}
+
+function renderReviews(){
+const el=document.getElementById("reviewList");
+
+if(!el)return;
+
+const arr=JSON.parse(localStorage.getItem("gai_reviews")||"[]");
+el.innerHTML="";
+
+if(!arr.length){
+el.innerHTML='<div class="empty">अभी कोई Review नहीं है।</div>';
+return;
+}
+
+arr.forEach(r=>{
+const d=document.createElement("div");
+d.className="card";
+
+const h=document.createElement("h4");
+h.textContent=r.company+" — "+r.type;
+
+const p=document.createElement("p");
+p.className="small muted";
+p.textContent=r.body;
+
+const date=document.createElement("small");
+date.className="muted";
+date.textContent=r.date;
+
+d.append(h,p,date);
+el.appendChild(d);
+});
+}
+
+function clearLocalData(){
+if(!confirm("क्या सेव Q&A और Reviews हटाना चाहते हैं?"))return;
+
+localStorage.removeItem("gai_qa");
+localStorage.removeItem("gai_reviews");
+
+qa=[...DEFAULT_QA];
+
+saveQA();
+renderReviews();
+
+alert("स्थानीय डेटा हटा दिया गया।");
+}
+
+renderQA();
+renderReviews();
 </script>
-</body></html>
+
+</body>
+</html>
