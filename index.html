@@ -1,816 +1,856 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GlobalAI Tech — Cyber Glass Pro</title>
-  <!-- Supabase SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#05070e">
+<title>GlobalAI Tech | Global AI Community</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    body {
-      background-color: #05070e;
-      color: #f8fafc;
-      min-height: 100vh;
-      /* AppsGeyser Ad Banner + Floating Dock ke liye safe padding */
-      padding-bottom: 145px;
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.16), transparent 38%),
-        radial-gradient(circle at 88% 22%, rgba(168, 85, 247, 0.16), transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.08), transparent 45%);
-      background-attachment: fixed;
-    }
-
-    /* Sticky Topbar */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(5, 7, 14, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 18px;
-      letter-spacing: -0.3px;
-      cursor: pointer;
-    }
-
-    .logo-box {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.25));
-      border: 1px solid rgba(56, 189, 248, 0.55);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 18px;
-      color: #7dd3fc;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
-    }
-
-    .gemini-pill {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(168, 85, 247, 0.24));
-      border: 1px solid rgba(139, 92, 246, 0.55);
-      color: #e2e8f0;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 0 16px rgba(139, 92, 246, 0.28);
-      transition: transform 0.15s ease;
-    }
-    .gemini-pill:active { transform: scale(0.95); }
-
-    /* Main Container */
-    .container {
-      padding: 16px;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .view { display: none; animation: fadeIn 0.22s ease; }
-    .view.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Hero Glass Card */
-    .hero-card {
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.65) 55%, rgba(168, 85, 247, 0.14));
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      border-radius: 22px;
-      padding: 22px 18px;
-      text-align: center;
-      margin-bottom: 22px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    .hero-card h1 {
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      background: linear-gradient(90deg, #ffffff, #cbd5e1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-sub {
-      font-size: 11px;
-      letter-spacing: 2px;
-      color: #94a3b8;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 14px;
-    }
-
-    .stat-item {
-      border-right: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .stat-item:last-child { border-right: none; }
-    .stat-item strong {
-      display: block;
-      font-size: 20px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .stat-item span {
-      font-size: 11px;
-      color: #94a3b8;
-    }
-
-    /* Section Headings */
-    .section-label {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #94a3b8;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: #f8fafc;
-      margin: 22px 0 12px;
-    }
-
-    /* 12 Tables Horizontal Pill Selector */
-    .tables-scroll {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
-      scrollbar-width: none;
-    }
-    .tables-scroll::-webkit-scrollbar { display: none; }
-
-    .table-pill {
-      flex: 0 0 auto;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #94a3b8;
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .table-pill.active {
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      color: #05070e;
-      border-color: transparent;
-      font-weight: 700;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
-    }
-
-    .ready-indicator {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: #94a3b8;
-      margin-bottom: 12px;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8;
-    }
-
-    /* Glass Data Card */
-    .glass-card {
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 18px;
-      padding: 15px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
-    }
-
-    .table-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .table-card-head h2 {
-      font-size: 15px;
-      font-weight: 700;
-      color: #f1f5f9;
-    }
-
-    .search-input {
-      background: rgba(5, 7, 14, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #fff;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      width: 155px;
-      outline: none;
-    }
-    .search-input:focus { border-color: #38bdf8; }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 440px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 11px 8px;
-      font-size: 13px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    th {
-      color: #94a3b8;
-      font-weight: 600;
-      font-size: 12px;
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    td { color: #e2e8f0; }
-
-    .badge {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      display: inline-block;
-    }
-    .badge.active {
-      background: rgba(34, 197, 94, 0.14);
-      color: #4ade80;
-      border: 1px solid rgba(74, 222, 128, 0.35);
-    }
-    .badge.pending {
-      background: rgba(234, 179, 8, 0.14);
-      color: #facc15;
-      border: 1px solid rgba(250, 204, 21, 0.35);
-    }
-
-    /* Quick Access 2x2 Grid */
-    .quick-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .quick-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(15, 23, 42, 0.6));
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      border-radius: 16px;
-      padding: 15px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-    .quick-card:nth-child(even) {
-      border-color: rgba(168, 85, 247, 0.28);
-    }
-    .quick-card:active { transform: scale(0.96); }
-    .quick-card span {
-      font-size: 14px;
-      font-weight: 600;
-      color: #f8fafc;
-    }
-    .quick-card .q-icon { font-size: 20px; }
-
-    /* Sub-pages Cards & Forms */
-    .list-card {
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 12px;
-    }
-    .list-card h3 { font-size: 15px; margin-bottom: 4px; color: #f8fafc; }
-    .list-card p { font-size: 13px; color: #94a3b8; line-height: 1.45; }
-
-    .form-input {
-      width: 100%;
-      background: rgba(5, 7, 14, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #fff;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 14px;
-      margin-bottom: 10px;
-      outline: none;
-    }
-    .form-input:focus { border-color: #38bdf8; }
-
-    .btn-row { display: flex; gap: 10px; }
-    .btn-primary {
-      flex: 1;
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
-      color: #fff;
-      border: none;
-      padding: 12px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .btn-secondary {
-      flex: 1;
-      background: rgba(255, 255, 255, 0.06);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 12px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    /* Gemini Chat Box */
-    .chat-box {
-      background: rgba(5, 7, 14, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      height: 320px;
-      overflow-y: auto;
-      padding: 14px;
-      margin-bottom: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .msg {
-      padding: 10px 13px;
-      border-radius: 14px;
-      font-size: 13px;
-      line-height: 1.45;
-      max-width: 85%;
-    }
-    .msg.ai { background: rgba(30, 41, 59, 0.9); color: #e2e8f0; align-self: flex-start; }
-    .msg.user { background: linear-gradient(135deg, #0284c7, #6366f1); color: #fff; align-self: flex-end; }
-
-    /* Floating Glass Bottom Dock */
-    .dock-wrap {
-      position: fixed;
-      bottom: 16px;
-      left: 14px;
-      right: 14px;
-      z-index: 100;
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .dock {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 520px;
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 22px;
-      padding: 10px 6px;
-      display: flex;
-      justify-content: space-around;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
-    }
-
-    .dock-btn {
-      background: none;
-      border: none;
-      color: #94a3b8;
-      font-size: 11px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      padding: 2px 8px;
-      position: relative;
-    }
-
-    .dock-btn .d-ico { font-size: 18px; }
-    .dock-btn.active { color: #38bdf8; font-weight: 700; }
-    .dock-btn.active::before {
-      content: "";
-      position: absolute;
-      top: -10px;
-      width: 24px;
-      height: 3px;
-      border-radius: 99px;
-      background: #38bdf8;
-      box-shadow: 0 0 10px #38bdf8;
-    }
-  </style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{background:#05070e;color:#f8fafc;min-height:100vh;padding-bottom:110px;background-image:radial-gradient(circle at 10% 5%,#38bdf822,transparent 35%),radial-gradient(circle at 90% 20%,#a855f722,transparent 40%)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#05070ee8;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#38bdf8,#6366f1);display:grid;place-items:center;color:#05070e;font-size:20px}
+.container{max-width:760px;margin:auto;padding:16px}
+.view{display:none;animation:fade .2s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.hero{padding:24px 18px;border-radius:22px;background:linear-gradient(145deg,#38bdf822,#111827dd 55%,#a855f722);border:1px solid #7dd3fc44;text-align:center;margin-bottom:22px;box-shadow:0 12px 35px #0008}
+.hero h1{font-size:25px;margin-bottom:8px}
+.hero p{font-size:13px;color:#94a3b8;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;padding-top:15px;border-top:1px solid #ffffff18}
+.stats strong{display:block;font-size:21px}
+.stats span{font-size:11px;color:#94a3b8}
+.heading{font-size:18px;font-weight:750;margin:22px 0 13px}
+.subheading{font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin:18px 0 10px}
+.card{background:#101827c9;border:1px solid #ffffff16;border-radius:17px;padding:16px;margin-bottom:12px;backdrop-filter:blur(12px)}
+.card h3{font-size:15px;margin-bottom:7px}
+.card p{font-size:13px;color:#a5b4c8;line-height:1.55;overflow-wrap:anywhere}
+.card small{color:#7dd3fc;font-size:11px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.quick{padding:17px 13px;border:1px solid #38bdf844;border-radius:16px;background:linear-gradient(145deg,#38bdf814,#111827);display:flex;justify-content:space-between;align-items:center;text-align:left;color:white;font-weight:650;font-size:13px}
+.quick span:last-child{font-size:21px}
+.btn{border:0;border-radius:11px;padding:12px 15px;font-size:13px;font-weight:700;background:linear-gradient(135deg,#38bdf8,#6366f1);color:white}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.secondary{background:#ffffff0c;border:1px solid #ffffff22;color:#dbeafe}
+.btn.danger{background:#7f1d1d}
+.btn.full{width:100%}
+.input{width:100%;padding:12px 13px;margin:7px 0;background:#050b16;border:1px solid #ffffff20;border-radius:11px;color:white;outline:none;font-size:14px}
+.input:focus{border-color:#38bdf8}
+textarea.input{min-height:95px;resize:vertical}
+select.input{color:#fff}
+.form-label{font-size:12px;color:#94a3b8;display:block;margin-top:10px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.row .btn{flex:1}
+.pill{display:inline-block;border:1px solid #38bdf855;background:#38bdf815;color:#7dd3fc;padding:5px 9px;border-radius:30px;font-size:11px;margin:3px 4px 3px 0}
+.notice{padding:12px;border-radius:11px;background:#38bdf810;border:1px solid #38bdf833;color:#bae6fd;font-size:12px;line-height:1.5;margin-bottom:12px}
+.error{color:#fca5a5!important}
+.success{color:#86efac!important}
+.empty{text-align:center;color:#94a3b8;padding:25px 12px;font-size:13px}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.actions button{flex:1}
+.dock-wrap{position:fixed;bottom:13px;left:12px;right:12px;z-index:80;display:flex;justify-content:center}
+.dock{width:100%;max-width:550px;display:flex;justify-content:space-around;align-items:center;padding:10px 3px;background:#111827eF;backdrop-filter:blur(22px);border:1px solid #ffffff22;border-radius:20px;box-shadow:0 10px 35px #000b}
+.dock button{border:0;background:none;color:#94a3b8;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;padding:2px 8px}
+.dock button span:first-child{font-size:19px}
+.dock button.active{color:#38bdf8;font-weight:800}
+.hidden{display:none!important}
+a{color:#7dd3fc;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid #ffffff15;margin:13px 0}
+@media(max-width:390px){.dock button{padding:2px 5px;font-size:9px}.dock button span:first-child{font-size:17px}.hero h1{font-size:22px}}
+</style>
 </head>
+
 <body>
 
-  <!-- Topbar -->
-  <header class="topbar">
-    <div class="brand" onclick="switchTab('home')">
-      <div class="logo-box">G</div>
-      <span>GlobalAI Tech</span>
-    </div>
-    <button class="gemini-pill" onclick="switchTab('ai')">✦ Gemini AI</button>
-  </header>
+<header class="topbar">
+ <div class="brand" onclick="switchTab('home')">
+  <div class="logo">G</div>
+  <span>GlobalAI Tech</span>
+ </div>
+ <button class="btn secondary" onclick="switchTab('account')" id="accountTop">Login</button>
+</header>
 
-  <main class="container">
+<main class="container">
 
-    <!-- HOME VIEW -->
-    <section id="view-home" class="view active">
-      <div class="hero-card">
-        <h1>Welcome, AI Trainer</h1>
-        <div class="hero-sub">LEARN • WORK • EARN</div>
-        <div class="stats-row">
-          <div class="stat-item">
-            <strong>120+</strong>
-            <span>AI Jobs</span>
-          </div>
-          <div class="stat-item">
-            <strong>45+</strong>
-            <span>Companies</span>
-          </div>
-          <div class="stat-item">
-            <strong id="homePoints">1,250</strong>
-            <span>Points</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 12 TABLES DASHBOARD -->
-      <div class="section-label">12 TABLES DASHBOARD</div>
-      <div class="tables-scroll" id="tableTabs"></div>
-      <div class="ready-indicator">
-        <span class="dot"></span>
-        <span>12 Tables Ready</span>
-      </div>
-
-      <div class="glass-card">
-        <div class="table-card-head">
-          <h2 id="tableTitle">Table 1: AI Tasks</h2>
-          <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search..." />
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Item</th>
-                <th>Category</th>
-                <th>Reward</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="tableBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- QUICK ACCESS -->
-      <div class="section-title">Quick Access</div>
-      <div class="quick-grid">
-        <div class="quick-card" onclick="switchTab('learning')">
-          <span>Learning Hub</span>
-          <span class="q-icon">📚</span>
-        </div>
-        <div class="quick-card" onclick="switchTab('jobs')">
-          <span>Remote AI Jobs</span>
-          <span class="q-icon">💼</span>
-        </div>
-        <div class="quick-card" onclick="switchTab('community')">
-          <span>Community Q&A</span>
-          <span class="q-icon">💬</span>
-        </div>
-        <div class="quick-card" onclick="switchTab('companies')">
-          <span>AI Companies</span>
-          <span class="q-icon">🏢</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPANIES VIEW -->
-    <section id="view-companies" class="view">
-      <div class="section-title" style="margin-top:0;">AI Companies</div>
-      <div id="companies-list"></div>
-    </section>
-
-    <!-- JOBS VIEW -->
-    <section id="view-jobs" class="view">
-      <div class="section-title" style="margin-top:0;">Remote AI Jobs</div>
-      <div id="jobs-list"></div>
-    </section>
-
-    <!-- LEARNING VIEW -->
-    <section id="view-learning" class="view">
-      <div class="section-title" style="margin-top:0;">Learning Hub</div>
-      <div id="learning-list"></div>
-    </section>
-
-    <!-- COMMUNITY VIEW -->
-    <section id="view-community" class="view">
-      <div class="section-title" style="margin-top:0;">Community Q&A</div>
-      <div id="community-list"></div>
-    </section>
-
-    <!-- POINTS VIEW -->
-    <section id="view-points" class="view">
-      <div class="section-title" style="margin-top:0;">Points & Refer</div>
-      <div class="hero-card">
-        <h1>1,250 Points</h1>
-        <div class="hero-sub">INVITE FRIENDS & EARN REWARDS</div>
-        <button class="btn-primary" style="width:100%;" onclick="copyReferral()">Copy Referral Link</button>
-        <p id="ref-msg" style="margin-top:10px; font-size:12px; color:#38bdf8;"></p>
-      </div>
-    </section>
-
-    <!-- GEMINI AI ASSISTANT VIEW -->
-    <section id="view-ai" class="view">
-      <div class="section-title" style="margin-top:0;">✦ Gemini AI Assistant</div>
-      <div class="chat-box" id="chatBox">
-        <div class="msg ai">Namaste! Main GlobalAI Tech Assistant hoon. AI Trainer jobs, RLHF ya data annotation ke baare me kuch bhi poochhein.</div>
-      </div>
-      <input type="text" id="aiPrompt" class="form-input" placeholder="Apna sawal likhein..." />
-      <button class="btn-primary" style="width:100%;" onclick="askGemini()">Send Message</button>
-    </section>
-
-    <!-- ACCOUNT / AUTH VIEW -->
-    <section id="view-account" class="view">
-      <div class="section-title" style="margin-top:0;">Account</div>
-      <div class="glass-card">
-        <input type="email" id="email" class="form-input" placeholder="Email address" />
-        <input type="password" id="password" class="form-input" placeholder="Password" />
-        <div class="btn-row">
-          <button class="btn-primary" onclick="signIn()">Login</button>
-          <button class="btn-secondary" onclick="signUp()">Sign Up</button>
-        </div>
-        <p id="auth-msg" style="margin-top:12px; font-size:13px; color:#38bdf8;"></p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Floating Glass Bottom Dock -->
-  <div class="dock-wrap">
-    <nav class="dock">
-      <button class="dock-btn active" data-tab="home" onclick="switchTab('home')">
-        <span class="d-ico">🏠</span><span>Home</span>
-      </button>
-      <button class="dock-btn" data-tab="companies" onclick="switchTab('companies')">
-        <span class="d-ico">🏢</span><span>Companies</span>
-      </button>
-      <button class="dock-btn" data-tab="community" onclick="switchTab('community')">
-        <span class="d-ico">👥</span><span>Community</span>
-      </button>
-      <button class="dock-btn" data-tab="points" onclick="switchTab('points')">
-        <span class="d-ico">☆</span><span>Points</span>
-      </button>
-      <button class="dock-btn" data-tab="account" onclick="switchTab('account')">
-        <span class="d-ico">👤</span><span>Account</span>
-      </button>
-    </nav>
+<!-- HOME -->
+<section id="view-home" class="view active">
+ <div class="hero">
+  <h1>Welcome to GlobalAI Tech</h1>
+  <p>Learn AI skills, discover remote opportunities, connect with trainers and grow with the global AI community.</p>
+  <div class="stats">
+   <div><strong id="statCompanies">—</strong><span>Companies</span></div>
+   <div><strong id="statJobs">—</strong><span>AI Jobs</span></div>
+   <div><strong id="statQuestions">—</strong><span>Questions</span></div>
   </div>
+ </div>
 
-  <script>
-    // ==========================================
-    // 1. SUPABASE CONFIG (Apna URL & Key daalein)
-    // ==========================================
-    const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-    const isSupabaseConfigured = !SUPABASE_URL.includes("YOUR_PROJECT_ID");
-    const sb = isSupabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+ <div class="subheading">Explore platform</div>
+ <div class="grid">
+  <button class="quick" onclick="switchTab('companies')">AI Companies <span>🏢</span></button>
+  <button class="quick" onclick="switchTab('jobs')">Remote AI Jobs <span>💼</span></button>
+  <button class="quick" onclick="switchTab('community')">Community Q&A <span>💬</span></button>
+  <button class="quick" onclick="switchTab('learning')">Learning Hub <span>📚</span></button>
+  <button class="quick" onclick="switchTab('reviews')">Trainer Reviews <span>⭐</span></button>
+  <button class="quick" onclick="switchTab('verification')">Get Verified <span>✓</span></button>
+ </div>
 
-    // ==========================================
-    // 2. 12 TABLES DATA (Aap yahan edit kar sakte hain)
-    // ==========================================
-    const tableNames = [
-      "AI Tasks", "RLHF Jobs", "Vision QA", "Audio Data",
-      "Prompt Eval", "Coding Tasks", "Hindi NLP", "Safety Rating",
-      "Top Companies", "Payments", "Referrals", "Leaderboard"
-    ];
+ <div class="heading">Latest AI Companies</div>
+ <div id="homeCompanies"><div class="empty">Loading companies...</div></div>
+ <button class="btn secondary full" onclick="switchTab('companies')">Explore all companies →</button>
 
-    const tablesData = {};
-    for (let i = 1; i <= 12; i++) {
-      tablesData[i] = [
-        { id: `G-${i}01`, item: "RLHF Text Alignment", category: "NLP", reward: "$24.50", status: "Active" },
-        { id: `G-${i}02`, item: "Image Masking QA", category: "Vision", reward: "$18.00", status: "Pending" },
-        { id: `G-${i}03`, item: "Multi-turn Evaluation", category: "LLM", reward: "$32.00", status: "Active" },
-        { id: `G-${i}04`, item: "Dataset Verification", category: "Data", reward: "$21.00", status: "Active" }
-      ];
-    }
+ <div class="heading">Latest Remote Jobs</div>
+ <div id="homeJobs"><div class="empty">Loading jobs...</div></div>
+ <button class="btn secondary full" onclick="switchTab('jobs')">Explore all jobs →</button>
 
-    let currentTable = 1;
-    const tabsEl = document.getElementById("tableTabs");
-    const titleEl = document.getElementById("tableTitle");
-    const bodyEl = document.getElementById("tableBody");
-    const searchEl = document.getElementById("searchInput");
+ <div class="heading">GlobalAI Tech Community</div>
+ <div class="card">
+  <h3>Connect with AI Trainers</h3>
+  <p>Share knowledge, discuss projects and learn from the global AI community.</p>
+  <div class="actions">
+   <button class="btn" onclick="switchTab('community')">Join Discussion</button>
+   <button class="btn secondary" onclick="switchTab('account')">My Account</button>
+  </div>
+ </div>
+</section>
 
-    function renderTableTabs() {
-      tabsEl.innerHTML = "";
-      for (let i = 1; i <= 12; i++) {
-        const btn = document.createElement("button");
-        btn.className = "table-pill" + (i === currentTable ? " active" : "");
-        btn.textContent = "Table " + i;
-        btn.onclick = () => {
-          currentTable = i;
-          searchEl.value = "";
-          renderTableTabs();
-          renderTableRows();
-        };
-        tabsEl.appendChild(btn);
-      }
-    }
+<!-- COMPANIES -->
+<section id="view-companies" class="view">
+ <div class="heading">AI Companies</div>
+ <p class="notice">Explore company information. Always verify opportunities on the official company website.</p>
+ <div id="companiesList"><div class="empty">Loading...</div></div>
+</section>
 
-    function renderTableRows(filter = "") {
-      titleEl.textContent = `Table ${currentTable}: ${tableNames[currentTable - 1]}`;
-      const rows = tablesData[currentTable].filter(r =>
-        Object.values(r).some(v => v.toString().toLowerCase().includes(filter.toLowerCase()))
-      );
+<!-- JOBS -->
+<section id="view-jobs" class="view">
+ <div class="heading">Remote AI Jobs</div>
+ <p class="notice">Check the official application link and job details before applying.</p>
+ <div id="jobsList"><div class="empty">Loading...</div></div>
+</section>
 
-      bodyEl.innerHTML = rows.length
-        ? rows.map(r => `
-            <tr>
-              <td>${r.id}</td>
-              <td>${r.item}</td>
-              <td>${r.category}</td>
-              <td>${r.reward}</td>
-              <td><span class="badge ${r.status.toLowerCase()}">${r.status}</span></td>
-            </tr>
-          `).join("")
-        : `<tr><td colspan="5" style="text-align:center; color:#94a3b8;">No matching data found</td></tr>`;
-    }
+<!-- COMMUNITY -->
+<section id="view-community" class="view">
+ <div class="heading">Community Q&A</div>
+ <div class="card">
+  <h3>Ask the Community</h3>
+  <p>Ask real trainers about AI projects, assessments and work experiences.</p>
+  <input id="questionTitle" class="input" placeholder="Question title">
+  <select id="questionCategory" class="input">
+   <option value="General">General</option>
+   <option value="AI Training">AI Training</option>
+   <option value="RLHF">RLHF</option>
+   <option value="Data Annotation">Data Annotation</option>
+   <option value="Payments">Payments</option>
+   <option value="Jobs">Jobs</option>
+  </select>
+  <textarea id="questionDescription" class="input" placeholder="Describe your question..."></textarea>
+  <button class="btn full" onclick="postQuestion()">Post Question</button>
+  <p id="questionMsg"></p>
+ </div>
+ <div class="heading">Community Questions</div>
+ <div id="communityList"><div class="empty">Loading questions...</div></div>
+</section>
 
-    searchEl.addEventListener("input", e => renderTableRows(e.target.value));
+<!-- REVIEWS -->
+<section id="view-reviews" class="view">
+ <div class="heading">Trainer Reviews</div>
+ <div class="card">
+  <h3>Share Company Experience</h3>
+  <p>Share honest feedback about your experience with an AI company.</p>
+  <select id="reviewCompany" class="input"><option value="">Select company</option></select>
+  <select id="reviewRating" class="input">
+   <option value="5">5 — Excellent</option>
+   <option value="4">4 — Good</option>
+   <option value="3">3 — Average</option>
+   <option value="2">2 — Poor</option>
+   <option value="1">1 — Very Poor</option>
+  </select>
+  <textarea id="reviewText" class="input" placeholder="Write your experience..."></textarea>
+  <button class="btn full" onclick="postReview()">Submit Review</button>
+  <p id="reviewMsg"></p>
+ </div>
+ <div class="heading">Community Reviews</div>
+ <div id="reviewsList"><div class="empty">Loading reviews...</div></div>
+</section>
 
-    // ==========================================
-    // 3. TAB SWITCHING & SUPABASE LOADER
-    // ==========================================
-    const fallbackData = {
-      companies: [
-        { title: "Outlier AI", description: "Remote RLHF & Hindi/English AI training projects." },
-        { title: "Scale AI (Remotasks)", description: "Data annotation, 3D LiDAR and LLM evaluation." },
-        { title: "DataAnnotation Tech", description: "Flexible remote writing & coding AI tasks." }
-      ],
-      jobs: [
-        { title: "AI Trainer (Hindi / Hinglish)", description: "Remote • Flexible Hours • $15–$25/hr" },
-        { title: "Image Annotation Specialist", description: "Remote • Part-Time • Beginner Friendly" }
-      ],
-      learning: [
-        { title: "Module 1: What is RLHF?", description: "Understand how human feedback trains AI models." },
-        { title: "Module 2: Passing AI Assessment Tests", description: "Tips to clear Outlier & DataAnnotation exams." }
-      ],
-      community: [
-        { title: "Best platform for beginners in India?", description: "Start with Outlier or Remotasks and focus on quality." },
-        { title: "PayPal vs AirTM payout guide", description: "Step-by-step setup for receiving USD payments." }
-      ]
-    };
+<!-- LEARNING -->
+<section id="view-learning" class="view">
+ <div class="heading">Learning Hub</div>
+ <div class="notice">Learning resources are currently informational. Course progress and certificates are not connected to the database yet.</div>
+ <div class="card"><h3>Module 1: Introduction to AI Training</h3><p>Understand AI training, human feedback and data quality.</p><span class="pill">Beginner</span></div>
+ <div class="card"><h3>Module 2: RLHF Fundamentals</h3><p>Learn about reinforcement learning from human feedback.</p><span class="pill">Intermediate</span></div>
+ <div class="card"><h3>Module 3: Data Annotation</h3><p>Explore text, image and audio annotation workflows.</p><span class="pill">Beginner</span></div>
+ <div class="card"><h3>Module 4: AI Assessment Preparation</h3><p>Prepare for AI trainer assessments and quality evaluations.</p><span class="pill">Career Skills</span></div>
+</section>
 
-    function switchTab(tab) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      const target = document.getElementById("view-" + tab);
-      if (target) target.classList.add("active");
+<!-- POINTS -->
+<section id="view-points" class="view">
+ <div class="heading">Points & Rewards</div>
+ <div class="hero">
+  <h1 id="pointsName">Points Coming Soon</h1>
+  <p>Points, referral earnings and withdrawals will be activated after secure rewards backend setup.</p>
+ </div>
+ <div class="notice">Your real reward balance is not yet connected. No demo points or fake earnings are displayed.</div>
+</section>
 
-      document.querySelectorAll(".dock-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === tab);
-      });
+<!-- REPORT -->
+<section id="view-report" class="view">
+ <div class="heading">Report a Suspicious Company</div>
+ <div class="card">
+  <p>Help the community report suspicious recruitment, payment or company activity.</p>
+  <select id="reportCompany" class="input"><option value="">Select company (optional)</option></select>
+  <select id="reportType" class="input">
+   <option value="Payment Issue">Payment Issue</option>
+   <option value="Fake Job">Fake Job</option>
+   <option value="Suspicious Recruitment">Suspicious Recruitment</option>
+   <option value="Other">Other</option>
+  </select>
+  <textarea id="reportDescription" class="input" placeholder="Describe the issue and provide details..."></textarea>
+  <input id="reportEvidence" class="input" placeholder="Evidence URL (optional)">
+  <button class="btn full" onclick="submitReport()">Submit Report</button>
+  <p id="reportMsg"></p>
+ </div>
+</section>
 
-      window.scrollTo({ top: 0, behavior: "smooth" });
+<!-- VERIFICATION -->
+<section id="view-verification" class="view">
+ <div class="heading">Trainer Verification</div>
+ <div class="card">
+  <p>Submit your professional experience for admin review.</p>
+  <label class="form-label">Your expertise</label>
+  <input id="expertise" class="input" placeholder="e.g. RLHF, Data Annotation">
+  <label class="form-label">Experience in years</label>
+  <input id="experience" class="input" type="number" min="0" max="60" placeholder="Years">
+  <label class="form-label">Portfolio URL</label>
+  <input id="portfolio" class="input" placeholder="https://...">
+  <label class="form-label">Description</label>
+  <textarea id="verificationDescription" class="input" placeholder="Describe your experience..."></textarea>
+  <button class="btn full" onclick="submitVerification()">Submit Verification</button>
+  <p id="verificationMsg"></p>
+ </div>
+</section>
 
-      if (tab === "companies") loadSection("companies", "companies-list");
-      if (tab === "jobs") loadSection("jobs", "jobs-list");
-      if (tab === "learning") loadSection("courses", "learning-list", "learning");
-      if (tab === "community") loadSection("questions", "community-list", "community");
-    }
+<!-- PROFILE -->
+<section id="view-profile" class="view">
+ <div class="heading">My Profile</div>
+ <div class="card">
+  <p id="profileEmail">Login to view your profile.</p>
+  <label class="form-label">Full Name</label>
+  <input id="profileName" class="input" placeholder="Your full name">
+  <button class="btn full" onclick="saveProfile()">Save Profile</button>
+  <p id="profileMsg"></p>
+  <hr>
+  <button class="btn secondary full" onclick="loadMyApplications()">My Job Applications</button>
+  <div id="myApplications"></div>
+  <hr>
+  <button class="btn danger full" onclick="signOut()">Logout</button>
+ </div>
+</section>
 
-    async function loadSection(tableName, containerId, fallbackKey = tableName) {
-      const box = document.getElementById(containerId);
-      if (!sb) {
-        renderCards(box, fallbackData[fallbackKey] || []);
-        return;
-      }
-      box.innerHTML = `<div class="list-card"><p>Loading ${tableName}...</p></div>`;
-      try {
-        const { data, error } = await sb.from(tableName).select("*").limit(20);
-        if (error || !data || !data.length) throw new Error("Fallback");
-        renderCards(box, data);
-      } catch {
-        renderCards(box, fallbackData[fallbackKey] || []);
-      }
-    }
+<!-- ACCOUNT -->
+<section id="view-account" class="view">
+ <div class="heading">Account Login / Signup</div>
+ <div class="card">
+  <p>Sign in or create your GlobalAI Tech account.</p>
+  <input id="email" class="input" type="email" placeholder="Email address" autocomplete="email">
+  <input id="password" class="input" type="password" placeholder="Password (minimum 6 characters)" autocomplete="current-password">
+  <div class="row">
+   <button class="btn" onclick="signIn()">Login</button>
+   <button class="btn secondary" onclick="signUp()">Sign Up</button>
+  </div>
+  <p id="authMsg"></p>
+  <div class="notice" style="margin-top:15px">If email confirmation is enabled in Supabase, check your inbox after signup.</div>
+ </div>
+</section>
 
-    function renderCards(box, items) {
-      box.innerHTML = items.map(item => `
-        <div class="list-card">
-          <h3>${item.title || item.name || "Untitled"}</h3>
-          <p>${item.description || item.content || ""}</p>
-        </div>
-      `).join("");
-    }
+<!-- ADMIN -->
+<section id="view-admin" class="view">
+ <div class="heading">Admin Dashboard</div>
+ <div class="notice">Restricted area. Access is checked against the admin_users table and Supabase authentication.</div>
+ <div id="adminContent"><div class="empty">Checking admin access...</div></div>
+</section>
 
-    // ==========================================
-    // 4. SUPABASE AUTH
-    // ==========================================
-    async function signUp() {
-      const msg = document.getElementById("auth-msg");
-      if (!sb) { msg.textContent = "Pehle script me Supabase URL & Key daalein."; return; }
-      const email = document.getElementById("email").value;
-      const password = document.getElementById("password").value;
-      const { error } = await sb.auth.signUp({ email, password });
-      msg.textContent = error ? error.message : "Account ban gaya! Ab Login karein.";
-    }
+<!-- GEMINI PLACEHOLDER -->
+<section id="view-ai" class="view">
+ <div class="heading">Gemini AI Assistant</div>
+ <div class="card">
+  <h3>Coming Soon</h3>
+  <p>AI assistant integration will be added after the core platform is complete. No API key is exposed in this frontend.</p>
+ </div>
+</section>
 
-    async function signIn() {
-      const msg = document.getElementById("auth-msg");
-      if (!sb) { msg.textContent = "Pehle script me Supabase URL & Key daalein."; return; }
-      const email = document.getElementById("email").value;
-      const password = document.getElementById("password").value;
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      msg.textContent = error ? error.message : "Welcome back, " + data.user.email;
-    }
+</main>
 
-    // ==========================================
-    // 5. GEMINI AI (netlify/functions/gemini.js)
-    // ==========================================
-    async function askGemini() {
-      const input = document.getElementById("aiPrompt");
-      const prompt = input.value.trim();
-      if (!prompt) return;
+<!-- BOTTOM MENU -->
+<div class="dock-wrap">
+ <nav class="dock">
+  <button class="active" data-tab="home" onclick="switchTab('home')"><span>🏠</span>Home</button>
+  <button data-tab="jobs" onclick="switchTab('jobs')"><span>💼</span>Jobs</button>
+  <button data-tab="community" onclick="switchTab('community')"><span>💬</span>Community</button>
+  <button data-tab="points" onclick="switchTab('points')"><span>☆</span>Points</button>
+  <button data-tab="account" onclick="switchTab('account')"><span>👤</span>Account</button>
+ </nav>
+</div>
 
-      const chatBox = document.getElementById("chatBox");
-      chatBox.innerHTML += `<div class="msg user">${prompt}</div>`;
-      input.value = "";
-      chatBox.scrollTop = chatBox.scrollHeight;
+<script>
+// =======================================
+// SUPABASE CONFIGURATION
+// =======================================
+// Publishable key is intended for browser use.
+// Keep RLS enabled on all database tables.
+const SUPABASE_URL = "https://pbfwnpuckpbhenpljzne.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_U2G9ApbLXybOgBI8ukqcQA_ClurfdzX";
 
-      try {
-        const res = await fetch("/.netlify/functions/gemini", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt })
-        });
-        const data = await res.json();
-        chatBox.innerHTML += `<div class="msg ai">${data.reply || data.text || "Response received."}</div>`;
-      } catch {
-        chatBox.innerHTML += `<div class="msg ai">AI server connect nahi ho paya. Netlify me GEMINI_API_KEY check karein.</div>`;
-      }
-      chatBox.scrollTop = chatBox.scrollHeight;
-    }
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    function copyReferral() {
-      const link = window.location.origin + "/?ref=globalai";
-      navigator.clipboard?.writeText(link);
-      document.getElementById("ref-msg").textContent = "Referral link copied: " + link;
-    }
+let currentUser = null;
+let isAdmin = false;
+let companiesCache = [];
+let jobsCache = [];
+let questionsCache = [];
 
-    // Init
-    renderTableTabs();
-    renderTableRows();
-  </script>
+// =======================================
+// HELPERS
+// =======================================
+const $ = id => document.getElementById(id);
+
+function esc(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function message(id,text,type=""){
+ const el=$(id);
+ if(!el)return;
+ el.textContent=text;
+ el.className=type;
+}
+
+function dateText(value){
+ if(!value)return "";
+ const d=new Date(value);
+ return isNaN(d)?"":d.toLocaleDateString();
+}
+
+function safeLink(url){
+ try{
+  const u=new URL(url);
+  return ["https:","http:"].includes(u.protocol)?u.href:null;
+ }catch{return null}
+}
+
+function requireLogin(){
+ if(!currentUser){
+  alert("Please login first to use this feature.");
+  switchTab("account");
+  return false;
+ }
+ return true;
+}
+
+function showError(containerId,error){
+ const el=$(containerId);
+ if(el)el.innerHTML=`<div class="empty error">Unable to load data: ${esc(error.message||error)}</div>`;
+}
+
+// =======================================
+// NAVIGATION
+// =======================================
+function switchTab(tab){
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+ const target=$("view-"+tab);
+ if(target)target.classList.add("active");
+
+ document.querySelectorAll(".dock button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.tab===tab);
+ });
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+ if(tab==="home")loadHome();
+ if(tab==="companies")loadCompanies();
+ if(tab==="jobs")loadJobs();
+ if(tab==="community")loadQuestions();
+ if(tab==="reviews")loadReviews();
+ if(tab==="profile")loadProfile();
+ if(tab==="admin")loadAdmin();
+ if(tab==="report")fillCompanyOptions();
+ if(tab==="verification")checkVerification();
+}
+
+// =======================================
+// AUTH
+// =======================================
+async function signUp(){
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ if(!email||password.length<6){
+  message("authMsg","Enter a valid email and password of at least 6 characters.","error");
+  return;
+ }
+ message("authMsg","Creating account...");
+ const {data,error}=await sb.auth.signUp({email,password});
+ if(error){message("authMsg",error.message,"error");return}
+ message("authMsg",data.session?"Account created successfully!":"Signup successful. Check your email for confirmation.","success");
+}
+
+async function signIn(){
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ if(!email||!password){message("authMsg","Enter email and password.","error");return}
+ message("authMsg","Logging in...");
+ const {error}=await sb.auth.signInWithPassword({email,password});
+ if(error){message("authMsg",error.message,"error");return}
+ message("authMsg","Login successful!","success");
+}
+
+async function signOut(){
+ const {error}=await sb.auth.signOut();
+ if(error){alert(error.message);return}
+ switchTab("home");
+}
+
+async function refreshAuth(){
+ const {data}=await sb.auth.getSession();
+ currentUser=data.session?.user||null;
+ await updateAccountUI();
+}
+
+async function updateAccountUI(){
+ $("accountTop").textContent=currentUser?"My Profile":"Login";
+ if(currentUser){
+  $("accountTop").onclick=()=>switchTab("profile");
+  $("profileEmail").textContent=currentUser.email||"Signed in";
+  await checkAdmin();
+ }else{
+  $("accountTop").onclick=()=>switchTab("account");
+  isAdmin=false;
+  $("profileEmail").textContent="Login to view your profile.";
+  $("adminContent").innerHTML='<div class="empty">Admin login required.</div>';
+ }
+}
+
+async function checkAdmin(){
+ isAdmin=false;
+ if(!currentUser)return false;
+ const {data,error}=await sb.from("admin_users")
+  .select("user_id")
+  .eq("user_id",currentUser.id)
+  .maybeSingle();
+ if(!error&&data)isAdmin=true;
+ return isAdmin;
+}
+
+sb.auth.onAuthStateChange((_event,session)=>{
+ currentUser=session?.user||null;
+ setTimeout(async()=>{
+  await updateAccountUI();
+  if(currentUser)loadProfile();
+ },0);
+});
+
+// =======================================
+// HOME
+// =======================================
+async function loadHome(){
+ await Promise.all([loadCompanies(true),loadJobs(true),loadQuestionStats()]);
+}
+
+async function loadQuestionStats(){
+ const {count,error}=await sb.from("questions").select("*",{count:"exact",head:true});
+ $("statQuestions").textContent=error?"—":(count??0);
+}
+
+// =======================================
+// COMPANIES
+// =======================================
+async function loadCompanies(homeOnly=false){
+ const target=homeOnly?"homeCompanies":"companiesList";
+ $(target).innerHTML='<div class="empty">Loading companies...</div>';
+
+ const {data,error}=await sb.from("companies")
+  .select("id,name,website,description,status,created_at")
+  .order("created_at",{ascending:false}).limit(50);
+
+ if(error){showError(target,error);return}
+ companiesCache=data||[];
+ $("statCompanies").textContent=companiesCache.length;
+
+ renderCompanies(target,homeOnly?companiesCache.slice(0,3):companiesCache);
+ fillCompanyOptions();
+}
+
+function renderCompanies(target,items){
+ const box=$(target);
+ if(!items.length){box.innerHTML='<div class="empty">No company listings available yet.</div>';return}
+ box.innerHTML=items.map(c=>{
+  const link=safeLink(c.website);
+  return `<div class="card">
+   <h3>${esc(c.name)}</h3>
+   <p>${esc(c.description||"No description available.")}</p>
+   <div style="margin-top:9px"><span class="pill">${esc(c.status||"Listed")}</span></div>
+   ${link?`<div style="margin-top:10px"><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Official Website ↗</a></div>`:""}
+   <small>${dateText(c.created_at)}</small>
+  </div>`;
+ }).join("");
+}
+
+// =======================================
+// JOBS
+// =======================================
+async function loadJobs(homeOnly=false){
+ const target=homeOnly?"homeJobs":"jobsList";
+ $(target).innerHTML='<div class="empty">Loading jobs...</div>';
+
+ const {data,error}=await sb.from("jobs")
+  .select("id,company_id,company_name,title,description,country,job_type,category,salary_min,salary_max,salary_currency,official_apply_url,source_url,source_name,last_verified_at,status,created_at")
+  .order("created_at",{ascending:false}).limit(50);
+
+ if(error){showError(target,error);return}
+ jobsCache=data||[];
+ $("statJobs").textContent=jobsCache.length;
+ renderJobs(target,homeOnly?jobsCache.slice(0,3):jobsCache);
+}
+
+function renderJobs(target,items){
+ const box=$(target);
+ if(!items.length){box.innerHTML='<div class="empty">No job listings available yet. Please check again later.</div>';return}
+ box.innerHTML=items.map(j=>{
+  const apply=safeLink(j.official_apply_url);
+  const source=safeLink(j.source_url);
+  const salary=j.salary_min!=null||j.salary_max!=null?
+   `${j.salary_currency||""} ${j.salary_min??"—"} - ${j.salary_max??"—"}`:"Salary not specified";
+  return `<div class="card">
+   <h3>${esc(j.title)}</h3>
+   <p>${esc(j.description||"")}</p>
+   <div style="margin-top:9px">
+    <span class="pill">${esc(j.company_name||"Company not specified")}</span>
+    <span class="pill">${esc(j.country||"Location not specified")}</span>
+    <span class="pill">${esc(j.job_type||"Job type not specified")}</span>
+   </div>
+   <p style="margin-top:8px">${esc(salary)}</p>
+   <p>Category: ${esc(j.category||"Not specified")}</p>
+   <p>Status: ${esc(j.status||"Not specified")}</p>
+   <p>Last verified: ${dateText(j.last_verified_at)||"Not specified"}</p>
+   <div class="actions">
+    <button class="btn" onclick="applyJob('${esc(j.id)}')">Apply / Track</button>
+    ${apply?`<button class="btn secondary" onclick="openExternal('${esc(apply)}')">Official Apply ↗</button>`:""}
+   </div>
+   ${source?`<small>Source: ${esc(j.source_name||"Job source")} — <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">View</a></small>`:""}
+  </div>`;
+ }).join("");
+}
+
+function openExternal(url){
+ const safe=safeLink(url);
+ if(safe)window.open(safe,"_blank","noopener,noreferrer");
+}
+
+async function applyJob(jobId){
+ if(!requireLogin())return;
+ const notes=prompt("Add an optional note for your application:")||"";
+ const {error}=await sb.from("job_applications").insert({
+  job_id:jobId,
+  user_id:currentUser.id,
+  notes:notes
+ });
+ if(error){alert("Application could not be saved: "+error.message);return}
+ alert("Application tracking entry saved successfully.");
+}
+
+// =======================================
+// COMMUNITY QUESTIONS
+// =======================================
+async function loadQuestions(){
+ $("communityList").innerHTML='<div class="empty">Loading questions...</div>';
+ const {data,error}=await sb.from("questions")
+  .select("id,user_id,title,description,category,status,created_at")
+  .order("created_at",{ascending:false}).limit(50);
+ if(error){showError("communityList",error);return}
+ questionsCache=data||[];
+ renderQuestions();
+}
+
+function renderQuestions(){
+ const box=$("communityList");
+ if(!questionsCache.length){box.innerHTML='<div class="empty">No questions yet. Be the first to ask!</div>';return}
+ box.innerHTML=questionsCache.map(q=>`
+  <div class="card">
+   <h3>${esc(q.title)}</h3>
+   <p>${esc(q.description||"")}</p>
+   <span class="pill">${esc(q.category||"General")}</span>
+   <span class="pill">${esc(q.status||"Submitted")}</span>
+   <small>${dateText(q.created_at)}</small>
+   <div class="actions"><button class="btn secondary" onclick="showAnswers('${esc(q.id)}')">View Answers</button></div>
+   <div id="answers-${esc(q.id)}"></div>
+   <div id="answer-form-${esc(q.id)}"></div>
+  </div>`).join("");
+}
+
+async function postQuestion(){
+ if(!requireLogin())return;
+ const title=$("questionTitle").value.trim();
+ const description=$("questionDescription").value.trim();
+ const category=$("questionCategory").value;
+ if(!title||!description){message("questionMsg","Please enter a title and description.","error");return}
+ const {error}=await sb.from("questions").insert({
+  user_id:currentUser.id,title,description,category
+ });
+ if(error){message("questionMsg",error.message,"error");return}
+ $("questionTitle").value="";
+ $("questionDescription").value="";
+ message("questionMsg","Question submitted successfully.","success");
+ loadQuestions();
+}
+
+async function showAnswers(questionId){
+ const box=$("answers-"+questionId);
+ const form=$("answer-form-"+questionId);
+ if(!box||!form)return;
+ box.innerHTML='<p>Loading answers...</p>';
+ const {data,error}=await sb.from("answers")
+  .select("id,user_id,answer_text,is_trainer,created_at")
+  .eq("question_id",questionId)
+  .order("created_at",{ascending:true});
+ if(error){box.innerHTML=`<p class="error">${esc(error.message)}</p>`;return}
+ box.innerHTML=data?.length?data.map(a=>`
+  <div class="card">
+   <p>${esc(a.answer_text)}</p>
+   ${a.is_trainer?'<span class="pill">Trainer</span>':""}
+   <small>${dateText(a.created_at)}</small>
+  </div>`).join(""):'<p class="empty">No answers yet.</p>';
+
+ form.innerHTML=currentUser?`
+  <textarea class="input" id="answerInput-${esc(questionId)}" placeholder="Write your answer..."></textarea>
+  <button class="btn full" onclick="postAnswer('${esc(questionId)}')">Submit Answer</button>`:
+  '<p class="notice">Login to answer this question.</p>';
+}
+
+async function postAnswer(questionId){
+ if(!requireLogin())return;
+ const input=$("answerInput-"+questionId);
+ const answer=input?.value.trim();
+ if(!answer)return alert("Please write an answer.");
+ const {error}=await sb.from("answers").insert({
+  question_id:questionId,
+  user_id:currentUser.id,
+  answer_text:answer,
+  is_trainer:false
+ });
+ if(error){alert(error.message);return}
+ showAnswers(questionId);
+}
+
+// =======================================
+// COMPANY REVIEWS
+// =======================================
+async function fillCompanyOptions(){
+ const {data,error}=await sb.from("companies").select("id,name").order("name");
+ if(error)return;
+ companiesCache=data||companiesCache;
+ ["reviewCompany","reportCompany"].forEach(id=>{
+  const el=$(id);
+  if(!el)return;
+  const old=el.value;
+  el.innerHTML=(id==="reportCompany"?'<option value="">Select company (optional)</option>':'<option value="">Select company</option>')+
+   companiesCache.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+  if(old)el.value=old;
+ });
+}
+
+async function postReview(){
+ if(!requireLogin())return;
+ const companyId=$("reviewCompany").value;
+ const rating=Number($("reviewRating").value);
+ const reviewText=$("reviewText").value.trim();
+ if(!companyId||!reviewText){message("reviewMsg","Select a company and write your review.","error");return}
+ const {error}=await sb.from("company_reviews").insert({
+  user_id:currentUser.id,
+  company_id:Number(companyId),
+  rating,
+  review_text:reviewText
+ });
+ if(error){message("reviewMsg",error.message,"error");return}
+ $("reviewText").value="";
+ message("reviewMsg","Review submitted for moderation.","success");
+ loadReviews();
+}
+
+async function loadReviews(){
+ $("reviewsList").innerHTML='<div class="empty">Loading reviews...</div>';
+ const {data,error}=await sb.from("company_reviews")
+  .select("id,company_id,user_id,rating,review_text,status,created_at")
+  .order("created_at",{ascending:false}).limit(50);
+ if(error){showError("reviewsList",error);return}
+ const names={};
+ const {data:companies}=await sb.from("companies").select("id,name");
+ (companies||[]).forEach(c=>names[c.id]=c.name);
+ $("reviewsList").innerHTML=data?.length?data.map(r=>`
+  <div class="card">
+   <h3>${esc(names[r.company_id]||"Company")}</h3>
+   <span class="pill">${"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</span>
+   <p>${esc(r.review_text)}</p>
+   <small>${dateText(r.created_at)} · ${esc(r.status||"Submitted")}</small>
+  </div>`).join(""):'<div class="empty">No reviews available yet.</div>';
+}
+
+// =======================================
+// SCAM REPORTS
+// =======================================
+async function submitReport(){
+ if(!requireLogin())return;
+ const company=$("reportCompany").value;
+ const type=$("reportType").value;
+ const description=$("reportDescription").value.trim();
+ const evidence=$("reportEvidence").value.trim();
+ if(!description){message("reportMsg","Please describe the issue.","error");return}
+ if(evidence&&!safeLink(evidence)){message("reportMsg","Please enter a valid evidence URL.","error");return}
+ const payload={
+  user_id:currentUser.id,
+  report_type:type,
+  description,
+  evidence_url:evidence||null
+ };
+ if(company)payload.company_id=Number(company);
+ const {error}=await sb.from("scam_reports").insert(payload);
+ if(error){message("reportMsg",error.message,"error");return}
+ $("reportDescription").value="";
+ $("reportEvidence").value="";
+ message("reportMsg","Report submitted for review. Thank you.","success");
+}
+
+// =======================================
+// TRAINER VERIFICATION
+// =======================================
+async function checkVerification(){
+ if(!currentUser){$("verificationMsg").textContent="Login to submit verification.";return}
+ const {data,error}=await sb.from("trainer_verifications")
+  .select("status,expertise,created_at")
+  .eq("user_id",currentUser.id)
+  .order("created_at",{ascending:false}).limit(1);
+ if(error)return;
+ if(data?.length){
+  $("verificationMsg").textContent="Latest request: "+(data[0].status||"Submitted");
+ }
+}
+
+async function submitVerification(){
+ if(!requireLogin())return;
+ const expertise=$("expertise").value.trim();
+ const years=Number($("experience").value);
+ const portfolio=$("portfolio").value.trim();
+ const description=$("verificationDescription").value.trim();
+ if(!expertise||!description){message("verificationMsg","Expertise and description are required.","error");return}
+ if(!Number.isInteger(years)||years<0||years>60){message("verificationMsg","Enter a valid experience value.","error");return}
+ if(portfolio&&!safeLink(portfolio)){message("verificationMsg","Enter a valid portfolio URL.","error");return}
+ const {error}=await sb.from("trainer_verifications").insert({
+  user_id:currentUser.id,
+  expertise,
+  experience_years:years,
+  portfolio_url:portfolio||null,
+  description
+ });
+ if(error){message("verificationMsg",error.message,"error");return}
+ message("verificationMsg","Verification request submitted for admin review.","success");
+}
+
+// =======================================
+// PROFILE
+// =======================================
+async function loadProfile(){
+ if(!currentUser)return;
+ $("profileEmail").textContent=currentUser.email||"Signed in";
+ const {data,error}=await sb.from("profiles")
+  .select("id,full_name").eq("id",currentUser.id).maybeSingle();
+ if(!error&&data)$("profileName").value=data.full_name||"";
+}
+
+async function saveProfile(){
+ if(!requireLogin())return;
+ const full_name=$("profileName").value.trim();
+ if(!full_name){message("profileMsg","Enter your name.","error");return}
+ const {error}=await sb.from("profiles").upsert({
+  id:currentUser.id,
+  full_name
+ },{onConflict:"id"});
+ if(error){message("profileMsg",error.message,"error");return}
+ message("profileMsg","Profile saved successfully.","success");
+}
+
+async function loadMyApplications(){
+ if(!requireLogin())return;
+ const box=$("myApplications");
+ box.innerHTML='<p>Loading applications...</p>';
+ const {data,error}=await sb.from("job_applications")
+  .select("id,job_id,applied_at,application_status,notes")
+  .eq("user_id",currentUser.id)
+  .order("created_at",{ascending:false}).limit(30);
+ if(error){box.innerHTML=`<p class="error">${esc(error.message)}</p>`;return}
+ box.innerHTML=data?.length?data.map(a=>`
+  <div class="card">
+   <p>Job ID: ${esc(a.job_id)}</p>
+   <p>Status: ${esc(a.application_status||"Submitted")}</p>
+   <small>${dateText(a.applied_at)}</small>
+  </div>`).join(""):'<p class="empty">No application records found.</p>';
+}
+
+// =======================================
+// ADMIN DASHBOARD
+// =======================================
+async function loadAdmin(){
+ const box=$("adminContent");
+ box.innerHTML='<div class="empty">Checking permissions...</div>';
+ if(!currentUser){box.innerHTML='<div class="empty">Please login first.</div>';return}
+ const allowed=await checkAdmin();
+ if(!allowed){
+  box.innerHTML='<div class="empty error">Access denied. This account is not listed as an administrator.</div>';
+  return;
+ }
+ box.innerHTML='<div class="notice success">Administrator access confirmed.</div><div id="adminStats"></div><div id="adminTables"></div>';
+
+ const tables=[
+  ["Companies","companies"],
+  ["Jobs","jobs"],
+  ["Questions","questions"],
+  ["Company Reviews","company_reviews"],
+  ["Scam Reports","scam_reports"],
+  ["Trainer Verification Requests","trainer_verifications"],
+  ["Job Applications","job_applications"],
+  ["Registered Profiles","profiles"]
+ ];
+
+ let html="";
+ for(const [label,table] of tables){
+  const {count,error}=await sb.from(table).select("*",{count:"exact",head:true});
+  html+=`<div class="card"><h3>${esc(label)}</h3><p>${error?"Count unavailable":(count??0)+" records"}</p></div>`;
+ }
+ $("adminStats").innerHTML=html;
+
+ $("adminTables").innerHTML=`
+  <div class="card">
+   <h3>Admin Information</h3>
+   <p>Signed in as: ${esc(currentUser.email)}</p>
+   <p>Admin ID: ${esc(currentUser.id)}</p>
+   <p>Moderation and record changes must follow the existing RLS policies.</p>
+  </div>
+  <div class="notice">This initial admin dashboard is read-only. We will add moderation controls after checking the existing database policies and allowed status values.</div>`;
+}
+
+// =======================================
+// STARTUP
+// =======================================
+async function initialize(){
+ await refreshAuth();
+ await loadHome();
+}
+initialize();
+</script>
+
 </body>
 </html>
