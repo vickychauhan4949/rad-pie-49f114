@@ -1,164 +1,748 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080f20">
 <title>GlobalAI Tech | Global AI Community</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--bg:#070d1b;--panel:#101b30;--panel2:#14233c;--line:#263b5e;--text:#edf5ff;--muted:#9aacc8;--blue:#36a8ff;--cyan:#36e0e8;--green:#43d6a0;--amber:#ffc66d;--danger:#ff7585}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% -10%,#15335a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;padding:24px 15px;background:#091326;border-right:1px solid var(--line);display:flex;flex-direction:column}.brand{display:flex;gap:11px;align-items:center;padding:4px 10px 25px}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#061326;font-weight:900;font-size:19px;box-shadow:0 0 24px #36a8ff55}.brand strong{display:block;font-size:17px;letter-spacing:.2px}.brand small{color:var(--muted);font-size:11px}.nav-label{color:#7187a9;font-size:10px;letter-spacing:1.5px;padding:12px 12px 7px}.nav{display:grid;gap:5px}.nav button{border:1px solid transparent;background:transparent;color:#aebed7;text-align:left;padding:10px 12px;border-radius:10px;display:flex;align-items:center;gap:11px}.nav button:hover,.nav button.active{background:#142746;border-color:#25466e;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--blue)}.nav .ico{width:20px;text-align:center;color:var(--cyan)}.side-foot{margin-top:auto;padding:13px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}main{min-width:0;padding:26px clamp(16px,3vw,42px) 90px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:25px}.eyebrow{color:var(--cyan);font-size:11px;text-transform:uppercase;letter-spacing:1.6px}.topbar h1{font-size:25px;margin:3px 0 0}.user-chip{border:1px solid var(--line);background:#101c31;padding:8px 12px;border-radius:30px;color:#cbd8eb;font-size:12px}.mobile-brand,.mobile-nav{display:none}.page{display:none}.page.active{display:block;animation:fade .2s ease}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.hero{padding:28px;border:1px solid #28517d;border-radius:18px;background:linear-gradient(115deg,#112b4d,#101c31 65%,#102a3b);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #36a8ff33;border-radius:50%;right:-70px;top:-100px;box-shadow:0 0 0 28px #36a8ff0b,0 0 0 58px #36a8ff08}.hero h2{font-size:clamp(23px,3vw,34px);line-height:1.2;margin:8px 0}.hero p{max-width:650px;color:#b8c9e2;margin:0 0 18px}.btn{border:0;border-radius:10px;padding:10px 15px;background:linear-gradient(100deg,#258df2,#26c9df);color:#041426;font-weight:750}.btn.secondary{background:#1a2b46;color:#dceaff;border:1px solid #355477}.btn.ghost{background:transparent;color:#9edcff;border:1px solid #31557b}.btn:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:16px}.card{grid-column:span 4;background:linear-gradient(145deg,#111f35,#0e192b);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.card.half{grid-column:span 6}.card.full{grid-column:1/-1}.card h3{margin:0 0 9px;font-size:15px}.muted{color:var(--muted)}.small{font-size:12px}.stat{font-size:27px;font-weight:800;letter-spacing:-.7px;margin:5px 0}.stat.blue{color:#6fc4ff}.stat.green{color:var(--green)}.stat.amber{color:var(--amber)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}.section-head h2{font-size:19px;margin:0}.list{display:grid;gap:10px}.item{padding:13px;border:1px solid var(--line);border-radius:12px;background:#0c1729}.item strong{display:block}.tag{display:inline-block;font-size:10px;padding:3px 8px;border-radius:20px;background:#153557;color:#8fd2ff;margin:4px 4px 0 0}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:#aebed7}.field input,.field textarea,.field select{width:100%;background:#091426;color:var(--text);border:1px solid #304664;border-radius:9px;padding:11px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--blue)}.field textarea{min-height:90px;resize:vertical}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.notice{border:1px solid #735a2b;background:#332916;color:#f6d89d;padding:12px;border-radius:10px;font-size:12px}.success{border-color:#236d58;background:#102d29;color:#9af0cf}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#9eb2cf;font-weight:600}.progress{height:7px;border-radius:9px;background:#26364e;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #344967;border-radius:12px}.chat-log{height:260px;overflow:auto;background:#081426;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}.bubble{padding:9px 12px;border-radius:12px;background:#172b48;margin:7px 0;max-width:90%;white-space:pre-wrap}.bubble.me{margin-left:auto;background:#12466a}.locked{opacity:.72}.mobile-nav{position:fixed;bottom:0;left:0;right:0;background:#091326f5;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:10;grid-template-columns:repeat(5,1fr);backdrop-filter:blur(12px)}.mobile-nav button{border:0;background:none;color:#9db0cd;font-size:10px;padding:5px 1px}.mobile-nav button span{display:block;font-size:18px}.mobile-nav button.active{color:var(--cyan)}.footer-note{font-size:11px;color:#7489a8;margin-top:22px}
-@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{display:none}main{padding:17px 14px 100px}.mobile-brand{display:flex;align-items:center;gap:9px;margin-bottom:16px}.mobile-brand .logo{width:32px;height:32px}.mobile-nav{display:grid}.topbar{margin-bottom:17px}.topbar h1{font-size:22px}.card{grid-column:span 6}.card.full{grid-column:1/-1}}
-@media(max-width:540px){.card,.card.half{grid-column:1/-1}.hero{padding:21px}.user-chip{display:none}.grid{gap:10px}.section-head{margin-top:20px}}
+:root{
+--bg:#070d1b;--panel:#101b30;--panel2:#14233c;
+--line:#263b5e;--text:#edf5ff;--muted:#9aacc8;
+--blue:#36a8ff;--cyan:#36e0e8;--green:#43d6a0;
+--amber:#ffc66d;--danger:#ff7585;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;background:radial-gradient(circle at 80% -10%,#15335a 0,transparent 32%),var(--bg);
+color:var(--text);font:15px/1.55 Inter,system-ui,Arial,sans-serif
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}
+.sidebar{
+position:sticky;top:0;height:100vh;padding:24px 15px;
+background:#091326;border-right:1px solid var(--line);
+display:flex;flex-direction:column
+}
+.brand,.mobile-brand{display:flex;gap:11px;align-items:center}
+.brand{padding:4px 10px 25px}
+.logo{
+width:39px;height:39px;border-radius:12px;
+background:linear-gradient(135deg,var(--blue),var(--cyan));
+display:grid;place-items:center;color:#061326;font-weight:900;font-size:19px
+}
+.brand strong{display:block;font-size:17px}
+.brand small{color:var(--muted);font-size:11px}
+.nav-label{color:#7187a9;font-size:10px;letter-spacing:1.5px;padding:12px}
+.nav{display:grid;gap:5px}
+.nav button{
+border:1px solid transparent;background:transparent;color:#aebed7;
+text-align:left;padding:10px 12px;border-radius:10px;
+display:flex;align-items:center;gap:11px
+}
+.nav button:hover,.nav button.active{
+background:#142746;border-color:#25466e;color:#fff
+}
+.nav button.active{box-shadow:inset 3px 0 var(--blue)}
+.nav .ico{width:20px;text-align:center;color:var(--cyan)}
+.side-foot{margin-top:auto;padding:13px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
+main{min-width:0;padding:26px clamp(16px,3vw,42px) 90px;max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:25px}
+.eyebrow{color:var(--cyan);font-size:11px;text-transform:uppercase;letter-spacing:1.6px}
+.topbar h1{font-size:25px;margin:3px 0 0}
+.user-chip{border:1px solid var(--line);background:#101c31;padding:8px 12px;border-radius:30px;color:#cbd8eb;font-size:12px}
+.mobile-brand,.mobile-nav{display:none}
+.page{display:none}
+.page.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{
+padding:28px;border:1px solid #28517d;border-radius:18px;
+background:linear-gradient(115deg,#112b4d,#101c31 65%,#102a3b);
+position:relative;overflow:hidden
+}
+.hero h2{font-size:clamp(23px,3vw,34px);line-height:1.2;margin:8px 0}
+.hero p{max-width:650px;color:#b8c9e2;margin:0 0 18px}
+.btn{
+border:0;border-radius:10px;padding:10px 15px;
+background:linear-gradient(100deg,#258df2,#26c9df);
+color:#041426;font-weight:750
+}
+.btn.secondary{background:#1a2b46;color:#dceaff;border:1px solid #355477}
+.btn.ghost{background:transparent;color:#9edcff;border:1px solid #31557b}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:16px}
+.card{
+grid-column:span 4;background:linear-gradient(145deg,#111f35,#0e192b);
+border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0
+}
+.card.half{grid-column:span 6}
+.card.full{grid-column:1/-1}
+.card h3{margin:0 0 9px;font-size:15px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.stat{font-size:27px;font-weight:800;margin:5px 0}
+.stat.blue{color:#6fc4ff}
+.stat.green{color:var(--green)}
+.stat.amber{color:var(--amber)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}
+.section-head h2{font-size:19px;margin:0}
+.list{display:grid;gap:10px}
+.item{padding:13px;border:1px solid var(--line);border-radius:12px;background:#0c1729}
+.item strong{display:block}
+.tag{display:inline-block;font-size:10px;padding:3px 8px;border-radius:20px;background:#153557;color:#8fd2ff;margin:4px 4px 0 0}
+.field{display:grid;gap:6px;margin:10px 0}
+.field label{font-size:12px;color:#aebed7}
+.field input,.field textarea,.field select{
+width:100%;background:#091426;color:var(--text);
+border:1px solid #304664;border-radius:9px;padding:11px;outline:none
+}
+.field input:focus,.field textarea:focus{border-color:var(--blue)}
+.field textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.notice{border:1px solid #735a2b;background:#332916;color:#f6d89d;padding:12px;border-radius:10px;font-size:12px}
+.success{border-color:#236d58;background:#102d29;color:#9af0cf}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:#9eb2cf}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #344967;border-radius:12px}
+.mobile-nav{
+position:fixed;bottom:0;left:0;right:0;background:#091326f5;
+border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));
+z-index:10;grid-template-columns:repeat(5,1fr);backdrop-filter:blur(12px)
+}
+.mobile-nav button{border:0;background:none;color:#9db0cd;font-size:10px;padding:5px 1px}
+.mobile-nav button span{display:block;font-size:18px}
+.mobile-nav button.active{color:var(--cyan)}
+.footer-note{font-size:11px;color:#7489a8;margin-top:22px}
+.auth-status{min-height:22px;margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:900px){
+.app{grid-template-columns:1fr}.sidebar{display:none}
+main{padding:17px 14px 100px}
+.mobile-brand{display:flex;margin-bottom:16px}
+.mobile-brand .logo{width:32px;height:32px}
+.mobile-nav{display:grid}.topbar{margin-bottom:17px}
+.topbar h1{font-size:22px}.card{grid-column:span 6}
+.card.full{grid-column:1/-1}
+}
+@media(max-width:540px){
+.card,.card.half{grid-column:1/-1}
+.hero{padding:21px}.user-chip{display:none}.grid{gap:10px}
+.section-head{margin-top:20px}
+}
 </style>
 </head>
+
 <body>
 <div class="app">
 <aside class="sidebar">
-  <div class="brand"><div class="logo">G</div><div><strong>GlobalAI Tech</strong><small>Global AI Community</small></div></div>
-  <div class="nav-label">WORKSPACE</div>
-  <nav class="nav" id="sideNav">
-    <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
-    <button data-page="companies"><span class="ico">▦</span>AI Companies</button>
-    <button data-page="jobs"><span class="ico">◈</span>Remote AI Jobs</button>
-    <button data-page="learning"><span class="ico">▤</span>Learning Center</button>
-    <button data-page="community"><span class="ico">◎</span>Community Q&amp;A</button>
-    <button data-page="reviews"><span class="ico">☆</span>Trainer Reviews</button>
-    <button data-page="groups"><span class="ico">♧</span>Trainer Groups</button>
-  </nav>
-  <div class="nav-label">MY ACCOUNT</div>
-  <nav class="nav">
-    <button data-page="points"><span class="ico">✧</span>Points &amp; Rewards</button>
-    <button data-page="referrals"><span class="ico">↗</span>Refer &amp; Earn</button>
-    <button data-page="profile"><span class="ico">◉</span>My Profile</button>
-    <button data-page="admin"><span class="ico">⚙</span>Admin Dashboard</button>
-  </nav>
-  <div class="side-foot">GlobalAI Tech<br>Build skills. Connect. Grow.</div>
+<div class="brand">
+<div class="logo">G</div>
+<div><strong>GlobalAI Tech</strong><small>Global AI Community</small></div>
+</div>
+
+<div class="nav-label">WORKSPACE</div>
+<nav class="nav">
+<button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
+<button data-page="companies"><span class="ico">▦</span>AI Companies</button>
+<button data-page="jobs"><span class="ico">◈</span>Remote AI Jobs</button>
+<button data-page="learning"><span class="ico">▤</span>Learning Center</button>
+<button data-page="community"><span class="ico">◎</span>Community Q&A</button>
+<button data-page="reviews"><span class="ico">☆</span>Trainer Reviews</button>
+<button data-page="groups"><span class="ico">♧</span>Trainer Groups</button>
+</nav>
+
+<div class="nav-label">MY ACCOUNT</div>
+<nav class="nav">
+<button data-page="points"><span class="ico">✧</span>Points &amp; Rewards</button>
+<button data-page="referrals"><span class="ico">↗</span>Refer &amp; Earn</button>
+<button data-page="profile"><span class="ico">◉</span>My Profile</button>
+<button data-page="admin" id="adminNav" hidden><span class="ico">⚙</span>Admin Dashboard</button>
+</nav>
+<div class="side-foot">GlobalAI Tech<br>Build skills. Connect. Grow.</div>
 </aside>
+
 <main>
-  <div class="mobile-brand"><div class="logo">G</div><strong>GlobalAI Tech</strong></div>
-  <header class="topbar"><div><div class="eyebrow">GLOBAL AI NETWORK</div><h1 id="pageTitle">Dashboard</h1></div><div class="user-chip">● &nbsp; Member workspace</div></header>
+<div class="mobile-brand"><div class="logo">G</div><strong>GlobalAI Tech</strong></div>
 
-  <section class="page active" id="dashboard">
-    <div class="hero"><div class="eyebrow">WELCOME TO GLOBALAI TECH</div><h2>Build your future in the AI economy.</h2><p>Discover AI companies, explore opportunities, learn new skills and grow with a global community of AI trainers.</p><div class="row"><button class="btn" data-go="learning">Explore Learning</button><button class="btn secondary" data-go="referrals">Invite &amp; Earn</button></div></div>
-    <div class="grid">
-      <div class="card"><div class="muted small">My Points</div><div class="stat blue" id="dashPoints">0</div><div class="small muted">Points recorded in this browser</div></div>
-      <div class="card"><div class="muted small">Referral Earnings</div><div class="stat green" id="dashEarnings">₹0</div><div class="small muted">No verified payouts recorded</div></div>
-      <div class="card"><div class="muted small">My Referrals</div><div class="stat amber" id="dashReferrals">0</div><div class="small muted">Referral sign-ups tracked here</div></div>
-      <div class="card half"><h3>Explore the platform</h3><div class="list"><div class="item"><strong>AI Companies</strong><span class="muted small">Discover organizations working with AI.</span></div><div class="item"><strong>Community Q&amp;A</strong><span class="muted small">Ask questions and share practical knowledge.</span></div><div class="item"><strong>Points &amp; Referrals</strong><span class="muted small">See how the rewards programme is structured.</span></div></div></div>
-      <div class="card half"><h3>Platform status</h3><p class="muted small">This version provides the responsive website interface. Member accounts, verified rewards, cash payouts and admin permissions must be connected to your existing Supabase tables and policies before going live.</p><span class="tag">Frontend preview</span><span class="tag">Mobile responsive</span><span class="tag">English</span></div>
-    </div>
-  </section>
+<header class="topbar">
+<div><div class="eyebrow">GLOBAL AI NETWORK</div><h1 id="pageTitle">Dashboard</h1></div>
+<div class="user-chip" id="userChip">● Guest workspace</div>
+</header>
 
-  <section class="page" id="companies"><div class="section-head"><h2>Discover AI Companies</h2></div><div class="field"><input id="companySearch" placeholder="Search AI companies or fields..."></div><div class="grid" id="companyList">
-    <div class="card company"><h3>OpenAI</h3><p class="muted small">AI research and product development.</p><span class="tag">AI Research</span><span class="tag">Generative AI</span></div>
-    <div class="card company"><h3>Google DeepMind</h3><p class="muted small">AI research, science and advanced systems.</p><span class="tag">Research</span><span class="tag">Machine Learning</span></div>
-    <div class="card company"><h3>Anthropic</h3><p class="muted small">AI safety and language model development.</p><span class="tag">AI Safety</span><span class="tag">LLMs</span></div>
-    <div class="card company"><h3>Microsoft AI</h3><p class="muted small">AI platforms, cloud services and productivity tools.</p><span class="tag">Cloud AI</span><span class="tag">Enterprise</span></div>
-    <div class="card company"><h3>NVIDIA</h3><p class="muted small">Accelerated computing and AI infrastructure.</p><span class="tag">AI Infrastructure</span></div>
-    <div class="card company"><h3>Hugging Face</h3><p class="muted small">Open machine learning tools and community.</p><span class="tag">Open Source</span></div>
-  </div></section>
+<section class="page active" id="dashboard">
+<div class="hero">
+<div class="eyebrow">WELCOME TO GLOBALAI TECH</div>
+<h2>Build your future in the AI economy.</h2>
+<p>Discover AI companies, explore opportunities, learn new skills and grow with a global community of AI trainers.</p>
+<div class="row">
+<button class="btn" data-go="learning">Explore Learning</button>
+<button class="btn secondary" data-go="referrals">Invite &amp; Earn</button>
+</div>
+</div>
+<div class="grid">
+<div class="card"><div class="muted small">My Points</div><div class="stat blue" id="dashPoints">0</div><div class="small muted">Verified points only</div></div>
+<div class="card"><div class="muted small">Referral Earnings</div><div class="stat green">₹0</div><div class="small muted">No verified payouts</div></div>
+<div class="card"><div class="muted small">My Referrals</div><div class="stat amber">0</div><div class="small muted">Verified referrals only</div></div>
+<div class="card half"><h3>Explore the platform</h3><div class="list">
+<div class="item"><strong>AI Companies</strong><span class="muted small">Discover organizations working with AI.</span></div>
+<div class="item"><strong>Community Q&A</strong><span class="muted small">Ask questions and share knowledge.</span></div>
+<div class="item"><strong>Points & Referrals</strong><span class="muted small">Explore the rewards programme.</span></div>
+</div></div>
+<div class="card half"><h3>Platform status</h3>
+<p class="muted small">Supabase authentication is being connected. Other platform features will be connected step by step.</p>
+<span class="tag">Responsive</span><span class="tag">English</span><span class="tag">Supabase Auth</span>
+</div>
+</div>
+</section>
 
-  <section class="page" id="jobs"><div class="hero"><div class="eyebrow">CAREER OPPORTUNITIES</div><h2>Remote AI Jobs</h2><p>Explore roles across AI training, data annotation, evaluation, research and engineering. Listings will appear here when a verified jobs feed is connected.</p></div><div class="grid"><div class="card full"><h3>Job board</h3><div class="empty">No verified job listings have been published yet.<br><span class="small">The live jobs database and application workflow are pending integration.</span></div></div></div></section>
+<section class="page" id="companies">
+<div class="section-head"><h2>Discover AI Companies</h2></div>
+<div class="field"><input id="companySearch" placeholder="Search AI companies or fields..."></div>
+<div class="grid" id="companyList">
+<div class="card company"><h3>OpenAI</h3><p class="muted small">AI research and product development.</p><span class="tag">AI Research</span><span class="tag">Generative AI</span></div>
+<div class="card company"><h3>Google DeepMind</h3><p class="muted small">AI research, science and advanced systems.</p><span class="tag">Research</span><span class="tag">Machine Learning</span></div>
+<div class="card company"><h3>Anthropic</h3><p class="muted small">AI safety and language model development.</p><span class="tag">AI Safety</span><span class="tag">LLMs</span></div>
+<div class="card company"><h3>Microsoft AI</h3><p class="muted small">AI platforms, cloud services and productivity tools.</p><span class="tag">Cloud AI</span></div>
+<div class="card company"><h3>NVIDIA</h3><p class="muted small">Accelerated computing and AI infrastructure.</p><span class="tag">AI Infrastructure</span></div>
+<div class="card company"><h3>Hugging Face</h3><p class="muted small">Open machine learning tools and community.</p><span class="tag">Open Source</span></div>
+</div>
+</section>
 
-  <section class="page" id="learning"><div class="section-head"><h2>Learning Center</h2></div><div class="grid">
-    <div class="card"><h3>AI Fundamentals</h3><p class="muted small">Understand machine learning, generative AI and common AI terminology.</p><span class="tag">Beginner</span></div>
-    <div class="card"><h3>Prompt Engineering</h3><p class="muted small">Learn to write clear instructions and evaluate model responses.</p><span class="tag">Beginner–Intermediate</span></div>
-    <div class="card"><h3>AI Training &amp; Evaluation</h3><p class="muted small">Explore annotation, ranking, quality review and feedback workflows.</p><span class="tag">Intermediate</span></div>
-    <div class="card"><h3>Responsible AI</h3><p class="muted small">Study safety, privacy, fairness and responsible AI practices.</p><span class="tag">All levels</span></div>
-    <div class="card"><h3>Career Preparation</h3><p class="muted small">Prepare a portfolio, strengthen your profile and understand remote work.</p><span class="tag">Career</span></div>
-    <div class="card"><h3>Practical Projects</h3><p class="muted small">Build hands-on experience through structured AI tasks.</p><span class="tag">Practical</span></div>
-  </div></section>
+<section class="page" id="jobs">
+<div class="hero"><div class="eyebrow">CAREER OPPORTUNITIES</div><h2>Remote AI Jobs</h2><p>Explore roles across AI training, data annotation, evaluation, research and engineering.</p></div>
+<div class="grid"><div class="card full"><h3>Job Board</h3><div class="empty">No verified job listings have been published yet. Jobs database integration is pending.</div></div></div>
+</section>
 
-  <section class="page" id="community"><div class="section-head"><h2>Community Q&amp;A</h2></div><div class="card full"><h3>Ask the community</h3><div class="field"><label>Your question</label><textarea id="qaQuestion" placeholder="What would you like to ask other AI trainers?"></textarea></div><button class="btn" id="postQuestion">Post question</button><p class="muted small">Questions in this preview are saved only in this browser. Public community posting and moderation require Supabase integration.</p></div><div class="section-head"><h2>Recent questions</h2></div><div id="qaList" class="list"></div></section>
+<section class="page" id="learning">
+<div class="section-head"><h2>Learning Center</h2></div>
+<div class="grid">
+<div class="card"><h3>AI Fundamentals</h3><p class="muted small">Understand machine learning and generative AI.</p><span class="tag">Beginner</span></div>
+<div class="card"><h3>Prompt Engineering</h3><p class="muted small">Learn to write clear AI instructions.</p><span class="tag">Beginner–Intermediate</span></div>
+<div class="card"><h3>AI Training & Evaluation</h3><p class="muted small">Explore annotation, ranking and quality review.</p><span class="tag">Intermediate</span></div>
+<div class="card"><h3>Responsible AI</h3><p class="muted small">Study safety, privacy and fairness.</p><span class="tag">All levels</span></div>
+<div class="card"><h3>Career Preparation</h3><p class="muted small">Prepare a portfolio and strengthen your profile.</p><span class="tag">Career</span></div>
+<div class="card"><h3>Practical Projects</h3><p class="muted small">Build hands-on AI experience.</p><span class="tag">Practical</span></div>
+</div>
+</section>
 
-  <section class="page" id="reviews"><div class="section-head"><h2>Trainer Reviews</h2></div><div class="card full"><h3>Share your experience</h3><div class="field"><label>Review title</label><input id="reviewTitle" placeholder="Enter a short title"></div><div class="field"><label>Your review</label><textarea id="reviewBody" placeholder="Share a genuine experience..."></textarea></div><button class="btn" id="postReview">Submit review</button><p class="muted small">Preview reviews are stored locally on this device and are not publicly submitted.</p></div><div class="section-head"><h2>Community reviews</h2></div><div id="reviewList" class="list"></div></section>
+<section class="page" id="community">
+<div class="section-head"><h2>Community Q&amp;A</h2></div>
+<div class="card full">
+<h3>Ask the community</h3>
+<div class="field"><label>Your question</label><textarea id="qaQuestion" placeholder="What would you like to ask other AI trainers?"></textarea></div>
+<button class="btn" id="postQuestion">Post question</button>
+<p class="muted small">Public posting will be enabled after database integration.</p>
+</div>
+<div class="section-head"><h2>Recent questions</h2></div>
+<div id="qaList" class="list"></div>
+</section>
 
-  <section class="page" id="groups"><div class="section-head"><h2>Trainer Groups</h2></div><div class="card full"><h3>AI Trainer India - Open Group 🇮🇳</h3><p class="muted">Project updates, high priority projects and referrals.</p><span class="tag">WhatsApp Community</span><p><a class="btn" style="display:inline-block;text-decoration:none" href="https://chat.whatsapp.com/HMmdQ65x0doHLCERKZssw2?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener">Join WhatsApp Group ↗</a></p></div></section>
+<section class="page" id="reviews">
+<div class="section-head"><h2>Trainer Reviews</h2></div>
+<div class="card full">
+<h3>Share your experience</h3>
+<div class="field"><label>Review title</label><input id="reviewTitle" placeholder="Enter a short title"></div>
+<div class="field"><label>Your review</label><textarea id="reviewBody" placeholder="Share a genuine experience..."></textarea></div>
+<button class="btn" id="postReview">Submit review</button>
+<p class="muted small">Public reviews will be enabled after database integration.</p>
+</div>
+<div class="section-head"><h2>Community reviews</h2></div>
+<div id="reviewList" class="list"></div>
+</section>
 
-  <section class="page" id="points"><div class="hero"><div class="eyebrow">MEMBER REWARDS</div><h2>Points &amp; Rewards</h2><p>Earn points through meaningful participation and eligible contributions. Final reward rules will be managed by the GlobalAI Tech admin team.</p></div><div class="grid">
-    <div class="card"><div class="muted small">Available points</div><div class="stat blue" id="pointsBalance">0</div><p class="muted small">No points have been verified yet.</p></div>
-    <div class="card"><div class="muted small">Reward status</div><div class="stat">Not activated</div><p class="muted small">Redemption will open after backend verification.</p></div>
-    <div class="card"><div class="muted small">Points history</div><div class="stat">0</div><p class="muted small">No transactions recorded.</p></div>
-    <div class="card full"><h3>Ways to earn points</h3><div class="table-wrap"><table><thead><tr><th>Activity</th><th>Reward</th><th>Status</th></tr></thead><tbody><tr><td>Complete your member profile</td><td>Admin configured</td><td>Pending setup</td></tr><tr><td>Participate in community discussions</td><td>Admin configured</td><td>Pending setup</td></tr><tr><td>Post a helpful verified answer</td><td>Admin configured</td><td>Pending setup</td></tr><tr><td>Share a verified contribution</td><td>Admin configured</td><td>Pending setup</td></tr></tbody></table></div><p class="notice">Points shown as zero until real member records and reward rules are connected. No sample or imaginary balance is displayed.</p></div>
-  </div></section>
+<section class="page" id="groups">
+<div class="section-head"><h2>Trainer Groups</h2></div>
+<div class="card full">
+<h3>AI Trainer India - Open Group 🇮🇳</h3>
+<p class="muted">Project updates, high priority projects and referrals.</p>
+<span class="tag">WhatsApp Community</span>
+<p><a class="btn" style="display:inline-block;text-decoration:none" href="https://chat.whatsapp.com/HMmdQ65x0doHLCERKZssw2?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener">Join WhatsApp Group ↗</a></p>
+</div>
+</section>
 
-  <section class="page" id="referrals"><div class="hero"><div class="eyebrow">GROW TOGETHER</div><h2>Refer &amp; Earn</h2><p>Invite people to join GlobalAI Tech. Eligible referrals may earn both reward points and cash after verification under the published programme rules.</p></div><div class="grid">
-    <div class="card"><div class="muted small">Successful referrals</div><div class="stat blue" id="refCount">0</div></div>
-    <div class="card"><div class="muted small">Cash earnings</div><div class="stat green" id="refCash">₹0</div></div>
-    <div class="card"><div class="muted small">Referral points</div><div class="stat amber" id="refPoints">0</div></div>
-    <div class="card full"><h3>Your referral link</h3><p class="muted small">Your link includes a browser-generated referral code. It does not register or verify referrals until the secure referral backend is connected.</p><div class="row"><input id="refLink" readonly style="flex:1;min-width:180px;background:#091426;color:#cfe8ff;border:1px solid #304664;border-radius:9px;padding:11px"><button class="btn" id="copyRef">Copy link</button></div><div id="copyStatus" class="small muted" aria-live="polite"></div></div>
-    <div class="card half"><h3>How it works</h3><div class="list"><div class="item"><strong>1. Share your link</strong><span class="muted small">Invite genuine new members.</span></div><div class="item"><strong>2. Referral verification</strong><span class="muted small">The platform checks eligibility and prevents duplicate or fraudulent referrals.</span></div><div class="item"><strong>3. Earn points + cash</strong><span class="muted small">Rewards are credited after admin approval according to published rules.</span></div></div></div>
-    <div class="card half"><h3>Referral reward rules</h3><p class="muted small">Cash amount, points per referral, qualification criteria and payout minimum will be configured by the admin before launch.</p><div class="notice">Cash earnings are not active yet. This preview does not collect bank details or accept withdrawal requests.</div></div>
-    <div class="card full"><h3>Referral activity</h3><div class="empty">No verified referral activity yet.</div></div>
-  </div></section>
+<section class="page" id="points">
+<div class="hero"><div class="eyebrow">MEMBER REWARDS</div><h2>Points &amp; Rewards</h2><p>Earn points through meaningful participation and eligible contributions.</p></div>
+<div class="grid">
+<div class="card"><div class="muted small">Available points</div><div class="stat blue">0</div><p class="muted small">No points verified yet.</p></div>
+<div class="card"><div class="muted small">Reward status</div><div class="stat">Not activated</div><p class="muted small">Redemption is pending.</p></div>
+<div class="card"><div class="muted small">Points history</div><div class="stat">0</div><p class="muted small">No transactions recorded.</p></div>
+<div class="card full"><h3>Ways to earn points</h3>
+<div class="table-wrap"><table><thead><tr><th>Activity</th><th>Reward</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Complete your member profile</td><td>Admin configured</td><td>Pending setup</td></tr>
+<tr><td>Participate in community discussions</td><td>Admin configured</td><td>Pending setup</td></tr>
+<tr><td>Post a helpful verified answer</td><td>Admin configured</td><td>Pending setup</td></tr>
+</tbody></table></div>
+<p class="notice">Points remain zero until verified database records and reward rules are connected.</p>
+</div>
+</div>
+</section>
 
-  <section class="page" id="profile"><div class="section-head"><h2>My Profile</h2></div><div class="card full"><div class="notice">Profile preview only. Secure sign-in and saved profile data will use your existing Supabase authentication setup once connected.</div><div class="field"><label>Full name</label><input id="profileName" placeholder="Your full name"></div><div class="field"><label>Email address</label><input id="profileEmail" type="email" placeholder="you@example.com"></div><div class="field"><label>Professional headline</label><input id="profileHeadline" placeholder="AI Trainer | AI Evaluator | Prompt Engineer"></div><div class="field"><label>About</label><textarea id="profileAbout" placeholder="Tell the community about your skills and experience"></textarea></div><button class="btn" id="saveProfile">Save preview profile</button><span class="muted small" id="profileStatus"></span></div></section>
+<section class="page" id="referrals">
+<div class="hero"><div class="eyebrow">GROW TOGETHER</div><h2>Refer &amp; Earn</h2><p>Invite people to join GlobalAI Tech. Eligible referrals may earn reward points and cash after verification.</p></div>
+<div class="grid">
+<div class="card"><div class="muted small">Successful referrals</div><div class="stat blue">0</div></div>
+<div class="card"><div class="muted small">Cash earnings</div><div class="stat green">₹0</div></div>
+<div class="card"><div class="muted small">Referral points</div><div class="stat amber">0</div></div>
+<div class="card full"><h3>Your referral link</h3><p class="muted small">Referral tracking will be activated after secure backend integration.</p><div class="row"><input id="refLink" readonly style="flex:1;min-width:180px;background:#091426;color:#cfe8ff;border:1px solid #304664;border-radius:9px;padding:11px"><button class="btn" id="copyRef">Copy link</button></div><div id="copyStatus" class="small muted"></div></div>
+<div class="card half"><h3>How it works</h3><div class="list"><div class="item"><strong>1. Share your link</strong><span class="muted small">Invite genuine new members.</span></div><div class="item"><strong>2. Verify referrals</strong><span class="muted small">Eligibility is checked securely.</span></div><div class="item"><strong>3. Earn points + cash</strong><span class="muted small">Rewards after admin approval.</span></div></div></div>
+<div class="card half"><h3>Reward rules</h3><p class="muted small">Cash amount, points and payout conditions will be configured before launch.</p><div class="notice">Cash earnings and withdrawals are not active yet.</div></div>
+</div>
+</section>
 
-  <section class="page" id="admin"><div class="section-head"><h2>Admin Dashboard</h2></div><div class="notice">Admin controls are not enabled in this frontend preview. Never rely on hiding this page for security. Admin access, reward changes, referral approval and withdrawals must be enforced by Supabase authentication, RLS and server-side checks.</div><div class="grid"><div class="card"><h3>Reward configuration</h3><p class="muted small">Configure points and cash per eligible referral.</p><span class="tag">Backend required</span></div><div class="card"><h3>Referral verification</h3><p class="muted small">Review pending referrals and prevent abuse.</p><span class="tag">Backend required</span></div><div class="card"><h3>Withdrawal approvals</h3><p class="muted small">Approve eligible payouts with an auditable transaction record.</p><span class="tag">Backend required</span></div><div class="card full"><h3>Security checklist</h3><ul class="muted small"><li>Verify admin role on the server, not only in the browser.</li><li>Keep Supabase service-role credentials out of frontend code.</li><li>Use existing RLS policies and secure database functions.</li><li>Record every points and cash transaction with an audit trail.</li></ul></div></div></section>
+<section class="page" id="profile">
+<div class="section-head"><h2>My Profile &amp; Account</h2></div>
 
-  <p class="footer-note">© <span id="year"></span> GlobalAI Tech. All rights reserved. Rewards and referral payouts are subject to official programme terms.</p>
+<div class="card full">
+<h3>Member Account</h3>
+<p class="muted small">Create a new account or sign in to GlobalAI Tech.</p>
+
+<div class="field"><label>Full Name (for signup)</label><input id="authName" autocomplete="name" placeholder="Your full name"></div>
+<div class="field"><label>Email Address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Minimum 6 characters"></div>
+
+<div class="row">
+<button class="btn" id="signupBtn">Create Account</button>
+<button class="btn secondary" id="loginBtn">Login</button>
+<button class="btn ghost" id="resetBtn">Forgot Password</button>
+<button class="btn secondary" id="logoutBtn" hidden>Logout</button>
+</div>
+<p id="authStatus" class="small auth-status" aria-live="polite"></p>
+<p id="authUser" class="small muted">You are not signed in.</p>
+</div>
+
+<div class="card full" style="margin-top:15px">
+<h3>Profile Information</h3>
+<div class="notice">Profile database saving will be connected after checking the existing profiles table permissions.</div>
+<div class="field"><label>Full name</label><input id="profileName" placeholder="Your full name"></div>
+<div class="field"><label>Professional headline</label><input id="profileHeadline" placeholder="AI Trainer | AI Evaluator | Prompt Engineer"></div>
+<div class="field"><label>About</label><textarea id="profileAbout" placeholder="Tell the community about your skills and experience"></textarea></div>
+<button class="btn" id="saveProfile">Save Preview Profile</button>
+<span class="muted small" id="profileStatus"></span>
+</div>
+</section>
+
+<section class="page" id="admin">
+<div class="section-head"><h2>Admin Dashboard</h2></div>
+<div class="notice success">Admin identity is checked against the existing admin_users table. Database RLS policies remain responsible for protecting admin actions.</div>
+<div class="grid">
+<div class="card"><h3>Reward Configuration</h3><p class="muted small">Configure points and cash per eligible referral.</p><span class="tag">Backend integration pending</span></div>
+<div class="card"><h3>Referral Verification</h3><p class="muted small">Review pending referrals and prevent abuse.</p><span class="tag">Backend integration pending</span></div>
+<div class="card"><h3>Withdrawal Approvals</h3><p class="muted small">Review eligible payouts.</p><span class="tag">Backend integration pending</span></div>
+<div class="card full"><h3>Security Checklist</h3><ul class="muted small"><li>Admin access must be verified by Supabase policies.</li><li>Never expose service-role credentials in frontend code.</li><li>Preserve existing database RLS security.</li></ul></div>
+</div>
+</section>
+
+<p class="footer-note">© <span id="year"></span> GlobalAI Tech. All rights reserved.</p>
 </main>
 </div>
-<nav class="mobile-nav" id="mobileNav">
-  <button class="active" data-page="dashboard"><span>⌂</span>Home</button>
-  <button data-page="companies"><span>▦</span>Companies</button>
-  <button data-page="community"><span>◎</span>Community</button>
-  <button data-page="points"><span>✧</span>Points</button>
-  <button data-page="referrals"><span>↗</span>Refer</button>
+
+<nav class="mobile-nav">
+<button class="active" data-page="dashboard"><span>⌂</span>Home</button>
+<button data-page="companies"><span>▦</span>Companies</button>
+<button data-page="community"><span>◎</span>Community</button>
+<button data-page="points"><span>✧</span>Points</button>
+<button data-page="profile"><span>◉</span>Account</button>
 </nav>
+
 <script>
 (function(){
-  const titles={dashboard:"Dashboard",companies:"AI Companies",jobs:"Remote AI Jobs",learning:"Learning Center",community:"Community Q&A",reviews:"Trainer Reviews",groups:"Trainer Groups",points:"Points & Rewards",referrals:"Refer & Earn",profile:"My Profile",admin:"Admin Dashboard"};
-  function showPage(name){
-    if(!titles[name]) return;
-    document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));
-    document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
-    document.getElementById("pageTitle").textContent=titles[name];
-    window.scrollTo({top:0,behavior:"smooth"});
+"use strict";
+
+/* SUPABASE CONNECTION */
+const SUPABASE_URL = "https://pbfwnpuckpbhenpljzne.supabase.co";
+const SUPABASE_KEY = "sb_publishable_U2G9ApbLXybOgBI8ukqcQA_ClurfdzX";
+
+if (!window.supabase) {
+  alert("Supabase library could not load. Please refresh the website.");
+  return;
+}
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+let isAdmin = false;
+let authReady = false;
+
+const $ = id => document.getElementById(id);
+
+const titles = {
+dashboard:"Dashboard",
+companies:"AI Companies",
+jobs:"Remote AI Jobs",
+learning:"Learning Center",
+community:"Community Q&A",
+reviews:"Trainer Reviews",
+groups:"Trainer Groups",
+points:"Points & Rewards",
+referrals:"Refer & Earn",
+profile:"My Profile",
+admin:"Admin Dashboard"
+};
+
+function showPage(name){
+  if(!titles[name]) return;
+
+  if(name === "admin" && !isAdmin){
+    alert("Admin access required. Please sign in with an authorized admin account.");
+    return;
   }
-  document.addEventListener("click",e=>{
-    const b=e.target.closest("[data-page],[data-go]");
-    if(!b)return; showPage(b.dataset.page||b.dataset.go);
+
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.toggle("active",p.id===name);
   });
-  const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
-  const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const render=(id,key,emptyText,mapper)=>{
-    const arr=read(key,[]),el=document.getElementById(id);
-    el.innerHTML=arr.length?arr.map(mapper).join(""):`<div class="empty">${emptyText}</div>`;
+
+  document.querySelectorAll("[data-page]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===name);
+  });
+
+  $("pageTitle").textContent=titles[name];
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-page],[data-go]");
+  if(!b)return;
+  showPage(b.dataset.page||b.dataset.go);
+});
+
+/* AUTH MESSAGES */
+function authMessage(message,success=false){
+  $("authStatus").textContent=message;
+  $("authStatus").style.color=success?"#43d6a0":"#ff9ca8";
+}
+
+/* ADMIN CHECK */
+async function checkAdmin(user){
+  isAdmin=false;
+  $("adminNav").hidden=true;
+
+  if(!user)return;
+
+  const {data,error}=await sb
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(error){
+    console.error("Admin verification error:",error.message);
+    return;
+  }
+
+  isAdmin=!!data;
+  $("adminNav").hidden=!isAdmin;
+}
+
+/* AUTH UI */
+function updateAccountUI(user){
+  currentUser=user||null;
+
+  $("loginBtn").hidden=!!user;
+  $("signupBtn").hidden=!!user;
+  $("resetBtn").hidden=!!user;
+  $("logoutBtn").hidden=!user;
+
+  if(user){
+    $("authUser").textContent="Signed in: "+user.email;
+    $("userChip").textContent="● "+user.email;
+  }else{
+    $("authUser").textContent="You are not signed in.";
+    $("userChip").textContent="● Guest workspace";
+    $("adminNav").hidden=true;
+    isAdmin=false;
+  }
+}
+
+/* SIGN UP */
+$("signupBtn").addEventListener("click",async()=>{
+  const name=$("authName").value.trim();
+  const email=$("authEmail").value.trim();
+  const password=$("authPassword").value;
+
+  if(!name||!email||password.length<6){
+    return authMessage("Enter your name, valid email and password of at least 6 characters.");
+  }
+
+  $("signupBtn").disabled=true;
+  authMessage("Creating your account...");
+
+  try{
+    const {data,error}=await sb.auth.signUp({
+      email,
+      password,
+      options:{data:{full_name:name}}
+    });
+
+    if(error)throw error;
+
+    if(data.session){
+      authMessage("Account created successfully. You are signed in.",true);
+    }else{
+      authMessage("Signup successful. Please check your email and confirm your account.",true);
+    }
+  }catch(error){
+    authMessage(error.message||"Signup failed.");
+  }finally{
+    $("signupBtn").disabled=false;
+  }
+});
+
+/* LOGIN */
+$("loginBtn").addEventListener("click",async()=>{
+  const email=$("authEmail").value.trim();
+  const password=$("authPassword").value;
+
+  if(!email||!password){
+    return authMessage("Enter your email and password.");
+  }
+
+  $("loginBtn").disabled=true;
+  authMessage("Signing in...");
+
+  try{
+    const {error}=await sb.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    authMessage("Login successful.",true);
+  }catch(error){
+    authMessage(error.message||"Login failed.");
+  }finally{
+    $("loginBtn").disabled=false;
+  }
+});
+
+/* PASSWORD RESET */
+$("resetBtn").addEventListener("click",async()=>{
+  const email=$("authEmail").value.trim();
+
+  if(!email){
+    return authMessage("Enter your email address first.");
+  }
+
+  authMessage("Sending password reset email...");
+
+  try{
+    const {error}=await sb.auth.resetPasswordForEmail(email,{
+      redirectTo:location.origin
+    });
+
+    if(error)throw error;
+    authMessage("Password reset email sent. Check your inbox.",true);
+  }catch(error){
+    authMessage(error.message||"Could not send reset email.");
+  }
+});
+
+/* LOGOUT */
+$("logoutBtn").addEventListener("click",async()=>{
+  $("logoutBtn").disabled=true;
+
+  try{
+    const {error}=await sb.auth.signOut();
+    if(error)throw error;
+    authMessage("You have been logged out.",true);
+  }catch(error){
+    authMessage(error.message||"Logout failed.");
+  }finally{
+    $("logoutBtn").disabled=false;
+  }
+});
+
+/* AUTH SESSION */
+sb.auth.onAuthStateChange((event,session)=>{
+  const user=session?.user||null;
+  updateAccountUI(user);
+
+  // Run database checks outside the auth callback.
+  setTimeout(async()=>{
+    if(user){
+      await checkAdmin(user);
+    }
+  },0);
+});
+
+async function initializeAuth(){
+  const {data,error}=await sb.auth.getSession();
+
+  if(error){
+    authMessage(error.message);
+    return;
+  }
+
+  const user=data.session?.user||null;
+  updateAccountUI(user);
+
+  if(user){
+    await checkAdmin(user);
+  }
+
+  authReady=true;
+}
+
+initializeAuth();
+
+/* LOCAL PREVIEW HELPERS */
+const read=(key,fallback)=>{
+  try{return JSON.parse(localStorage.getItem(key))??fallback}
+  catch{return fallback}
+};
+
+const write=(key,value)=>{
+  localStorage.setItem(key,JSON.stringify(value));
+};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+const render=(id,key,emptyText,mapper)=>{
+  const arr=read(key,[]);
+  const el=$(id);
+  el.innerHTML=arr.length
+    ?arr.map(mapper).join("")
+    :`<div class="empty">${emptyText}</div>`;
+};
+
+/* COMMUNITY PREVIEW */
+$("postQuestion").addEventListener("click",()=>{
+  if(!currentUser){
+    alert("Please login before posting a question.");
+    showPage("profile");
+    return;
+  }
+
+  const field=$("qaQuestion");
+  const value=field.value.trim();
+
+  if(!value)return alert("Please enter your question.");
+
+  const arr=read("gai_global_qa",[]);
+  arr.unshift({
+    text:value,
+    date:new Date().toLocaleDateString()
+  });
+
+  write("gai_global_qa",arr);
+  field.value="";
+  renderQA();
+});
+
+function renderQA(){
+  render("qaList","gai_global_qa","No community questions yet.",x=>
+    `<div class="item"><strong>${esc(x.text)}</strong><span class="muted small">${esc(x.date)}</span></div>`
+  );
+}
+
+/* REVIEWS PREVIEW */
+$("postReview").addEventListener("click",()=>{
+  if(!currentUser){
+    alert("Please login before submitting a review.");
+    showPage("profile");
+    return;
+  }
+
+  const title=$("reviewTitle");
+  const body=$("reviewBody");
+
+  if(!title.value.trim()||!body.value.trim()){
+    return alert("Please complete both review fields.");
+  }
+
+  const arr=read("gai_global_reviews",[]);
+  arr.unshift({
+    title:title.value.trim(),
+    body:body.value.trim(),
+    date:new Date().toLocaleDateString()
+  });
+
+  write("gai_global_reviews",arr);
+  title.value="";
+  body.value="";
+  renderReviews();
+});
+
+function renderReviews(){
+  render("reviewList","gai_global_reviews","No reviews have been shared yet.",x=>
+    `<div class="item"><strong>${esc(x.title)}</strong><p class="muted small">${esc(x.body)}</p><span class="muted small">${esc(x.date)}</span></div>`
+  );
+}
+
+/* COMPANY SEARCH */
+$("companySearch").addEventListener("input",e=>{
+  const q=e.target.value.toLowerCase();
+
+  document.querySelectorAll(".company").forEach(c=>{
+    c.style.display=c.textContent.toLowerCase().includes(q)?"":"none";
+  });
+});
+
+/* REFERRAL LINK PREVIEW */
+const codeKey="gai_global_ref_code";
+let code=localStorage.getItem(codeKey);
+
+if(!code){
+  code="GAI-"+Math.random().toString(36).slice(2,8).toUpperCase();
+  localStorage.setItem(codeKey,code);
+}
+
+const base=location.href.split("?")[0].split("#")[0];
+$("refLink").value=base+"?ref="+encodeURIComponent(code);
+
+$("copyRef").addEventListener("click",async()=>{
+  try{
+    await navigator.clipboard.writeText($("refLink").value);
+    $("copyStatus").textContent="Link copied.";
+  }catch{
+    $("refLink").select();
+    document.execCommand("copy");
+    $("copyStatus").textContent="Copy the selected link.";
+  }
+});
+
+/* PROFILE PREVIEW */
+$("saveProfile").addEventListener("click",()=>{
+  if(!currentUser){
+    alert("Please login before saving your profile.");
+    showPage("profile");
+    return;
+  }
+
+  const data={
+    name:$("profileName").value.trim(),
+    headline:$("profileHeadline").value.trim(),
+    about:$("profileAbout").value.trim()
   };
-  document.getElementById("postQuestion").addEventListener("click",()=>{
-    const field=document.getElementById("qaQuestion"),value=field.value.trim();if(!value)return alert("Please enter your question.");
-    const arr=read("gai_global_qa",[]);arr.unshift({text:value,date:new Date().toLocaleDateString()});write("gai_global_qa",arr);field.value="";renderQA();
-  });
-  function renderQA(){render("qaList","gai_global_qa","No community questions yet.",x=>`<div class="item"><strong>${esc(x.text)}</strong><span class="muted small">${esc(x.date)}</span></div>`)}
-  document.getElementById("postReview").addEventListener("click",()=>{
-    const t=document.getElementById("reviewTitle"),b=document.getElementById("reviewBody");if(!t.value.trim()||!b.value.trim())return alert("Please complete both review fields.");
-    const arr=read("gai_global_reviews",[]);arr.unshift({title:t.value.trim(),body:b.value.trim(),date:new Date().toLocaleDateString()});write("gai_global_reviews",arr);t.value="";b.value="";renderReviews();
-  });
-  function renderReviews(){render("reviewList","gai_global_reviews","No reviews have been shared yet.",x=>`<div class="item"><strong>${esc(x.title)}</strong><p class="muted small">${esc(x.body)}</p><span class="muted small">${esc(x.date)}</span></div>`)}
-  document.getElementById("companySearch").addEventListener("input",e=>{
-    const q=e.target.value.toLowerCase();document.querySelectorAll(".company").forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?"":"none");
-  });
-  const codeKey="gai_global_ref_code";
-  let code=localStorage.getItem(codeKey);
-  if(!code){code="GAI-"+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.setItem(codeKey,code)}
-  const base=location.href.split("?")[0].split("#")[0];
-  document.getElementById("refLink").value=base+"?ref="+encodeURIComponent(code);
-  document.getElementById("copyRef").addEventListener("click",async()=>{
-    const input=document.getElementById("refLink");try{await navigator.clipboard.writeText(input.value);document.getElementById("copyStatus").textContent="Link copied."}catch{input.select();document.execCommand("copy");document.getElementById("copyStatus").textContent="Copy the selected link."}
-  });
-  document.getElementById("saveProfile").addEventListener("click",()=>{
-    const data={name:document.getElementById("profileName").value,email:document.getElementById("profileEmail").value,headline:document.getElementById("profileHeadline").value,about:document.getElementById("profileAbout").value};
-    write("gai_global_profile_preview",data);document.getElementById("profileStatus").textContent=" Preview saved on this device only.";
-  });
-  const p=read("gai_global_profile_preview",null);if(p){document.getElementById("profileName").value=p.name||"";document.getElementById("profileEmail").value=p.email||"";document.getElementById("profileHeadline").value=p.headline||"";document.getElementById("profileAbout").value=p.about||""}
-  document.getElementById("year").textContent=new Date().getFullYear();
-  renderQA();renderReviews();
-  // The query parameter is only a referral-code hint. It does not verify or credit a referral.
-  const params=new URLSearchParams(location.search);if(params.get("ref"))sessionStorage.setItem("gai_referral_hint",params.get("ref"));
+
+  write("gai_global_profile_preview",data);
+  $("profileStatus").textContent=" Preview saved on this device only.";
+});
+
+const savedProfile=read("gai_global_profile_preview",null);
+
+if(savedProfile){
+  $("profileName").value=savedProfile.name||"";
+  $("profileHeadline").value=savedProfile.headline||"";
+  $("profileAbout").value=savedProfile.about||"";
+}
+
+/* INITIAL DISPLAY */
+$("year").textContent=new Date().getFullYear();
+renderQA();
+renderReviews();
+
+const params=new URLSearchParams(location.search);
+if(params.get("ref")){
+  sessionStorage.setItem("gai_referral_hint",params.get("ref"));
+}
+
 })();
 </script>
 </body>
