@@ -1,11 +1,169 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trainer Groups | GlobalAI Tech</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trainer Groups | GlobalAI Tech</title>
+
+<style>
+:root{
+--bg:#070d1b;
+--panel:#101b30;
+--blue:#2588ff;
+--cyan:#00d4ff;
+--text:#f4f7ff;
+--muted:#9aabc5;
+--border:#20334f;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+}
+header{
+padding:22px 6%;
+background:#0c172b;
+border-bottom:1px solid var(--border);
+}
+.brand{font-size:22px;font-weight:bold;color:var(--cyan)}
+.container{max-width:1100px;margin:auto;padding:30px 18px}
+.hero{
+padding:35px 25px;
+border-radius:18px;
+background:linear-gradient(120deg,#103667,#101b30);
+border:1px solid var(--border);
+}
+h1{font-size:30px;margin:0 0 12px}
+p{color:var(--muted);line-height:1.6}
+input{
+width:100%;
+padding:15px;
+margin-top:20px;
+background:#091426;
+border:1px solid var(--border);
+border-radius:9px;
+color:white;
+outline:none;
+}
+.filters{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin:25px 0;
+}
+.filters button{
+padding:10px 17px;
+border-radius:20px;
+border:1px solid var(--border);
+background:#14243d;
+color:white;
+cursor:pointer;
+}
+.filters button.active,
+.filters button:hover{background:var(--blue)}
+.section-title{margin:30px 0 18px}
+.groups{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:17px;
+}
+.group{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:14px;
+padding:22px;
+}
+.group-icon{font-size:38px}
+.group h3{margin:14px 0 8px}
+.tag{
+display:inline-block;
+background:#1b3150;
+color:#b8d8ff;
+padding:6px 10px;
+border-radius:6px;
+font-size:12px;
+}
+.group p{min-height:65px}
+.join{
+display:block;
+text-align:center;
+padding:12px;
+background:var(--blue);
+color:white;
+text-decoration:none;
+border-radius:8px;
+margin-top:17px;
+font-weight:bold;
+}
+.join:hover{background:#0870e5}
+.join.disabled{
+background:#26354a;
+color:#9aabc5;
+cursor:not-allowed;
+}
+.empty{
+grid-column:1/-1;
+padding:30px;
+text-align:center;
+border:1px dashed var(--border);
+border-radius:12px;
+color:var(--muted);
+}
+.info{
+margin-top:25px;
+padding:17px;
+background:#111e32;
+border-radius:10px;
+color:var(--muted);
+}
+footer{text-align:center;padding:25px;color:var(--muted)}
+</style>
 </head>
+
 <body>
-  <h1>GlobalAI Tech Trainer Groups</h1>
+
+<header>
+<div class="brand">GlobalAI Tech</div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<h1>Trainer Groups</h1>
+<p>Connect with AI trainers, exchange knowledge, discuss projects and grow together with the global AI community.</p>
+
+<input id="searchInput"
+placeholder="Search groups and communities...">
+</section>
+
+<div class="filters">
+<button class="active" data-category="all">All Groups</button>
+<button data-category="AI Training">AI Training</button>
+<button data-category="Data Annotation">Data Annotation</button>
+<button data-category="Machine Learning">Machine Learning</button>
+<button data-category="Beginner">Beginner</button>
+<button data-category="Advanced">Advanced</button>
+</div>
+
+<h2 class="section-title">Explore Communities</h2>
+
+<div class="groups" id="groupList"></div>
+
+<div class="info">
+<strong>Grow Together with GlobalAI Tech</strong>
+<p>More trainer communities and member-created groups will be added. Group membership and member counts will be connected to Supabase later.</p>
+</div>
+
+</main>
+
+<footer>
+© 2026 GlobalAI Tech | Global AI Community
+</footer>
+
+<script src="../assets/js/groups.js" defer></script>
+
 </body>
 </html>
