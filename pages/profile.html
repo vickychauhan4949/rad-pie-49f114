@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1b">
 <title>My Profile | GlobalAI Tech</title>
 
 <style>
@@ -24,11 +25,34 @@ color:var(--text);
 font-family:Arial,sans-serif;
 }
 header{
-padding:22px 6%;
+padding:20px 5%;
 background:#0c172b;
 border-bottom:1px solid var(--border);
 }
-.brand{font-size:22px;font-weight:bold;color:var(--cyan)}
+.brand{
+font-size:22px;
+font-weight:bold;
+color:var(--cyan);
+margin-bottom:16px;
+}
+.nav{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+}
+.nav a{
+color:#c8d5e8;
+text-decoration:none;
+font-size:13px;
+padding:9px 12px;
+border:1px solid var(--border);
+border-radius:7px;
+}
+.nav a:hover,.nav a.active{
+background:#15365d;
+color:var(--cyan);
+border-color:var(--blue);
+}
 .container{max-width:1000px;margin:auto;padding:30px 18px}
 .hero{
 padding:30px 24px;
@@ -148,6 +172,8 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 h1{font-size:25px}
 .form-grid{grid-template-columns:1fr}
 .full{grid-column:auto}
+.nav{gap:7px}
+.nav a{font-size:12px;padding:8px 10px}
 }
 </style>
 </head>
@@ -156,6 +182,20 @@ h1{font-size:25px}
 
 <header>
 <div class="brand">GlobalAI Tech</div>
+
+<nav class="nav">
+<a href="../index.html">Home</a>
+<a href="companies.html">Companies</a>
+<a href="jobs.html">Jobs</a>
+<a href="tasks.html">Tasks</a>
+<a href="learning.html">Learning</a>
+<a href="community.html">Community Q&A</a>
+<a href="reviews.html">Reviews</a>
+<a href="groups.html">Groups</a>
+<a href="rewards.html">Rewards</a>
+<a href="referral.html">Refer & Earn</a>
+<a href="profile.html" class="active">Profile</a>
+</nav>
 </header>
 
 <main class="container">
@@ -178,7 +218,6 @@ h1{font-size:25px}
 <h2>Profile Information</h2>
 
 <form id="profileForm">
-
 <div class="form-grid">
 
 <div class="field">
@@ -219,7 +258,6 @@ h1{font-size:25px}
 </div>
 
 <div id="message" role="status"></div>
-
 </form>
 </section>
 
@@ -231,17 +269,14 @@ h1{font-size:25px}
 <small>My Points</small>
 <h2>0</h2>
 </div>
-
 <div class="stat">
 <small>My Questions</small>
 <h2>0</h2>
 </div>
-
 <div class="stat">
 <small>My Reviews</small>
 <h2>0</h2>
 </div>
-
 <div class="stat">
 <small>My Referrals</small>
 <h2>0</h2>
