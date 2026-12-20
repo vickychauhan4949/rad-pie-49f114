@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,10 +9,14 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#070d1b;color:#eaf2ff}
-header{padding:20px;background:#101b30;border-bottom:1px solid #203b60}
+body{font-family:Arial,sans-serif;background:#070d1b;color:#eaf2ff;padding-bottom:25px}
+header{padding:17px;background:#101b30;border-bottom:1px solid #203b60}
+.header-inner{max-width:1100px;margin:auto}
 header h2{color:#36baff}
 header p{color:#9eafc8;margin-top:7px;font-size:13px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.nav a{color:#cceaff;text-decoration:none;background:#122a48;border:1px solid #28649a;padding:9px 12px;border-radius:8px;font-size:12px}
+.nav a.active{background:#087ac1;color:white}
 .container{max-width:1100px;margin:auto;padding:22px}
 h1{font-size:27px;margin-bottom:10px}
 .sub{color:#91a5c2;margin-bottom:22px}
@@ -42,14 +47,32 @@ footer{text-align:center;padding:25px;color:#7389a6;font-size:12px}
 .task-list{grid-template-columns:1fr}
 .container{padding:15px}
 h1{font-size:23px}
+.nav{gap:6px}
+.nav a{padding:8px 9px;font-size:11px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
+<div class="header-inner">
 <h2>GlobalAI Tech</h2>
 <p>Global AI Community • Work • Learn • Grow</p>
+
+<nav class="nav">
+<a href="../index.html">Home</a>
+<a href="companies.html">Companies</a>
+<a href="jobs.html">Jobs</a>
+<a href="tasks.html" class="active">Tasks</a>
+<a href="learning.html">Learning</a>
+<a href="reviews.html">Reviews</a>
+<a href="groups.html">Groups</a>
+<a href="rewards.html">Rewards</a>
+<a href="referral.html">Refer & Earn</a>
+<a href="profile.html">Profile</a>
+</nav>
+</div>
 </header>
 
 <main class="container">
