@@ -6,6 +6,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const sidebar = document.getElementById("sidebar");
   const menuToggle = document.getElementById("menuToggle");
 
+  if (!buttons.length || !sections.length) {
+    console.warn("Admin dashboard navigation elements not found.");
+    return;
+  }
+
   function openSection(sectionId) {
 
     const target = document.getElementById(sectionId);
@@ -20,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     buttons.forEach(button => {
       button.classList.remove("active");
+      button.setAttribute("aria-pressed", "false");
     });
 
     target.classList.add("active");
@@ -30,9 +36,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (activeButton) {
       activeButton.classList.add("active");
+      activeButton.setAttribute("aria-pressed", "true");
     }
 
-    sidebar.classList.remove("open");
+    if (sidebar) {
+      sidebar.classList.remove("open");
+    }
+
+    if (menuToggle) {
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
 
     window.scrollTo({
       top: 0,
@@ -41,14 +54,34 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   buttons.forEach(button => {
+
+    button.setAttribute(
+      "aria-pressed",
+      button.classList.contains("active") ? "true" : "false"
+    );
+
     button.addEventListener("click", () => {
       openSection(button.dataset.section);
     });
+
   });
 
-  menuToggle.addEventListener("click", () => {
-    sidebar.classList.toggle("open");
-  });
+  if (menuToggle && sidebar) {
+
+    menuToggle.setAttribute("aria-expanded", "false");
+
+    menuToggle.addEventListener("click", () => {
+
+      const isOpen = sidebar.classList.toggle("open");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        isOpen ? "true" : "false"
+      );
+
+    });
+
+  }
 
   console.log("GlobalAI Tech Admin Dashboard Preview Loaded");
 
