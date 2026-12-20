@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070d1b">
 <title>AI Tasks | GlobalAI Tech</title>
 
@@ -27,16 +27,22 @@ h1{font-size:27px;margin-bottom:10px}
 .task h3{font-size:17px;margin-bottom:10px}
 .task p{color:#a6b6ce;font-size:13px;line-height:1.6;margin:8px 0}
 .tag{display:inline-block;background:#123653;color:#66c9ff;padding:5px 9px;border-radius:20px;font-size:11px;margin-bottom:10px}
-.reward{color:#49d9a2;font-weight:bold}
+.reward{color:#49d9a2!important;font-weight:bold}
 .task button{margin-top:12px;width:100%}
+button:disabled{opacity:.5;cursor:not-allowed}
 .panel{margin-top:22px}
 .panel p{color:#a6b6ce;font-size:13px;line-height:1.8}
-input,textarea{width:100%;padding:12px;margin:9px 0;background:#091426;border:1px solid #29435f;border-radius:8px;color:white}
+select,textarea{width:100%;padding:12px;margin:9px 0;background:#091426;border:1px solid #29435f;border-radius:8px;color:white}
 textarea{min-height:100px;resize:vertical}
 .status{color:#49d9a2;font-size:13px;margin-top:10px}
 .notice{background:#172a3d;border:1px solid #31516d;padding:13px;border-radius:9px;color:#a9c8df;font-size:12px;line-height:1.6;margin-top:20px}
 footer{text-align:center;padding:25px;color:#7389a6;font-size:12px}
-@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}.task-list{grid-template-columns:1fr}.container{padding:15px}h1{font-size:23px}}
+@media(max-width:650px){
+.stats{grid-template-columns:1fr 1fr}
+.task-list{grid-template-columns:1fr}
+.container{padding:15px}
+h1{font-size:23px}
+}
 </style>
 </head>
 
@@ -51,111 +57,50 @@ footer{text-align:center;padding:25px;color:#7389a6;font-size:12px}
 <p class="sub">Discover AI projects, complete tasks and grow your professional experience.</p>
 
 <div class="stats">
-<div class="stat"><strong id="availableCount">4</strong><span>Available Tasks</span></div>
+<div class="stat"><strong id="availableCount">0</strong><span>Available Tasks</span></div>
 <div class="stat"><strong id="activeCount">0</strong><span>My Active Tasks</span></div>
-<div class="stat"><strong id="completedCount">0</strong><span>Completed Tasks</span></div>
+<div class="stat"><strong id="completedCount">0</strong><span>Submitted Tasks</span></div>
 </div>
 
 <h2 class="section-title">Explore Available Tasks</h2>
+
 <div class="filters">
-<button class="active" onclick="filterTasks('All',this)">All Tasks</button>
-<button onclick="filterTasks('Data',this)">Data Tasks</button>
-<button onclick="filterTasks('Annotation',this)">Annotation</button>
-<button onclick="filterTasks('Writing',this)">Writing</button>
+<button class="active" data-filter="All">All Tasks</button>
+<button data-filter="Data">Data Tasks</button>
+<button data-filter="Annotation">Annotation</button>
+<button data-filter="Writing">Writing</button>
 </div>
 
 <div class="task-list" id="taskList"></div>
 
 <div class="panel">
 <h2 class="section-title">My Active Tasks</h2>
-<div id="activeTasks"><p>No active tasks yet. Accept an available task to get started.</p></div>
+<div id="activeTasks">
+<p>No active tasks yet.</p>
+</div>
 </div>
 
-<div class="panel" id="submissionPanel">
+<div class="panel">
 <h2 class="section-title">Submit Completed Work</h2>
-<p>Select your accepted task and provide its submission details below.</p>
+<p>Select your accepted task and provide submission details.</p>
+
 <select id="taskSelect">
 <option value="">Select an active task</option>
 </select>
+
 <textarea id="submission" placeholder="Enter your work details or submission link..."></textarea>
-<button class="btn primary" onclick="submitTask()">Submit Work</button>
-<p id="submitMessage" class="status"></p>
+
+<button class="btn primary" id="submitTaskButton">Submit Work</button>
+<p id="submitMessage" class="status" aria-live="polite"></p>
 </div>
 
 <div class="notice">
-<strong>Important:</strong> This platform is being prepared for verified AI projects. Tasks shown here are sample listings, not paid client work. Rewards, payments and withdrawals remain inactive until verified projects and secure backend approval are available.
+<strong>Important:</strong> Current task listings are illustrative. Real client projects, reward approval, payments and withdrawals will be enabled only after verified projects and secure backend integration.
 </div>
 </main>
 
 <footer>© 2026 GlobalAI Tech. All rights reserved.</footer>
 
-<script>
-const tasks=[
-{id:1,title:"AI Data Collection",category:"Data",level:"Beginner",reward:100,description:"Collect and organize structured text data for an AI training dataset."},
-{id:2,title:"Image Annotation",category:"Annotation",level:"Intermediate",reward:150,description:"Review sample images and identify objects using annotation guidelines."},
-{id:3,title:"AI Content Review",category:"Writing",level:"Beginner",reward:80,description:"Review AI-generated sample content for clarity and accuracy."},
-{id:4,title:"Text Classification",category:"Data",level:"Intermediate",reward:120,description:"Classify sample text into categories following project instructions."}
-];
-
-let active=[];
-let completed=[];
-let currentFilter="All";
-
-function renderTasks(){
-const list=document.getElementById("taskList");
-const filtered=tasks.filter(t=>currentFilter==="All"||t.category===currentFilter);
-list.innerHTML=filtered.map(t=>`
-<div class="task">
-<span class="tag">${t.category}</span>
-<h3>${t.title}</h3>
-<p>${t.description}</p>
-<p>Level: ${t.level}</p>
-<p class="reward">Sample points: ${t.reward}</p>
-<button class="btn primary" onclick="acceptTask(${t.id})" ${active.some(a=>a.id===t.id)||completed.some(a=>a.id===t.id)?"disabled":""}>${active.some(a=>a.id===t.id)?"Accepted":completed.some(a=>a.id===t.id)?"Submitted":"Accept Task"}</button>
-</div>`).join("");
-document.getElementById("availableCount").textContent=tasks.filter(t=>!active.some(a=>a.id===t.id)&&!completed.some(a=>a.id===t.id)).length;
-document.getElementById("activeCount").textContent=active.length;
-document.getElementById("completedCount").textContent=completed.length;
-renderActive();
-}
-
-function filterTasks(category,button){
-currentFilter=category;
-document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-renderTasks();
-}
-
-function acceptTask(id){
-const task=tasks.find(t=>t.id===id);
-if(!task||active.some(a=>a.id===id)||completed.some(a=>a.id===id))return;
-active.push(task);
-renderTasks();
-}
-
-function renderActive(){
-const area=document.getElementById("activeTasks");
-const select=document.getElementById("taskSelect");
-select.innerHTML='<option value="">Select an active task</option>'+active.map(t=>`<option value="${t.id}">${t.title}</option>`).join("");
-area.innerHTML=active.length?active.map(t=>`<p>• ${t.title} — <span class="status">In Progress</span></p>`).join(""):"<p>No active tasks yet. Accept an available task to get started.</p>";
-}
-
-function submitTask(){
-const id=Number(document.getElementById("taskSelect").value);
-const details=document.getElementById("submission").value.trim();
-const message=document.getElementById("submitMessage");
-if(!id){message.textContent="Please select an active task.";return}
-if(!details){message.textContent="Please enter your work details.";return}
-const task=active.find(t=>t.id===id);
-if(!task)return;
-completed.push({...task,details});
-active=active.filter(t=>t.id!==id);
-document.getElementById("submission").value="";
-message.textContent="Submission saved in this browser demo. Admin review is not connected yet.";
-renderTasks();
-}
-
-renderTasks();
-</script>
+<script src="../assets/js/tasks.js" defer></script>
 </body>
 </html>
