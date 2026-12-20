@@ -91,14 +91,19 @@ hr{border:0;border-top:1px solid #ffffff15;margin:13px 0}
  </div>
 
  <div class="subheading">Explore platform</div>
- <div class="grid">
-  <button class="quick" onclick="switchTab('companies')">AI Companies <span>🏢</span></button>
-  <button class="quick" onclick="switchTab('jobs')">Remote AI Jobs <span>💼</span></button>
-  <button class="quick" onclick="switchTab('community')">Community Q&A <span>💬</span></button>
-  <button class="quick" onclick="switchTab('learning')">Learning Hub <span>📚</span></button>
-  <button class="quick" onclick="switchTab('reviews')">Trainer Reviews <span>⭐</span></button>
-  <button class="quick" onclick="switchTab('verification')">Get Verified <span>✓</span></button>
- </div>
+
+<div class="grid">
+  <a class="quick" href="pages/companies.html">AI Companies <span>🏢</span></a>
+  <a class="quick" href="pages/jobs.html">Remote AI Jobs <span>💼</span></a>
+  <a class="quick" href="pages/tasks.html">AI Tasks <span>⚡</span></a>
+  <a class="quick" href="pages/learning.html">Learning Center <span>📚</span></a>
+  <a class="quick" href="pages/reviews.html">Trainer Reviews <span>⭐</span></a>
+  <a class="quick" href="pages/groups.html">Trainer Groups <span>👥</span></a>
+  <a class="quick" href="pages/rewards.html">Points & Rewards <span>🎁</span></a>
+  <a class="quick" href="pages/referral.html">Refer & Earn <span>🤝</span></a>
+  <a class="quick" href="pages/profile.html">My Profile <span>👤</span></a>
+  <a class="quick" href="pages/admin.html">Admin Dashboard <span>🛡️</span></a>
+</div>
 
  <div class="heading">Latest AI Companies</div>
  <div id="homeCompanies"><div class="empty">Loading companies...</div></div>
@@ -286,16 +291,32 @@ hr{border:0;border-top:1px solid #ffffff15;margin:13px 0}
 
 </main>
 
+
 <!-- BOTTOM MENU -->
 <div class="dock-wrap">
  <nav class="dock">
-  <button class="active" data-tab="home" onclick="switchTab('home')"><span>🏠</span>Home</button>
-  <button data-tab="jobs" onclick="switchTab('jobs')"><span>💼</span>Jobs</button>
-  <button data-tab="community" onclick="switchTab('community')"><span>💬</span>Community</button>
-  <button data-tab="points" onclick="switchTab('points')"><span>☆</span>Points</button>
-  <button data-tab="account" onclick="switchTab('account')"><span>👤</span>Account</button>
+  <button class="active" data-tab="home" onclick="switchTab('home')">
+   <span>🏠</span>Home
+  </button>
+
+  <button onclick="window.location.href='pages/jobs.html'">
+   <span>💼</span>Jobs
+  </button>
+
+  <button onclick="window.location.href='pages/tasks.html'">
+   <span>⚡</span>Tasks
+  </button>
+
+  <button onclick="window.location.href='pages/groups.html'">
+   <span>👥</span>Groups
+  </button>
+
+  <button data-tab="account" onclick="switchTab('account')">
+   <span>👤</span>Account
+  </button>
  </nav>
 </div>
+
 
 <script>
 // =======================================
