@@ -1,11 +1,202 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trainer Reviews | GlobalAI Tech</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trainer Reviews | GlobalAI Tech</title>
+
+<style>
+:root{
+--bg:#070d1b;
+--panel:#101b30;
+--blue:#2588ff;
+--cyan:#00d4ff;
+--text:#f4f7ff;
+--muted:#9aabc5;
+--border:#20334f;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+}
+header{
+padding:22px 6%;
+background:#0c172b;
+border-bottom:1px solid var(--border);
+}
+.brand{font-size:22px;font-weight:bold;color:var(--cyan)}
+.container{max-width:1100px;margin:auto;padding:28px 18px}
+.hero{
+padding:32px 24px;
+background:linear-gradient(120deg,#103667,#101b30);
+border:1px solid var(--border);
+border-radius:17px;
+}
+h1{font-size:29px;margin:0 0 10px}
+p{color:var(--muted);line-height:1.6}
+.panel{
+background:var(--panel);
+border:1px solid var(--border);
+padding:20px;
+border-radius:13px;
+margin-top:22px;
+}
+input,textarea,select{
+width:100%;
+padding:13px;
+margin-top:10px;
+background:#091426;
+border:1px solid var(--border);
+border-radius:8px;
+color:white;
+outline:none;
+font-family:Arial,sans-serif;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+padding:12px 18px;
+background:var(--blue);
+border:0;
+border-radius:8px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+button:hover{background:#0870e5}
+.submit-btn{width:100%;margin-top:15px}
+.search{margin-top:20px}
+.filters{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin:22px 0;
+}
+.filters button{
+background:#14243d;
+border:1px solid var(--border);
+border-radius:20px;
+}
+.filters button.active{background:var(--blue)}
+.review-list{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+gap:16px;
+}
+.review{
+background:var(--panel);
+border:1px solid var(--border);
+padding:20px;
+border-radius:13px;
+}
+.review h3{margin:10px 0}
+.stars{color:#ffc84b;font-size:20px}
+.company{color:var(--cyan);font-size:14px}
+.review-meta{color:var(--muted);font-size:12px;margin-top:15px}
+.report{
+background:#49302e;
+padding:9px 13px;
+font-size:12px;
+margin-top:15px;
+}
+.empty{
+grid-column:1/-1;
+padding:30px;
+text-align:center;
+border:1px dashed var(--border);
+border-radius:12px;
+color:var(--muted);
+}
+.notice{
+padding:16px;
+margin-top:25px;
+background:#111e32;
+border-radius:10px;
+color:var(--muted);
+font-size:13px;
+}
+footer{text-align:center;padding:25px;color:var(--muted)}
+</style>
 </head>
+
 <body>
-  <h1>Trainer Reviews</h1>
+
+<header>
+<div class="brand">GlobalAI Tech</div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<h1>Trainer Reviews</h1>
+<p>Share your experience, discover community feedback and help other AI trainers make informed decisions about companies and training opportunities.</p>
+
+<div class="search">
+<input id="searchInput" placeholder="Search trainers or companies...">
+</div>
+</section>
+
+<section class="panel">
+<h2>Share Your Experience</h2>
+
+<form id="reviewForm">
+
+<input id="companyName"
+placeholder="Company or Trainer Name"
+maxlength="100" required>
+
+<select id="reviewType" required>
+<option value="">Select Review Type</option>
+<option value="AI Training">AI Training</option>
+<option value="Data Annotation">Data Annotation</option>
+<option value="Remote Work">Remote Work</option>
+<option value="Trainer">Individual Trainer</option>
+</select>
+
+<select id="rating" required>
+<option value="">Select Rating</option>
+<option value="5">★★★★★ - Excellent</option>
+<option value="4">★★★★ - Good</option>
+<option value="3">★★★ - Average</option>
+<option value="2">★★ - Poor</option>
+<option value="1">★ - Very Poor</option>
+</select>
+
+<textarea id="reviewText"
+placeholder="Write about your experience, payment, work quality or support..."
+maxlength="2000" required></textarea>
+
+<button class="submit-btn" type="submit">Submit Review</button>
+
+</form>
+</section>
+
+<h2 style="margin-top:30px">Community Feedback</h2>
+
+<div class="filters">
+<button class="active" data-rating="all">All Reviews</button>
+<button data-rating="5">5 Stars</button>
+<button data-rating="4">4 Stars</button>
+<button data-rating="3">3 Stars</button>
+<button data-rating="low">1–2 Stars</button>
+</div>
+
+<div class="review-list" id="reviewList"></div>
+
+<div class="notice">
+<strong>Important:</strong> Reviews represent individual user experiences and are not independently verified. Do not share private information, passwords or sensitive payment details. GlobalAI Tech admin verification and moderation will be added with the secure backend.
+</div>
+
+</main>
+
+<footer>
+© 2026 GlobalAI Tech | Global AI Community
+</footer>
+
+<script src="../assets/js/reviews.js" defer></script>
+
 </body>
 </html>
