@@ -1,24 +1,47 @@
 
 const STORAGE_KEY = "globalai_community_questions";
+const VOTE_KEY = "globalai_community_votes";
+const REPORT_KEY = "globalai_community_reports";
 
 let activeCategory = "all";
 
-function loadQuestions() {
+function readStorage(key, fallback) {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    const data = JSON.parse(localStorage.getItem(key));
+    return data ?? fallback;
   } catch {
-    return [];
+    return fallback;
   }
 }
 
-let questions = loadQuestions();
+let questions = readStorage(STORAGE_KEY, []);
+let votes = readStorage(VOTE_KEY, []);
+let reports = readStorage(REPORT_KEY, []);
+
+if (!Array.isArray(questions)) questions = [];
+if (!Array.isArray(votes)) votes = [];
+if (!Array.isArray(reports)) reports = [];
+
+questions = questions.map(q => ({
+  ...q,
+  votes: Number(q.votes) || 0,
+  answers: Array.isArray(q.answers) ? q.answers : []
+}));
 
 function saveQuestions() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(questions));
 }
 
+function saveVotes() {
+  localStorage.setItem(VOTE_KEY, JSON.stringify(votes));
+}
+
+function saveReports() {
+  localStorage.setItem(REPORT_KEY, JSON.stringify(reports));
+}
+
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
@@ -28,9 +51,12 @@ function escapeHTML(value) {
 }
 
 function renderQuestions() {
-  const search = document
-    .getElementById("searchInput")
-    .value.toLowerCase();
+  const searchInput = document.getElementById("searchInput");
+  const list = document.getElementById("questionList");
+
+  if (!searchInput || !list) return;
+
+  const search = searchInput.value.trim().toLowerCase();
 
   const filtered = questions.filter(q => {
     const text = (q.title + " " + q.description).toLowerCase();
@@ -40,59 +66,71 @@ function renderQuestions() {
        q.category === activeCategory);
   });
 
-  const list = document.getElementById("questionList");
-
   if (!filtered.length) {
     list.innerHTML =
       '<div class="empty">No questions found. Be the first to ask!</div>';
     return;
   }
 
-  list.innerHTML = filtered.map(q => `
-    <article class="question">
-      <div class="category">${escapeHTML(q.category)}</div>
+  list.innerHTML = filtered.map(q => {
+    const alreadyVoted = votes.includes(String(q.id));
+    const alreadyReported = reports.includes(String(q.id));
 
-      <h3>${escapeHTML(q.title)}</h3>
+    return `
+      <article class="question">
+        <div class="category">${escapeHTML(q.category)}</div>
 
-      <p>${escapeHTML(q.description)}</p>
+        <h3>${escapeHTML(q.title)}</h3>
 
-      <div class="meta">
-        ${escapeHTML(q.author)} · ${escapeHTML(q.date)}
-      </div>
+        <p>${escapeHTML(q.description)}</p>
 
-      <div class="actions">
-        <button data-action="vote" data-id="${q.id}">
-          👍 Helpful (${q.votes})
-        </button>
+        <div class="meta">
+          ${escapeHTML(q.author)} · ${escapeHTML(q.date)}
+        </div>
 
-        <button class="report"
-          data-action="report" data-id="${q.id}">
-          Report
-        </button>
-      </div>
+        <div class="actions">
+          <button
+            data-action="vote"
+            data-id="${escapeHTML(q.id)}"
+            ${alreadyVoted ? "disabled" : ""}>
+            ${alreadyVoted ? "✓ Voted" : "👍 Helpful"} (${q.votes})
+          </button>
 
-      <div class="answer-box">
-        <strong>Answers (${q.answers.length})</strong>
+          <button
+            class="report"
+            data-action="report"
+            data-id="${escapeHTML(q.id)}"
+            ${alreadyReported ? "disabled" : ""}>
+            ${alreadyReported ? "Reported" : "Report"}
+          </button>
+        </div>
 
-        ${q.answers.map(a => `
-          <div class="answer">
-            <strong>${escapeHTML(a.author)}</strong>
-            <p>${escapeHTML(a.text)}</p>
-          </div>
-        `).join("")}
+        <div class="answer-box">
+          <strong>Answers (${q.answers.length})</strong>
 
-        <form class="answer-form" data-id="${q.id}">
-          <textarea name="answer"
-            placeholder="Write your answer..."
-            maxlength="1500" required></textarea>
+          ${q.answers.map(a => `
+            <div class="answer">
+              <strong>${escapeHTML(a.author)}</strong>
+              <p>${escapeHTML(a.text)}</p>
+            </div>
+          `).join("")}
 
-          <button type="submit">Post Answer</button>
-        </form>
-      </div>
-    </article>
-  `).join("");
+          <form class="answer-form" data-id="${escapeHTML(q.id)}">
+            <textarea
+              name="answer"
+              placeholder="Write your answer..."
+              maxlength="1500"
+              required></textarea>
+
+            <button type="submit">Post Answer</button>
+          </form>
+        </div>
+      </article>
+    `;
+  }).join("");
 }
 
+// Post a new question
 document.getElementById("questionForm")
 .addEventListener("submit", event => {
   event.preventDefault();
@@ -101,7 +139,10 @@ document.getElementById("questionForm")
   const category = document.getElementById("questionCategory").value;
   const description = document.getElementById("questionDescription").value.trim();
 
-  if (!title || !category || !description) return;
+  if (!title || !category || !description) {
+    alert("Please complete all question fields.");
+    return;
+  }
 
   questions.unshift({
     id: Date.now().toString(),
@@ -119,6 +160,7 @@ document.getElementById("questionForm")
   renderQuestions();
 });
 
+// Post an answer
 document.getElementById("questionList")
 .addEventListener("submit", event => {
   if (!event.target.matches(".answer-form")) return;
@@ -126,57 +168,67 @@ document.getElementById("questionList")
   event.preventDefault();
 
   const id = event.target.dataset.id;
-  const text = event.target.elements.answer.value.trim();
+  const answerText = event.target.elements.answer.value.trim();
 
-  if (!text) return;
+  if (!answerText) return;
 
   const question = questions.find(q => q.id === id);
-
   if (!question) return;
 
   question.answers.push({
     author: "Community Member",
-    text
+    text: answerText
   });
 
   saveQuestions();
   renderQuestions();
 });
 
+// Helpful vote and report
 document.getElementById("questionList")
 .addEventListener("click", event => {
   const button = event.target.closest("button[data-action]");
+  if (!button || button.disabled) return;
 
-  if (!button) return;
-
-  const question = questions.find(
-    q => q.id === button.dataset.id
-  );
+  const id = button.dataset.id;
+  const question = questions.find(q => q.id === id);
 
   if (!question) return;
 
   if (button.dataset.action === "vote") {
+    if (votes.includes(id)) return;
+
     question.votes++;
+    votes.push(id);
+
+    saveVotes();
+    saveQuestions();
+    renderQuestions();
   }
 
   if (button.dataset.action === "report") {
+    if (reports.includes(id)) return;
+
     const confirmed = confirm(
       "Report this question for admin review?"
     );
 
     if (!confirmed) return;
 
-    alert("Report recorded in this browser preview only.");
-    return;
-  }
+    reports.push(id);
+    saveReports();
 
-  saveQuestions();
-  renderQuestions();
+    alert("Report saved in this browser preview. Admin review is not connected yet.");
+
+    renderQuestions();
+  }
 });
 
+// Search
 document.getElementById("searchInput")
 .addEventListener("input", renderQuestions);
 
+// Category filters
 document.querySelectorAll(".filters button")
 .forEach(button => {
   button.addEventListener("click", () => {
