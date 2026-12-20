@@ -1,11 +1,264 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learning Center | GlobalAI Tech</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Center | GlobalAI Tech</title>
+
+<style>
+:root{
+--bg:#070d1b;
+--panel:#101b30;
+--blue:#2588ff;
+--cyan:#00d4ff;
+--text:#f4f7ff;
+--muted:#9aabc5;
+--border:#20334f;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+}
+header{
+padding:22px 6%;
+background:#0c172b;
+border-bottom:1px solid var(--border);
+}
+.brand{font-size:22px;font-weight:bold;color:var(--cyan)}
+.container{max-width:1100px;margin:auto;padding:30px 18px}
+.hero{
+padding:35px 25px;
+border-radius:18px;
+background:linear-gradient(120deg,#103667,#101b30);
+border:1px solid var(--border);
+}
+h1{font-size:30px;margin:0 0 12px}
+p{color:var(--muted);line-height:1.6}
+.search{margin-top:22px}
+input{
+width:100%;
+padding:15px;
+background:#091426;
+border:1px solid var(--border);
+border-radius:9px;
+color:white;
+outline:none;
+}
+.filters{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin:25px 0;
+}
+.filters button{
+padding:10px 17px;
+border-radius:20px;
+border:1px solid var(--border);
+background:#14243d;
+color:white;
+cursor:pointer;
+}
+.filters button.active,
+.filters button:hover{background:var(--blue)}
+.section-title{margin:30px 0 18px}
+.courses{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:17px;
+}
+.course{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:14px;
+padding:21px;
+}
+.course-icon{font-size:35px}
+.course h3{margin:15px 0 8px}
+.tag{
+display:inline-block;
+background:#1b3150;
+color:#b8d8ff;
+padding:6px 10px;
+border-radius:6px;
+font-size:12px;
+margin:5px 4px 5px 0;
+}
+.start{
+display:block;
+text-align:center;
+padding:12px;
+background:var(--blue);
+color:white;
+text-decoration:none;
+border-radius:8px;
+margin-top:17px;
+font-weight:bold;
+}
+.start:hover{background:#0870e5}
+.empty{
+grid-column:1/-1;
+padding:30px;
+text-align:center;
+border:1px dashed var(--border);
+border-radius:12px;
+color:var(--muted);
+}
+.info{
+margin-top:25px;
+padding:17px;
+background:#111e32;
+border-radius:10px;
+color:var(--muted);
+}
+footer{text-align:center;padding:25px;color:var(--muted)}
+</style>
 </head>
+
 <body>
-  <h1>GlobalAI Tech Learning Center</h1>
+
+<header>
+<div class="brand">GlobalAI Tech</div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<h1>Learning Center</h1>
+<p>Learn Artificial Intelligence, explore modern AI tools, develop professional skills and build your future with GlobalAI Tech.</p>
+
+<div class="search">
+<input id="search" placeholder="Search courses and AI skills...">
+</div>
+</section>
+
+<div class="filters">
+<button class="active" data-category="all">All Courses</button>
+<button data-category="Beginner">Beginner</button>
+<button data-category="Intermediate">Intermediate</button>
+<button data-category="Advanced">Advanced</button>
+</div>
+
+<h2 class="section-title">Explore Learning Programs</h2>
+
+<div class="courses" id="courseList"></div>
+
+<div class="info">
+<strong>Learning with GlobalAI Tech</strong>
+<p>Course content and lessons will be added progressively. Currently these are learning-resource links, not completed or certified GlobalAI Tech courses.</p>
+</div>
+
+</main>
+
+<footer>
+© 2026 GlobalAI Tech | Global AI Community
+</footer>
+
+<script>
+const courses=[
+{
+icon:"🤖",
+title:"Introduction to Artificial Intelligence",
+level:"Beginner",
+description:"Understand AI fundamentals, applications and how AI works.",
+url:"https://www.ibm.com/think/topics/artificial-intelligence"
+},
+{
+icon:"💬",
+title:"Prompt Engineering",
+level:"Beginner",
+description:"Learn to write better prompts and work effectively with AI.",
+url:"https://learnprompting.org/"
+},
+{
+icon:"🧠",
+title:"Machine Learning Fundamentals",
+level:"Intermediate",
+description:"Explore machine learning concepts and practical applications.",
+url:"https://developers.google.com/machine-learning/crash-course"
+},
+{
+icon:"📊",
+title:"Data Annotation & AI Training",
+level:"Beginner",
+description:"Understand data labeling, annotation and AI training workflows.",
+url:"https://www.ibm.com/think/topics/data-annotation"
+},
+{
+icon:"💻",
+title:"Python for AI",
+level:"Intermediate",
+description:"Build programming foundations for AI and automation.",
+url:"https://www.python.org/about/gettingstarted/"
+},
+{
+icon:"🚀",
+title:"Deep Learning",
+level:"Advanced",
+description:"Explore neural networks and advanced AI concepts.",
+url:"https://www.deeplearning.ai/"
+},
+{
+icon:"🛠️",
+title:"AI Tools & Productivity",
+level:"Beginner",
+description:"Discover AI tools that improve productivity and creativity.",
+url:"https://www.microsoft.com/en-us/ai"
+},
+{
+icon:"🔬",
+title:"Generative AI",
+level:"Advanced",
+description:"Learn about generative models and modern AI applications.",
+url:"https://www.deeplearning.ai/"
+}
+];
+
+let active="all";
+
+function renderCourses(){
+const search=document.getElementById("search").value.toLowerCase();
+
+const filtered=courses.filter(course=>{
+const matchText=(course.title+" "+course.description).toLowerCase().includes(search);
+const matchLevel=active==="all"||course.level===active;
+return matchText&&matchLevel;
+});
+
+const list=document.getElementById("courseList");
+
+if(!filtered.length){
+list.innerHTML='<div class="empty">No courses found.</div>';
+return;
+}
+
+list.innerHTML=filtered.map(course=>`
+<div class="course">
+<div class="course-icon">${course.icon}</div>
+<h3>${course.title}</h3>
+<span class="tag">${course.level}</span>
+<p>${course.description}</p>
+<a class="start" href="${course.url}" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+</div>
+`).join("");
+}
+
+document.getElementById("search").addEventListener("input",renderCourses);
+
+document.querySelectorAll(".filters button").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+active=button.dataset.category;
+renderCourses();
+});
+});
+
+renderCourses();
+</script>
+
 </body>
 </html>
