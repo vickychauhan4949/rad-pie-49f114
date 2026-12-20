@@ -8,151 +8,261 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#070d1b;color:#eaf2ff}
-header{background:#101b30;padding:20px;border-bottom:1px solid #203957}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#070d1b;
+  color:#eaf2ff;
+}
+
+header{
+  background:#101b30;
+  padding:20px;
+  border-bottom:1px solid #203957;
+}
+
 header h2{color:#36baff}
-header p{color:#91a5c2;font-size:13px;margin-top:7px}
-.container{max-width:1150px;margin:auto;padding:24px}
-h1{font-size:28px;margin-bottom:10px}
-.sub{color:#91a5c2;margin-bottom:25px;line-height:1.6}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:25px}
-.stat,.company{background:#101b30;border:1px solid #203957;border-radius:13px;padding:18px}
-.stat strong{display:block;color:#39baff;font-size:23px;margin-bottom:6px}
-.stat span{font-size:12px;color:#91a5c2}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-input{flex:1;min-width:200px;padding:13px;background:#091426;border:1px solid #29435f;border-radius:9px;color:white}
-select{padding:13px;background:#091426;border:1px solid #29435f;border-radius:9px;color:white}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.company h3{font-size:18px;margin:12px 0 8px}
-.company p{font-size:13px;color:#a6b6ce;line-height:1.7;margin:8px 0}
-.logo{width:48px;height:48px;border-radius:12px;background:#123653;color:#52c5ff;display:grid;place-items:center;font-size:19px;font-weight:bold}
-.tag{display:inline-block;background:#123653;color:#66c9ff;padding:5px 9px;border-radius:20px;font-size:11px}
-.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.btn{display:inline-block;text-decoration:none;background:#087ac1;color:white;padding:10px 14px;border-radius:8px;font-size:12px}
-.btn.secondary{background:#172b43;border:1px solid #31516d;color:#cceaff}
-.empty{color:#91a5c2;text-align:center;padding:30px;grid-column:1/-1}
-.notice{margin-top:25px;padding:15px;background:#172a3d;border:1px solid #31516d;border-radius:10px;color:#a9c8df;font-size:12px;line-height:1.7}
-footer{text-align:center;padding:25px;color:#7389a6;font-size:12px}
+
+header p{
+  color:#91a5c2;
+  font-size:13px;
+  margin-top:7px;
+}
+
+.container{
+  max-width:1150px;
+  margin:auto;
+  padding:24px;
+}
+
+h1{
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+.sub{
+  color:#91a5c2;
+  margin-bottom:25px;
+  line-height:1.6;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin-bottom:25px;
+}
+
+.stat,.company{
+  background:#101b30;
+  border:1px solid #203957;
+  border-radius:13px;
+  padding:18px;
+}
+
+.stat strong{
+  display:block;
+  color:#39baff;
+  font-size:23px;
+  margin-bottom:6px;
+}
+
+.stat span{
+  font-size:12px;
+  color:#91a5c2;
+}
+
+.toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+input{
+  flex:1;
+  min-width:200px;
+  padding:13px;
+  background:#091426;
+  border:1px solid #29435f;
+  border-radius:9px;
+  color:white;
+}
+
+select{
+  padding:13px;
+  background:#091426;
+  border:1px solid #29435f;
+  border-radius:9px;
+  color:white;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.company h3{
+  font-size:18px;
+  margin:12px 0 8px;
+}
+
+.company p{
+  font-size:13px;
+  color:#a6b6ce;
+  line-height:1.7;
+  margin:8px 0;
+}
+
+.logo{
+  width:48px;
+  height:48px;
+  border-radius:12px;
+  background:#123653;
+  color:#52c5ff;
+  display:grid;
+  place-items:center;
+  font-size:19px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+.tag{
+  display:inline-block;
+  background:#123653;
+  color:#66c9ff;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+}
+
+.links{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+
+.btn{
+  display:inline-block;
+  text-decoration:none;
+  background:#087ac1;
+  color:white;
+  padding:10px 14px;
+  border-radius:8px;
+  font-size:12px;
+}
+
+.btn.secondary{
+  background:#172b43;
+  border:1px solid #31516d;
+  color:#cceaff;
+}
+
+.empty{
+  color:#91a5c2;
+  text-align:center;
+  padding:30px;
+  grid-column:1/-1;
+}
+
+.notice{
+  margin-top:25px;
+  padding:15px;
+  background:#172a3d;
+  border:1px solid #31516d;
+  border-radius:10px;
+  color:#a9c8df;
+  font-size:12px;
+  line-height:1.7;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  color:#7389a6;
+  font-size:12px;
+}
+
 @media(max-width:650px){
-.container{padding:15px}
-.grid{grid-template-columns:1fr}
-.stats{grid-template-columns:1fr 1fr}
-h1{font-size:23px}
+  .container{padding:15px}
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  h1{font-size:23px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-<h2>GlobalAI Tech</h2>
-<p>Global AI Community • Work • Learn • Grow</p>
+  <h2>GlobalAI Tech</h2>
+  <p>Global AI Community • Work • Learn • Grow</p>
 </header>
 
 <main class="container">
 
-<h1>AI Companies Directory</h1>
-<p class="sub">Explore leading artificial intelligence companies, discover their technologies and find official career opportunities.</p>
+  <h1>AI Companies Directory</h1>
 
-<div class="stats">
-<div class="stat"><strong id="companyCount">0</strong><span>Listed Companies</span></div>
-<div class="stat"><strong>5</strong><span>AI Categories</span></div>
-<div class="stat"><strong>Global</strong><span>Coverage</span></div>
-</div>
+  <p class="sub">
+    Explore leading artificial intelligence companies, discover their technologies and find official career opportunities.
+  </p>
 
-<div class="toolbar">
-<input type="search" id="companySearch" placeholder="Search companies...">
-<select id="categoryFilter">
-<option value="All">All Categories</option>
-<option value="AI Research">AI Research</option>
-<option value="AI Models">AI Models</option>
-<option value="Cloud AI">Cloud AI</option>
-<option value="AI Hardware">AI Hardware</option>
-<option value="Open Source">Open Source</option>
-</select>
-</div>
+  <div class="stats">
 
-<div class="grid" id="companyList"></div>
+    <div class="stat">
+      <strong id="companyCount">0</strong>
+      <span>Listed Companies</span>
+    </div>
 
-<div class="notice">
-<strong>Important:</strong> GlobalAI Tech provides this directory for informational purposes. Company listings do not imply partnership, endorsement or guaranteed employment. Always verify opportunities through official company websites.
-</div>
+    <div class="stat">
+      <strong>5</strong>
+      <span>AI Categories</span>
+    </div>
+
+    <div class="stat">
+      <strong>Global</strong>
+      <span>Coverage</span>
+    </div>
+
+  </div>
+
+  <div class="toolbar">
+
+    <input
+      type="search"
+      id="companySearch"
+      placeholder="Search companies..."
+    >
+
+    <select id="categoryFilter">
+      <option value="All">All Categories</option>
+      <option value="AI Research">AI Research</option>
+      <option value="AI Models">AI Models</option>
+      <option value="Cloud AI">Cloud AI</option>
+      <option value="AI Hardware">AI Hardware</option>
+      <option value="Open Source">Open Source</option>
+    </select>
+
+  </div>
+
+  <div class="grid" id="companyList"></div>
+
+  <div class="notice">
+    <strong>Important:</strong>
+    GlobalAI Tech provides this directory for informational purposes.
+    Company listings do not imply partnership, endorsement or guaranteed employment.
+    Always verify opportunities through official company websites.
+  </div>
 
 </main>
 
-<footer>© 2026 GlobalAI Tech. All rights reserved.</footer>
+<footer>
+  © 2026 GlobalAI Tech. All rights reserved.
+</footer>
 
-<script>
-const companies=[
-{
-name:"OpenAI",initial:"O",category:"AI Models",
-description:"Develops advanced artificial intelligence models and AI-powered products.",
-website:"https://openai.com/",
-careers:"https://openai.com/careers/"
-},
-{
-name:"Google DeepMind",initial:"G",category:"AI Research",
-description:"Research organization developing artificial intelligence technologies.",
-website:"https://deepmind.google/",
-careers:"https://deepmind.google/careers/"
-},
-{
-name:"Anthropic",initial:"A",category:"AI Models",
-description:"AI safety and research company developing Claude AI.",
-website:"https://www.anthropic.com/",
-careers:"https://www.anthropic.com/careers"
-},
-{
-name:"Microsoft AI",initial:"M",category:"Cloud AI",
-description:"Develops AI products, services and cloud-based AI infrastructure.",
-website:"https://www.microsoft.com/ai",
-careers:"https://careers.microsoft.com/"
-},
-{
-name:"NVIDIA",initial:"N",category:"AI Hardware",
-description:"Builds computing platforms and hardware used for AI development.",
-website:"https://www.nvidia.com/",
-careers:"https://www.nvidia.com/en-us/about-nvidia/careers/"
-},
-{
-name:"Hugging Face",initial:"H",category:"Open Source",
-description:"AI community and platform for sharing models, datasets and tools.",
-website:"https://huggingface.co/",
-careers:"https://apply.workable.com/huggingface/"
-}
-];
-
-function renderCompanies(){
-const search=document.getElementById("companySearch").value.toLowerCase().trim();
-const category=document.getElementById("categoryFilter").value;
-
-const filtered=companies.filter(c=>
-(c.name.toLowerCase().includes(search)||c.description.toLowerCase().includes(search)) &&
-(category==="All"||c.category===category)
-);
-
-document.getElementById("companyCount").textContent=filtered.length;
-
-document.getElementById("companyList").innerHTML=filtered.length?
-filtered.map(c=>`
-<article class="company">
-<div class="logo">${c.initial}</div>
-<span class="tag">${c.category}</span>
-<h3>${c.name}</h3>
-<p>${c.description}</p>
-<div class="links">
-<a class="btn" href="${c.website}" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
-<a class="btn secondary" href="${c.careers}" target="_blank" rel="noopener noreferrer">Career Opportunities ↗</a>
-</div>
-</article>
-`).join("")
-:'<div class="empty">No companies found. Try another search.</div>';
-}
-
-document.getElementById("companySearch").addEventListener("input",renderCompanies);
-document.getElementById("categoryFilter").addEventListener("change",renderCompanies);
-
-renderCompanies();
-</script>
+<script src="../assets/js/companies.js" defer></script>
 
 </body>
 </html>
