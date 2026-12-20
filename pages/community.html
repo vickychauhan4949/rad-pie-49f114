@@ -1,12 +1,9 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Community Q&A | GlobalAI Tech</title>
-
-<style>
+<meta name="theme-color" content="#070d1b">
+<title>Community Q&A | GlobalAI Tech</title><style>
 :root{
 --bg:#070d1b;
 --panel:#101b30;
@@ -24,11 +21,31 @@ color:var(--text);
 font-family:Arial,sans-serif;
 }
 header{
-padding:22px 6%;
+padding:18px 5%;
 background:#0c172b;
 border-bottom:1px solid var(--border);
 }
 .brand{font-size:22px;font-weight:bold;color:var(--cyan)}
+.nav{
+display:flex;
+gap:9px;
+padding:12px 5%;
+background:#0c172b;
+border-bottom:1px solid var(--border);
+overflow-x:auto;
+white-space:nowrap;
+}
+.nav a{
+color:var(--muted);
+text-decoration:none;
+padding:9px 12px;
+border-radius:7px;
+font-size:13px;
+}
+.nav a:hover,.nav a.active{
+background:#142c4c;
+color:var(--cyan);
+}
 .container{max-width:1100px;margin:auto;padding:28px 18px}
 .hero{
 padding:30px 24px;
@@ -37,6 +54,7 @@ background:linear-gradient(120deg,#103667,#101b30);
 border:1px solid var(--border);
 }
 h1{font-size:29px;margin:0 0 10px}
+h2{font-size:21px}
 p{color:var(--muted);line-height:1.6}
 .panel{
 background:var(--panel);
@@ -89,30 +107,11 @@ border-radius:13px;
 margin-bottom:15px;
 }
 .question h3{margin:12px 0}
-.category{
-color:var(--cyan);
-font-size:13px;
-}
-.meta{
-font-size:12px;
-color:var(--muted);
-margin-top:12px;
-}
-.actions{
-display:flex;
-gap:9px;
-flex-wrap:wrap;
-margin-top:15px;
-}
-.actions button{
-font-size:12px;
-padding:9px 12px;
-}
-.answer-box{
-margin-top:15px;
-padding-top:15px;
-border-top:1px solid var(--border);
-}
+.category{color:var(--cyan);font-size:13px}
+.meta{font-size:12px;color:var(--muted);margin-top:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.actions button{font-size:12px;padding:9px 12px}
+.answer-box{margin-top:15px;padding-top:15px;border-top:1px solid var(--border)}
 .answer{
 background:#0b172a;
 padding:13px;
@@ -138,35 +137,38 @@ font-size:13px;
 color:var(--muted);
 }
 footer{text-align:center;padding:25px;color:var(--muted)}
-</style>
-</head>
-
-<body>
-
-<header>
+@media(max-width:600px){
+.container{padding:20px 13px}
+.hero{padding:24px 17px}
+h1{font-size:25px}
+.panel,.question{padding:16px}
+}
+</style></head><body><header>
 <div class="brand">GlobalAI Tech</div>
-</header>
-
-<main class="container">
-
-<section class="hero">
+</header><nav class="nav">
+<a href="../index.html">Home</a>
+<a href="companies.html">Companies</a>
+<a href="jobs.html">Jobs</a>
+<a href="tasks.html">Tasks</a>
+<a href="learning.html">Learning</a>
+<a href="community.html" class="active">Community Q&A</a>
+<a href="reviews.html">Reviews</a>
+<a href="groups.html">Groups</a>
+<a href="rewards.html">Rewards</a>
+<a href="referral.html">Refer & Earn</a>
+<a href="profile.html">Profile</a>
+</nav><main class="container"><section class="hero">
 <h1>Community Q&A</h1>
 <p>Ask questions, share knowledge and connect with AI trainers from around the world.</p>
-
 <div class="search">
 <input id="searchInput" placeholder="Search questions...">
 </div>
-</section>
-
-<section class="panel">
+</section><section class="panel">
 <h2>Ask the Community</h2>
-
-<form id="questionForm">
+<p>Share your question and learn from other community members.</p><form id="questionForm">
 <input id="questionTitle"
 placeholder="Enter your question title"
-maxlength="150" required>
-
-<select id="questionCategory" required>
+maxlength="150" required><select id="questionCategory" required>
 <option value="">Select Category</option>
 <option>AI Training</option>
 <option>Data Annotation</option>
@@ -174,19 +176,13 @@ maxlength="150" required>
 <option>Remote Jobs</option>
 <option>Machine Learning</option>
 <option>General Discussion</option>
-</select>
+</select><textarea id="questionDescription"
+placeholder="Explain your question..."
+maxlength="2000" required></textarea><button type="submit" class="ask-btn">Post Question</button>
 
-<textarea id="questionDescription"
-placeholder="Explain your question..." maxlength="2000"
-required></textarea>
-
-<button type="submit" class="ask-btn">Post Question</button>
 </form>
-</section>
-
-<h2 style="margin-top:30px">Community Questions</h2>
-
-<div class="filters">
+</section><h2 style="margin-top:30px">Community Questions</h2>
+<p>Explore questions and help other AI trainers.</p><div class="filters">
 <button class="active" data-category="all">All</button>
 <button data-category="AI Training">AI Training</button>
 <button data-category="Data Annotation">Data Annotation</button>
@@ -194,23 +190,11 @@ required></textarea>
 <button data-category="Remote Jobs">Remote Jobs</button>
 <button data-category="Machine Learning">Machine Learning</button>
 <button data-category="General Discussion">General</button>
-</div>
-
-<div id="questionList"></div>
-
-<div class="notice">
+</div><div id="questionList"></div><div class="notice">
 <strong>Community Preview:</strong>
 Questions and answers are currently stored in this browser only.
 Supabase, real member accounts, admin moderation and verified trainer badges are not connected yet.
-</div>
-
-</main>
-
-<footer>
+</div></main><footer>
 © 2026 GlobalAI Tech | Global AI Community
-</footer>
-
-<script src="../assets/js/community.js" defer></script>
-
-</body>
+</footer><script src="../assets/js/community.js" defer></script></body>
 </html>
