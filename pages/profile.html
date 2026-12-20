@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Profile | GlobalAI Tech</title>
+
+<style>
+:root{
+--bg:#070d1b;
+--panel:#101b30;
+--blue:#2588ff;
+--cyan:#00d4ff;
+--text:#f4f7ff;
+--muted:#9aabc5;
+--border:#20334f;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+}
+header{
+padding:22px 6%;
+background:#0c172b;
+border-bottom:1px solid var(--border);
+}
+.brand{font-size:22px;font-weight:bold;color:var(--cyan)}
+.container{max-width:1000px;margin:auto;padding:30px 18px}
+.hero{
+padding:30px 24px;
+background:linear-gradient(120deg,#103667,#101b30);
+border:1px solid var(--border);
+border-radius:17px;
+}
+h1{font-size:29px;margin:0 0 10px}
+p{color:var(--muted);line-height:1.6}
+.profile-card{
+display:flex;
+align-items:center;
+gap:20px;
+flex-wrap:wrap;
+background:var(--panel);
+border:1px solid var(--border);
+padding:23px;
+border-radius:14px;
+margin-top:22px;
+}
+.avatar{
+width:85px;height:85px;
+border-radius:50%;
+background:#183b65;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:35px;
+color:var(--cyan);
+overflow:hidden;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profile-info h2{margin:0 0 8px}
+.profile-info p{margin:0}
+.status{
+display:inline-block;
+padding:6px 10px;
+background:#493d24;
+color:#ffd77b;
+border-radius:6px;
+font-size:12px;
+margin-top:10px;
+}
+.panel{
+background:var(--panel);
+border:1px solid var(--border);
+padding:22px;
+border-radius:13px;
+margin-top:22px;
+}
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+.field label{
+display:block;
+margin-top:12px;
+font-size:14px;
+color:#c8d5e8;
+}
+input,textarea,select{
+width:100%;
+padding:13px;
+margin-top:8px;
+background:#091426;
+border:1px solid var(--border);
+border-radius:8px;
+color:white;
+outline:none;
+font-family:Arial,sans-serif;
+}
+textarea{min-height:100px;resize:vertical}
+.full{grid-column:1/-1}
+.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+button{
+padding:12px 20px;
+background:var(--blue);
+border:0;
+border-radius:8px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+button:hover{background:#0870e5}
+button.secondary{background:#26354a}
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:14px;
+margin-top:18px;
+}
+.stat{
+background:#0b172a;
+border:1px solid var(--border);
+padding:18px;
+border-radius:10px;
+}
+.stat small{color:var(--muted)}
+.stat h2{color:var(--cyan);margin:12px 0}
+.notice{
+margin-top:22px;
+padding:16px;
+background:#111e32;
+border-radius:10px;
+color:var(--muted);
+font-size:13px;
+}
+#message{margin-top:12px;color:#53e5a0;font-size:14px}
+footer{text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:600px){
+h1{font-size:25px}
+.form-grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">GlobalAI Tech</div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<h1>My Profile</h1>
+<p>Manage your profile information and view your community activity.</p>
+</section>
+
+<section class="profile-card">
+<div class="avatar" id="avatar">👤</div>
+<div class="profile-info">
+<h2 id="displayName">Your Name</h2>
+<p id="displayEmail">Your email address</p>
+<span class="status">Profile Preview</span>
+</div>
+</section>
+
+<section class="panel">
+<h2>Profile Information</h2>
+
+<form id="profileForm">
+
+<div class="form-grid">
+
+<div class="field">
+<label for="fullName">Full Name</label>
+<input id="fullName" maxlength="80" placeholder="Enter your name">
+</div>
+
+<div class="field">
+<label for="email">Email Address</label>
+<input id="email" type="email" placeholder="Your email address" readonly>
+</div>
+
+<div class="field">
+<label for="country">Country</label>
+<input id="country" maxlength="80" placeholder="Enter your country">
+</div>
+
+<div class="field">
+<label for="profession">Profession</label>
+<input id="profession" maxlength="100" placeholder="AI Trainer, Student, Developer...">
+</div>
+
+<div class="field full">
+<label for="photo">Profile Photo URL (optional)</label>
+<input id="photo" type="url" placeholder="Enter image URL">
+</div>
+
+<div class="field full">
+<label for="about">About Me</label>
+<textarea id="about" maxlength="500" placeholder="Write something about yourself..."></textarea>
+</div>
+
+</div>
+
+<div class="actions">
+<button type="submit">Save Profile</button>
+<button type="button" class="secondary" id="resetBtn">Reset Form</button>
+</div>
+
+<div id="message" role="status"></div>
+
+</form>
+</section>
+
+<section class="panel">
+<h2>My Activity</h2>
+
+<div class="stats">
+<div class="stat">
+<small>My Points</small>
+<h2>0</h2>
+</div>
+
+<div class="stat">
+<small>My Questions</small>
+<h2>0</h2>
+</div>
+
+<div class="stat">
+<small>My Reviews</small>
+<h2>0</h2>
+</div>
+
+<div class="stat">
+<small>My Referrals</small>
+<h2>0</h2>
+</div>
+</div>
+
+<p>Activity statistics will be connected to your verified account data later.</p>
+</section>
+
+<div class="notice">
+<strong>Account Security:</strong> Your email is displayed as read-only in this preview. Profile data is currently saved only in this browser. Secure account synchronization, profile photo storage and activity statistics will be connected to Supabase later. Never enter your password on this profile form.
+</div>
+
+</main>
+
+<footer>
+© 2026 GlobalAI Tech | Global AI Community
+</footer>
+
+<script src="../assets/js/profile.js" defer></script>
+
+</body>
+</html>
