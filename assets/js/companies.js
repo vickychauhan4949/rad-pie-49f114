@@ -54,10 +54,6 @@ const CompaniesManager = (() => {
     }
   ];
 
-  function getAll() {
-    return [...companies];
-  }
-
   function search(query = "", category = "All") {
     const term = query.toLowerCase().trim();
 
@@ -74,16 +70,65 @@ const CompaniesManager = (() => {
     });
   }
 
-  function getCategories() {
-    return [...new Set(companies.map(company => company.category))];
+  function render() {
+    const searchInput = document.getElementById("companySearch");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const companyList = document.getElementById("companyList");
+    const companyCount = document.getElementById("companyCount");
+
+    if (!searchInput || !categoryFilter || !companyList || !companyCount) {
+      return;
+    }
+
+    const filtered = search(
+      searchInput.value,
+      categoryFilter.value
+    );
+
+    companyCount.textContent = filtered.length;
+
+    companyList.innerHTML = filtered.length
+      ? filtered.map(company => `
+        <article class="company">
+          <div class="logo">${company.initial}</div>
+          <span class="tag">${company.category}</span>
+          <h3>${company.name}</h3>
+          <p>${company.description}</p>
+          <div class="links">
+            <a class="btn" href="${company.website}" target="_blank" rel="noopener noreferrer">
+              Official Website ↗
+            </a>
+            <a class="btn secondary" href="${company.careers}" target="_blank" rel="noopener noreferrer">
+              Career Opportunities ↗
+            </a>
+          </div>
+        </article>
+      `).join("")
+      : '<div class="empty">No companies found. Try another search.</div>';
+  }
+
+  function init() {
+    const searchInput = document.getElementById("companySearch");
+    const categoryFilter = document.getElementById("categoryFilter");
+
+    if (!searchInput || !categoryFilter) return;
+
+    searchInput.addEventListener("input", render);
+    categoryFilter.addEventListener("change", render);
+
+    render();
   }
 
   return {
-    getAll,
+    getAll: () => [...companies],
     search,
-    getCategories
+    init
   };
 
 })();
 
 window.CompaniesManager = CompaniesManager;
+
+document.addEventListener("DOMContentLoaded", () => {
+  CompaniesManager.init();
+});
