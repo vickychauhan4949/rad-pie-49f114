@@ -1,12 +1,9 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Refer & Earn | GlobalAI Tech</title>
-
-<style>
+<meta name="theme-color" content="#070d1b">
+<title>Refer & Earn | GlobalAI Tech</title><style>
 :root{
 --bg:#070d1b;
 --panel:#101b30;
@@ -24,20 +21,54 @@ color:var(--text);
 font-family:Arial,sans-serif;
 }
 header{
-padding:22px 6%;
+padding:18px 5%;
 background:#0c172b;
 border-bottom:1px solid var(--border);
 }
-.brand{font-size:22px;font-weight:bold;color:var(--cyan)}
-.container{max-width:1100px;margin:auto;padding:30px 18px}
+.brand{
+font-size:22px;
+font-weight:bold;
+color:var(--cyan);
+}
+.nav{
+display:flex;
+gap:9px;
+padding:12px 5%;
+background:#0c172b;
+border-bottom:1px solid var(--border);
+overflow-x:auto;
+white-space:nowrap;
+}
+.nav a{
+color:var(--muted);
+text-decoration:none;
+padding:9px 12px;
+border-radius:7px;
+font-size:13px;
+}
+.nav a:hover,.nav a.active{
+background:#142c4c;
+color:var(--cyan);
+}
+.container{
+max-width:1100px;
+margin:auto;
+padding:30px 18px;
+}
 .hero{
 padding:32px 24px;
 background:linear-gradient(120deg,#103667,#101b30);
 border:1px solid var(--border);
 border-radius:17px;
 }
-h1{font-size:29px;margin:0 0 10px}
-p{color:var(--muted);line-height:1.6}
+h1{
+font-size:29px;
+margin:0 0 10px;
+}
+p{
+color:var(--muted);
+line-height:1.6;
+}
 .stats{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
@@ -50,8 +81,14 @@ border:1px solid var(--border);
 padding:20px;
 border-radius:13px;
 }
-.stat small{color:var(--muted)}
-.stat h2{font-size:27px;margin:12px 0;color:var(--cyan)}
+.stat small{
+color:var(--muted);
+}
+.stat h2{
+font-size:27px;
+margin:12px 0;
+color:var(--cyan);
+}
 .panel{
 background:var(--panel);
 border:1px solid var(--border);
@@ -67,6 +104,7 @@ border:1px solid var(--border);
 border-radius:8px;
 color:#9aabc5;
 margin:12px 0;
+font-family:Arial,sans-serif;
 }
 button{
 width:100%;
@@ -97,122 +135,145 @@ background:var(--panel);
 border:1px solid var(--border);
 padding:20px;
 border-radius:12px;
+transition:transform .2s,border-color .2s;
 }
-.step-icon{font-size:32px}
-.step h3{margin:12px 0}
+.step:hover{
+transform:translateY(-3px);
+border-color:var(--blue);
+}
+.step-icon{
+font-size:32px;
+}
+.step h3{
+margin:12px 0;
+}
 .notice{
 margin-top:25px;
 padding:17px;
 background:#111e32;
+border:1px solid var(--border);
 border-radius:10px;
 color:var(--muted);
 font-size:13px;
+line-height:1.7;
 }
-footer{text-align:center;padding:25px;color:var(--muted)}
-</style>
-</head>
-
-<body>
-
-<header>
+.history-empty{
+text-align:center;
+padding:22px;
+color:var(--muted);
+}
+footer{
+text-align:center;
+padding:25px;
+color:var(--muted);
+}
+@media(max-width:600px){
+.container{
+padding:20px 13px;
+}
+.hero{
+padding:24px 17px;
+}
+h1{
+font-size:25px;
+}
+.panel{
+padding:17px;
+}
+.stat{
+padding:17px;
+}
+}
+</style></head><body><header>
 <div class="brand">GlobalAI Tech</div>
-</header>
-
-<main class="container">
-
-<section class="hero">
-<h1>Refer & Earn</h1>
-<p>Invite friends to join GlobalAI Tech. Help more people discover AI learning, remote opportunities and our global community.</p>
-
-<div class="stats">
-
-<div class="stat">
+</header><nav class="nav">
+<a href="../index.html">Home</a>
+<a href="companies.html">Companies</a>
+<a href="jobs.html">Jobs</a>
+<a href="tasks.html">Tasks</a>
+<a href="learning.html">Learning</a>
+<a href="community.html">Community Q&A</a>
+<a href="reviews.html">Reviews</a>
+<a href="groups.html">Groups</a>
+<a href="rewards.html">Rewards</a>
+<a href="referral.html" class="active">Refer & Earn</a>
+<a href="profile.html">Profile</a>
+</nav><main class="container"><section class="hero">
+<h1>Refer & Earn</h1><p>
+Invite friends to join GlobalAI Tech. Help more people discover
+AI learning, remote opportunities and our global community.
+</p><div class="stats"><div class="stat">
 <small>Total Referrals</small>
 <h2>0</h2>
 <span class="status">Not Activated</span>
-</div>
-
-<div class="stat">
+</div><div class="stat">
 <small>Successful Referrals</small>
 <h2>0</h2>
 <span class="status">Not Activated</span>
-</div>
-
-<div class="stat">
+</div><div class="stat">
 <small>Referral Earnings</small>
 <h2>₹0</h2>
 <span class="status">Not Activated</span>
-</div>
-
-</div>
-</section>
-
-<section class="panel">
-<h2>Your Referral Link</h2>
-<p>Your personal referral link will appear here after your account is connected to the referral system.</p>
-
-<input class="ref-link"
+</div></div>
+</section><section class="panel">
+<h2>Your Referral Link</h2><p>
+Your personal referral link will appear here after your
+account is connected to the referral system.
+</p><input
+class="ref-link"
 type="text"
 value="Referral link not generated yet"
-readonly>
+readonly
+
+«»
 
 <button type="button" disabled>
 Referral Link Coming Soon
-</button>
-
-<p><span class="status">Backend Pending</span></p>
-</section>
-
-<h2 style="margin-top:32px">How Refer & Earn Works</h2>
-
-<div class="steps">
-
-<div class="step">
+</button><p>
+<span class="status">Backend Pending</span>
+</p>
+</section><h2 style="margin-top:32px">How Refer & Earn Works</h2><div class="steps"><div class="step">
 <div class="step-icon">🔗</div>
 <h3>1. Get Your Link</h3>
-<p>Receive your unique referral link from your account.</p>
-</div>
-
-<div class="step">
+<p>
+Receive your unique referral link from your account.
+</p>
+</div><div class="step">
 <div class="step-icon">👥</div>
 <h3>2. Invite Friends</h3>
-<p>Share your referral link with people who may benefit from our platform.</p>
-</div>
-
-<div class="step">
+<p>
+Share your referral link with people who may benefit
+from our platform.
+</p>
+</div><div class="step">
 <div class="step-icon">✅</div>
 <h3>3. Verify Referrals</h3>
-<p>Eligible registrations will be verified by the secure referral system.</p>
-</div>
-
-<div class="step">
+<p>
+Eligible registrations will be verified by the secure
+referral system.
+</p>
+</div><div class="step">
 <div class="step-icon">🎁</div>
 <h3>4. Earn Rewards</h3>
-<p>Eligible rewards will follow official admin-approved program rules.</p>
-</div>
-
-</div>
-
-<section class="panel">
-<h2>Referral History</h2>
-<p>Your referral activity will appear here once the backend is connected.</p>
-
-<div style="text-align:center;padding:22px;color:#9aabc5">
+<p>
+Eligible rewards will follow official admin-approved
+program rules.
+</p>
+</div></div><section class="panel">
+<h2>Referral History</h2><p>
+Your referral activity will appear here once the backend
+is connected.
+</p><div class="history-empty">
 No referral records available yet.
 </div>
-</section>
-
-<div class="notice">
-<strong>Important:</strong> Referral registration, tracking, commissions and withdrawals are currently inactive. No earnings are promised or credited at this stage. The system will be activated only after secure Supabase integration, anti-fraud checks and admin-approved referral rules.
-</div>
-
-</main>
-
-<footer>
+</section><div class="notice">
+<strong>Important:</strong>
+Referral registration, tracking, commissions and withdrawals
+are currently inactive. No earnings are promised or credited
+at this stage. The system will be activated only after secure
+Supabase integration, anti-fraud checks and admin-approved
+referral rules.
+</div></main><footer>
 © 2026 GlobalAI Tech | Global AI Community
-</footer>
-
-<script src="../assets/js/referral.js" defer></script>
-
-</body>
+</footer><script src="../assets/js/referral.js" defer></script></body>
 </html>
