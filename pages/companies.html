@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,6 +28,37 @@ header p{
   color:#91a5c2;
   font-size:13px;
   margin-top:7px;
+}
+
+/* MAIN NAVIGATION */
+.nav{
+  display:flex;
+  gap:9px;
+  padding:12px 20px;
+  background:#0b1628;
+  border-bottom:1px solid #203957;
+  overflow-x:auto;
+  white-space:nowrap;
+  scrollbar-width:thin;
+}
+
+.nav a{
+  display:inline-block;
+  text-decoration:none;
+  color:#a9bdd8;
+  background:#101f35;
+  border:1px solid #203957;
+  padding:10px 13px;
+  border-radius:8px;
+  font-size:12px;
+  flex-shrink:0;
+}
+
+.nav a:hover,
+.nav a.active{
+  background:#087ac1;
+  border-color:#36baff;
+  color:white;
 }
 
 .container{
@@ -200,6 +232,20 @@ footer{
   <h2>GlobalAI Tech</h2>
   <p>Global AI Community • Work • Learn • Grow</p>
 </header>
+
+<!-- COMMON NAVIGATION -->
+<nav class="nav">
+  <a href="../index.html">Home</a>
+  <a href="companies.html" class="active">Companies</a>
+  <a href="jobs.html">Jobs</a>
+  <a href="tasks.html">Tasks</a>
+  <a href="learning.html">Learning</a>
+  <a href="reviews.html">Reviews</a>
+  <a href="groups.html">Groups</a>
+  <a href="rewards.html">Rewards</a>
+  <a href="referral.html">Refer & Earn</a>
+  <a href="profile.html">Profile</a>
+</nav>
 
 <main class="container">
 
