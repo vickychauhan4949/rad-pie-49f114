@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070d1b">
+<title>Job Application Tracker | GlobalAI Tech</title>
+<style>
+:root{
+--bg:#070d1b;--panel:#101b30;--panel2:#14233c;
+--line:#263b5e;--text:#edf5ff;--muted:#9aacc8;
+--blue:#36a8ff;--cyan:#36e0e8;--green:#43d6a0;
+--amber:#ffc66d;--red:#ff8290;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:radial-gradient(circle at 80% -10%,#15335a,transparent 35%),var(--bg);
+color:var(--text);font:15px/1.6 Inter,system-ui,Arial,sans-serif;
+}
+button,input,select,textarea{font:inherit}
+a{color:var(--cyan);text-decoration:none}
+.wrap{max-width:1150px;margin:auto;padding:20px 15px 60px}
+.top{
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;padding:10px 0 22px;border-bottom:1px solid var(--line)
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo{
+width:40px;height:40px;border-radius:12px;
+background:linear-gradient(135deg,var(--blue),var(--cyan));
+display:grid;place-items:center;color:#061326;font-size:20px
+}
+.back{padding:9px 13px;border:1px solid var(--line);border-radius:9px}
+.hero{
+margin:22px 0;padding:25px;border:1px solid #28517d;
+border-radius:18px;background:linear-gradient(120deg,#102b4c,#101c31)
+}
+.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:1.5px}
+h1{font-size:clamp(25px,5vw,36px);margin:8px 0}
+h2{font-size:19px;margin:0 0 14px}
+h3{font-size:16px;margin:0 0 8px}
+p{color:var(--muted);margin:5px 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{
+background:var(--panel);border:1px solid var(--line);
+border-radius:14px;padding:17px;min-width:0
+}
+.stat strong{display:block;font-size:27px;color:var(--cyan)}
+.stat small{color:var(--muted)}
+.section{margin-top:20px}
+.field{margin:12px 0}
+label{display:block;margin-bottom:6px;color:#c8d9ef;font-size:13px}
+input,select,textarea{
+width:100%;padding:11px 12px;background:#091426;color:var(--text);
+border:1px solid #304664;border-radius:9px;outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+textarea{min-height:75px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.btn{
+border:0;border-radius:9px;padding:11px 16px;
+background:linear-gradient(100deg,var(--blue),var(--cyan));
+color:#061326;font-weight:800;cursor:pointer
+}
+.btn.secondary{background:#172b46;color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:#43202d;color:#ffc0c8;border:1px solid #78394b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.toolbar{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin-bottom:13px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--cyan);font-weight:700}
+td{color:#d6e3f4}
+.status{
+display:inline-block;padding:4px 9px;border-radius:20px;
+font-size:11px;background:#19334e;color:#9deaff;
+white-space:nowrap
+}
+.status.accepted{background:#123a30;color:#79e8bd}
+.status.rejected{background:#43202d;color:#ffabb5}
+.status.interview{background:#40351c;color:#ffdb8e}
+.status.waiting{background:#29294a;color:#c5bfff}
+.status.withdrawn{background:#303747;color:#c0ccdd}
+.status.assessment{background:#173b49;color:#91e9f0}
+.status.applied{background:#19334e;color:#9deaff}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+.notice{
+background:#172a40;border:1px solid var(--line);
+border-radius:10px;padding:12px;color:var(--amber);font-size:13px
+}
+.muted{font-size:12px;color:var(--muted)}
+.hidden{display:none!important}
+footer{text-align:center;color:#7187a9;font-size:12px;padding:28px 0}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){
+.formgrid,.toolbar{grid-template-columns:1fr}
+.hero{padding:19px}
+.top{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+ <div class="brand">
+  <div class="logo">G</div>
+  <div>GlobalAI Tech<br><span class="muted">Job Application Tracker</span></div>
+ </div>
+ <a class="back" href="../index.html">← Dashboard</a>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">YOUR CAREER WORKSPACE</div>
+ <h1>Job Application Tracker</h1>
+ <p>Track your remote AI job applications, interviews, assessments and follow-ups in one place.</p>
+ <div class="actions">
+  <a href="#addJob" class="btn" style="display:inline-block">+ Add Application</a>
+  <a href="#applications" class="btn secondary" style="display:inline-block">View Applications</a>
+ </div>
+</section>
+
+<section class="grid">
+ <div class="card stat">
+  <strong id="totalCount">0</strong>
+  <small>Total Applications</small>
+ </div>
+ <div class="card stat">
+  <strong id="activeCount">0</strong>
+  <small>In Progress</small>
+ </div>
+ <div class="card stat">
+  <strong id="interviewCount">0</strong>
+  <small>Interviews</small>
+ </div>
+ <div class="card stat">
+  <strong id="acceptedCount">0</strong>
+  <small>Accepted</small>
+ </div>
+</section>
+
+<section class="card section" id="addJob">
+ <h2 id="formTitle">Add New Application</h2>
+ <p>Enter the details of a job you have applied for.</p>
+
+ <form id="jobForm">
+  <div class="formgrid">
+   <div class="field">
+    <label for="company">Company Name *</label>
+    <input id="company" maxlength="100" required placeholder="Example: TELUS Digital">
+   </div>
+   <div class="field">
+    <label for="role">Job Role *</label>
+    <input id="role" maxlength="120" required placeholder="Example: AI Data Evaluator">
+   </div>
+   <div class="field">
+    <label for="applyDate">Application Date *</label>
+    <input id="applyDate" type="date" required>
+   </div>
+   <div class="field">
+    <label for="status">Application Status *</label>
+    <select id="status" required>
+     <option value="Applied">Applied</option>
+     <option value="Assessment">Assessment</option>
+     <option value="Interview">Interview</option>
+     <option value="Waiting for Response">Waiting for Response</option>
+     <option value="Accepted">Accepted</option>
+     <option value="Rejected">Rejected</option>
+     <option value="Withdrawn">Withdrawn</option>
+    </select>
+   </div>
+   <div class="field">
+    <label for="followDate">Follow-up Date</label>
+    <input id="followDate" type="date">
+   </div>
+   <div class="field">
+    <label for="interviewDate">Interview Date</label>
+    <input id="interviewDate" type="date">
+   </div>
+   <div class="field">
+    <label for="jobLink">Job / Application URL</label>
+    <input id="jobLink" type="url" maxlength="500" placeholder="https://company.com/job">
+   </div>
+   <div class="field">
+    <label for="source">Application Source</label>
+    <select id="source">
+     <option value="Company Website">Company Website</option>
+     <option value="LinkedIn">LinkedIn</option>
+     <option value="Job Board">Job Board</option>
+     <option value="Referral">Referral</option>
+     <option value="Other">Other</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="field">
+   <label for="notes">Notes / Updates</label>
+   <textarea id="notes" maxlength="2000" placeholder="Assessment details, recruiter response, next steps..."></textarea>
+  </div>
+
+  <div class="actions">
+   <button class="btn" id="saveBtn" type="submit">Save Application</button>
+   <button class="btn secondary hidden" id="cancelEdit" type="button">Cancel Edit</button>
+  </div>
+  <p id="formMessage" class="muted" aria-live="polite"></p>
+ </form>
+</section>
+
+<section class="card section" id="applications">
+ <h2>My Applications</h2>
+ <div class="toolbar">
+  <input id="searchJobs" type="search" placeholder="Search company or job role...">
+  <select id="filterStatus">
+   <option value="">All Statuses</option>
+   <option>Applied</option>
+   <option>Assessment</option>
+   <option>Interview</option>
+   <option>Waiting for Response</option>
+   <option>Accepted</option>
+   <option>Rejected</option>
+   <option>Withdrawn</option>
+  </select>
+ </div>
+ <div class="tablewrap">
+  <table>
+   <thead>
+    <tr>
+     <th>Company / Role</th>
+     <th>Applied Date</th>
+     <th>Status</th>
+     <th>Follow-up</th>
+     <th>Actions</th>
+    </tr>
+   </thead>
+   <tbody id="jobList"></tbody>
+  </table>
+ </div>
+ <div id="emptyState" class="empty">
+  <h3>No applications yet</h3>
+  <p>Add your first job application using the form above.</p>
+ </div>
+</section>
+
+<section class="card section">
+ <h2>Upcoming Follow-ups</h2>
+ <div id="followupList" class="empty">No upcoming follow-ups.</div>
+</section>
+
+<div class="notice section">
+ Your tracker currently saves data only in this browser on this device. It is not yet synced with your GlobalAI Tech account or Supabase. Avoid entering passwords, OTPs, confidential employer information or sensitive documents.
+</div>
+
+<footer>© 2026 GlobalAI Tech. All rights reserved.</footer>
+</div>
+
+<script src="../assets/js/job-tracker.js" defer></script>
+</body>
+</html>
