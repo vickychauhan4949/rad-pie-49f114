@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1b">
+<title>Talent Passport | GlobalAI Tech</title>
+<style>
+:root{
+--bg:#070d1b;--panel:#101b30;--panel2:#14233c;
+--line:#263b5e;--text:#edf5ff;--muted:#9aacc8;
+--blue:#36a8ff;--cyan:#36e0e8;--green:#43d6a0;
+--amber:#ffc66d;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:radial-gradient(circle at 80% -10%,#15335a,transparent 35%),var(--bg);
+color:var(--text);font:15px/1.6 Inter,system-ui,Arial,sans-serif;
+}
+a{color:var(--cyan);text-decoration:none}
+button,input,textarea,select{font:inherit}
+.wrap{max-width:1100px;margin:auto;padding:20px 16px 60px}
+.top{
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;padding:10px 0 22px;border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo{
+width:40px;height:40px;border-radius:12px;
+background:linear-gradient(135deg,var(--blue),var(--cyan));
+display:grid;place-items:center;color:#061326;font-size:20px;
+}
+.back{padding:9px 13px;border:1px solid var(--line);border-radius:9px}
+.hero{
+margin:22px 0;padding:27px;border:1px solid #28517d;
+border-radius:18px;background:linear-gradient(120deg,#102b4c,#101c31);
+}
+.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:1.5px}
+h1{font-size:clamp(26px,5vw,38px);margin:8px 0}
+h2{font-size:20px;margin:0 0 15px}
+h3{font-size:16px;margin:0 0 8px}
+p{margin:5px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{
+background:var(--panel);border:1px solid var(--line);
+border-radius:14px;padding:19px;min-width:0;
+}
+.full{grid-column:1/-1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{
+background:var(--panel2);border:1px solid var(--line);
+border-radius:12px;padding:14px;text-align:center;
+}
+.stat strong{display:block;font-size:22px;color:var(--cyan)}
+.stat small{color:var(--muted)}
+.tag{
+display:inline-block;background:#173654;color:#8deaff;
+border:1px solid #28517d;border-radius:20px;
+padding:4px 10px;font-size:11px;margin:4px 3px 0 0;
+}
+.status{
+padding:12px;border-radius:10px;
+background:#172a40;border:1px solid var(--line);
+color:var(--amber);font-size:13px;
+}
+.field{margin:13px 0}
+label{display:block;margin-bottom:6px;font-size:13px;color:#c8d9ef}
+input,textarea,select{
+width:100%;padding:11px 12px;background:#091426;
+color:var(--text);border:1px solid #304664;
+border-radius:9px;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+textarea{min-height:95px;resize:vertical}
+.btn{
+padding:11px 17px;border:0;border-radius:9px;
+background:linear-gradient(100deg,var(--blue),var(--cyan));
+color:#061326;font-weight:800;
+}
+.btn.secondary{background:#172b46;color:var(--text);border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.muted{color:var(--muted);font-size:13px}
+.progress{
+height:9px;background:#263b5e;border-radius:20px;
+overflow:hidden;margin:10px 0;
+}
+.progress span{display:block;width:0;height:100%;background:var(--cyan)}
+footer{text-align:center;color:#7187a9;font-size:12px;padding:25px 0}
+@media(max-width:650px){
+.grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.stats{grid-template-columns:1fr 1fr}
+.hero{padding:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+ <div class="brand">
+  <div class="logo">G</div>
+  <div>GlobalAI Tech<br><span class="muted">Talent Passport</span></div>
+ </div>
+ <a class="back" href="../index.html">← Dashboard</a>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">GLOBAL AI TALENT NETWORK</div>
+ <h1>Your Professional Talent Passport</h1>
+ <p>Build your professional identity, showcase your AI skills and prepare for verified project opportunities worldwide.</p>
+ <div class="actions">
+  <a class="btn" href="#profileForm">Complete Your Profile</a>
+  <a class="btn secondary" href="#verification">Verification Status</a>
+ </div>
+</section>
+
+<div class="stats">
+ <div class="stat"><strong id="skillCount">0</strong><small>Skills Added</small></div>
+ <div class="stat"><strong id="experienceValue">—</strong><small>Experience</small></div>
+ <div class="stat"><strong id="passportStatus">Pending</strong><small>Passport Status</small></div>
+</div>
+
+<div class="grid">
+
+<section class="card full">
+ <h2>Professional Identity</h2>
+ <p>Your professional information and career introduction.</p>
+ <div id="profilePreview" class="status">
+  Complete your profile to create your Talent Passport preview.
+ </div>
+</section>
+
+<section class="card">
+ <h2>Verified Skills</h2>
+ <p>Showcase the AI skills you have learned.</p>
+ <div id="skillPreview"><span class="muted">No skills added yet.</span></div>
+</section>
+
+<section class="card">
+ <h2>Experience & Portfolio</h2>
+ <p>Add your work experience and portfolio links.</p>
+ <div id="portfolioPreview" class="muted">Portfolio information not added yet.</div>
+</section>
+
+<section class="card full" id="verification">
+ <h2>Trainer Qualification & Verification</h2>
+ <div class="status">
+  Trainer verification is not automatic. Members must complete the official skill assessment and receive admin approval.
+ </div>
+ <div class="stats">
+  <div class="stat"><strong>75/100</strong><small>Minimum qualifying score</small></div>
+  <div class="stat"><strong>6 Months</strong><small>Reassessment cycle</small></div>
+  <div class="stat"><strong>Admin</strong><small>Final approval</small></div>
+ </div>
+ <h3>Verification Journey</h3>
+ <p>1. Register and complete your profile.</p>
+ <p>2. Learn and prepare your AI skills.</p>
+ <p>3. Take the official skill assessment.</p>
+ <p>4. Score 75 or above to become eligible for trainer verification.</p>
+ <p>5. Admin reviews your eligibility and relevant skills.</p>
+ <p>6. Maintain active status through reassessment every six months.</p>
+ <div class="progress"><span></span></div>
+ <p class="muted">Your official assessment result will appear here after the assessment system is connected.</p>
+</section>
+
+<section class="card full">
+ <h2>GlobalAI Trust Score</h2>
+ <div class="stat">
+  <strong id="trustScore">Not Available</strong>
+  <small>Official score pending verified data</small>
+ </div>
+ <p class="muted">The Trust Score will be calculated using verified skills, approved work quality, professional activity and reliable records. It cannot be self-assigned.</p>
+</section>
+
+<section class="card full" id="profileForm">
+ <h2>Build Your Talent Passport</h2>
+ <p>Enter your professional information below.</p>
+
+ <form id="talentForm">
+  <div class="field">
+   <label for="fullName">Full Name</label>
+   <input id="fullName" maxlength="100" placeholder="Your full name" required>
+  </div>
+
+  <div class="field">
+   <label for="headline">Professional Headline</label>
+   <input id="headline" maxlength="150" placeholder="AI Trainer | AI Evaluator | Data Annotator">
+  </div>
+
+  <div class="field">
+   <label for="country">Country</label>
+   <input id="country" maxlength="80" placeholder="Your country">
+  </div>
+
+  <div class="field">
+   <label for="experience">Experience</label>
+   <select id="experience">
+    <option value="">Select experience</option>
+    <option>Beginner</option>
+    <option>Less than 1 year</option>
+    <option>1–2 years</option>
+    <option>3–5 years</option>
+    <option>5+ years</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label for="skills">AI Skills (comma separated)</label>
+   <textarea id="skills" placeholder="Data Annotation, Prompt Engineering, AI Evaluation..."></textarea>
+  </div>
+
+  <div class="field">
+   <label for="about">Professional Introduction</label>
+   <textarea id="about" maxlength="1000" placeholder="Describe your skills, interests and professional experience..."></textarea>
+  </div>
+
+  <div class="field">
+   <label for="portfolio">Portfolio URL (optional)</label>
+   <input id="portfolio" type="url" placeholder="https://example.com">
+  </div>
+
+  <div class="field">
+   <label for="linkedin">LinkedIn URL (optional)</label>
+   <input id="linkedin" type="url" placeholder="https://linkedin.com/in/your-profile">
+  </div>
+
+  <div class="actions">
+   <button class="btn" type="submit">Save Profile Preview</button>
+   <button class="btn secondary" type="reset">Clear Form</button>
+  </div>
+  <p id="formMessage" class="muted" aria-live="polite"></p>
+ </form>
+ <p class="muted">Preview only: this version does not publish your information or save it to Supabase. Cloud profile integration will be added after checking the existing database schema and RLS policies.</p>
+</section>
+
+</div>
+
+<footer>© 2026 GlobalAI Tech. All rights reserved.</footer>
+</div>
+
+<script src="../assets/js/talent.js" defer></script>
+</body>
+</html>
