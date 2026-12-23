@@ -1,17 +1,23 @@
 
 "use strict";
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const $ = (id) => document.getElementById(id);
 
-  const STORAGE_KEY = "globalai_job_tracker_v1";
+  // GlobalAI Tech Supabase configuration
+  const SUPABASE_URL = "https://pbfwnpuckpbhenpljzne.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_U2G9ApbLXybOgBI8ukqcQA_ClurfdzX";
+
+  const TABLE = "job_tracker_entries";
 
   const form = $("jobForm");
   const jobList = $("jobList");
 
+  let sb = null;
+  let currentUser = null;
   let applications = [];
   let editingId = null;
-  let storageAvailable = true;
+  let isSaving = false;
 
   const today = new Date();
   const localToday = [
@@ -28,58 +34,15 @@ document.addEventListener("DOMContentLoaded", () => {
       success ? "#43d6a0" : "#ff8290";
   }
 
-  function createId() {
-    if (window.crypto && crypto.randomUUID) {
-      return crypto.randomUUID();
-    }
-
-    return "job-" + Date.now() + "-" +
-      Math.random().toString(36).slice(2);
-  }
-
-  function loadApplications() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-
-      if (!saved) return [];
-
-      const parsed = JSON.parse(saved);
-
-      if (!Array.isArray(parsed)) return [];
-
-      return parsed.filter(item =>
-        item &&
-        typeof item.id === "string" &&
-        typeof item.company === "string" &&
-        typeof item.role === "string"
-      );
-    } catch (error) {
-      console.error("Tracker loading error:", error);
-      storageAvailable = false;
-      showMessage("Could not load saved data from this browser.");
-      return [];
-    }
-  }
-
-  function saveApplications() {
-    try {
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(applications)
-      );
-
-      storageAvailable = true;
-      return true;
-    } catch (error) {
-      console.error("Tracker saving error:", error);
-      storageAvailable = false;
-
-      showMessage(
-        "Browser storage is unavailable. Your changes may not be saved."
-      );
-
-      return false;
-    }
+  function setFormEnabled(enabled) {
+    form.querySelectorAll("input,select,textarea,button")
+      .forEach(element => {
+        if (element.id === "cancelEdit") {
+          element.disabled = !enabled;
+        } else {
+          element.disabled = !enabled;
+        }
+      });
   }
 
   function safeUrl(value) {
@@ -87,11 +50,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       const url = new URL(value);
-
-      return (
-        url.protocol === "https:" ||
-        url.protocol === "http:"
-      );
+      return url.protocol === "https:" ||
+             url.protocol === "http:";
     } catch {
       return false;
     }
@@ -130,6 +90,40 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${parts[2]}/${parts[1]}/${parts[0]}`;
   }
 
+  // Convert Supabase database record to frontend format
+  function fromDatabase(row) {
+    return {
+      id: row.id,
+      company: row.company_name,
+      role: row.job_role,
+      applyDate: row.application_date,
+      status: row.application_status,
+      followDate: row.followup_date || "",
+      interviewDate: row.interview_date || "",
+      jobLink: row.job_url || "",
+      source: row.application_source || "Company Website",
+      notes: row.notes || "",
+      createdAt: row.created_at,
+      updatedAt: row.updated_at
+    };
+  }
+
+  // Convert frontend form data to database columns
+  function toDatabase(data) {
+    return {
+      company_name: data.company,
+      job_role: data.role,
+      application_date: data.applyDate,
+      application_status: data.status,
+      followup_date: data.followDate || null,
+      interview_date: data.interviewDate || null,
+      job_url: data.jobLink || null,
+      application_source: data.source,
+      notes: data.notes || null,
+      updated_at: new Date().toISOString()
+    };
+  }
+
   function updateStats() {
     $("totalCount").textContent = applications.length;
 
@@ -151,13 +145,53 @@ document.addEventListener("DOMContentLoaded", () => {
     $("acceptedCount").textContent = accepted;
   }
 
+  function renderFollowups() {
+    const container = $("followupList");
+    container.replaceChildren();
+
+    const upcoming = applications
+      .filter(item =>
+        item.followDate &&
+        item.followDate >= localToday &&
+        !["Accepted", "Rejected", "Withdrawn"].includes(item.status)
+      )
+      .sort((a, b) =>
+        a.followDate.localeCompare(b.followDate)
+      );
+
+    if (!upcoming.length) {
+      container.textContent = "No upcoming follow-ups.";
+      return;
+    }
+
+    upcoming.forEach(item => {
+      const line = makeElement("div", "card");
+      line.style.marginBottom = "9px";
+
+      const title = makeElement(
+        "strong", "", item.company + " — " + item.role
+      );
+
+      const date = makeElement(
+        "p", "muted",
+        "Follow-up: " + formatDate(item.followDate)
+      );
+
+      const status = makeElement(
+        "span",
+        "status " + getStatusClass(item.status),
+        item.status
+      );
+
+      line.append(title, date, status);
+      container.appendChild(line);
+    });
+  }
+
   function renderApplications() {
     jobList.replaceChildren();
 
-    const search = $("searchJobs").value
-      .trim()
-      .toLowerCase();
-
+    const search = $("searchJobs").value.trim().toLowerCase();
     const filter = $("filterStatus").value;
 
     const filtered = applications.filter(item => {
@@ -240,46 +274,33 @@ document.addEventListener("DOMContentLoaded", () => {
     updateStats();
   }
 
-  function renderFollowups() {
-    const container = $("followupList");
-    container.replaceChildren();
-
-    const upcoming = applications
-      .filter(item =>
-        item.followDate &&
-        item.followDate >= localToday &&
-        !["Accepted", "Rejected", "Withdrawn"].includes(item.status)
-      )
-      .sort((a, b) =>
-        a.followDate.localeCompare(b.followDate)
-      );
-
-    if (!upcoming.length) {
-      container.textContent = "No upcoming follow-ups.";
+  // Fetch only the signed-in user's applications
+  async function loadApplications() {
+    if (!currentUser) {
+      applications = [];
+      renderApplications();
       return;
     }
 
-    upcoming.forEach(item => {
-      const line = makeElement("div", "card");
-      line.style.marginBottom = "9px";
+    showMessage("Loading your applications...", true);
 
-      const title = makeElement(
-        "strong", "", item.company + " — " + item.role
-      );
+    const { data, error } = await sb
+      .from(TABLE)
+      .select("*")
+      .eq("user_id", currentUser.id)
+      .order("application_date", { ascending: false });
 
-      const date = makeElement(
-        "p", "muted", "Follow-up: " + formatDate(item.followDate)
-      );
+    if (error) {
+      console.error("Job Tracker load error:", error);
+      showMessage("Could not load applications: " + error.message);
+      return;
+    }
 
-      const status = makeElement(
-        "span",
-        "status " + getStatusClass(item.status),
-        item.status
-      );
+    applications = (data || []).map(fromDatabase);
 
-      line.append(title, date, status);
-      container.appendChild(line);
-    });
+    renderApplications();
+
+    showMessage("Applications loaded from Supabase.", true);
   }
 
   function resetForm() {
@@ -323,32 +344,44 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function deleteApplication(id) {
+  async function deleteApplication(id) {
     const item = applications.find(entry => entry.id === id);
 
-    if (!item) return;
+    if (!item || !currentUser) return;
 
     if (!confirm(
       "Delete the application for " + item.company + "?"
     )) return;
 
-    const previous = applications;
-    applications = applications.filter(entry => entry.id !== id);
+    const { error } = await sb
+      .from(TABLE)
+      .delete()
+      .eq("id", id)
+      .eq("user_id", currentUser.id);
 
-    if (!saveApplications()) {
-      applications = previous;
-      renderApplications();
+    if (error) {
+      console.error("Delete error:", error);
+      showMessage("Delete failed: " + error.message);
       return;
     }
 
     if (editingId === id) resetForm();
 
     showMessage("Application deleted successfully.", true);
-    renderApplications();
+
+    await loadApplications();
   }
 
-  form.addEventListener("submit", event => {
+  // Save or update application in Supabase
+  form.addEventListener("submit", async event => {
     event.preventDefault();
+
+    if (!currentUser) {
+      showMessage("Please login before saving an application.");
+      return;
+    }
+
+    if (isSaving) return;
 
     const company = $("company").value.trim();
     const role = $("role").value.trim();
@@ -374,41 +407,62 @@ document.addEventListener("DOMContentLoaded", () => {
       interviewDate: $("interviewDate").value,
       jobLink,
       source: $("source").value,
-      notes: $("notes").value.trim(),
-      updatedAt: new Date().toISOString()
+      notes: $("notes").value.trim()
     };
 
-    const previous = applications;
+    isSaving = true;
+    $("saveBtn").disabled = true;
+    showMessage("Saving application to Supabase...", true);
 
-    if (editingId) {
-      applications = applications.map(item =>
-        item.id === editingId
-          ? { ...item, ...data }
-          : item
+    try {
+      let error;
+
+      if (editingId) {
+        const result = await sb
+          .from(TABLE)
+          .update(toDatabase(data))
+          .eq("id", editingId)
+          .eq("user_id", currentUser.id)
+          .select("id");
+
+        error = result.error;
+
+        if (!error && (!result.data || result.data.length === 0)) {
+          throw new Error("Record not found or update not permitted.");
+        }
+      } else {
+        const result = await sb
+          .from(TABLE)
+          .insert({
+            ...toDatabase(data),
+            user_id: currentUser.id
+          });
+
+        error = result.error;
+      }
+
+      if (error) throw error;
+
+      const wasEditing = !!editingId;
+
+      resetForm();
+
+      showMessage(
+        wasEditing
+          ? "Application updated successfully in Supabase."
+          : "Application saved successfully in Supabase.",
+        true
       );
-    } else {
-      applications.push({
-        id: createId(),
-        ...data,
-        createdAt: new Date().toISOString()
-      });
+
+      await loadApplications();
+
+    } catch (error) {
+      console.error("Save error:", error);
+      showMessage("Could not save application: " + error.message);
+    } finally {
+      isSaving = false;
+      $("saveBtn").disabled = false;
     }
-
-    if (!saveApplications()) {
-      applications = previous;
-      renderApplications();
-      return;
-    }
-
-    showMessage(
-      editingId
-        ? "Application updated successfully."
-        : "New application saved successfully.",
-      true
-    );
-
-    resetForm();
-    renderApplications();
   });
 
   jobList.addEventListener("click", event => {
@@ -440,11 +494,69 @@ document.addEventListener("DOMContentLoaded", () => {
     "change", renderApplications
   );
 
-  applications = loadApplications();
+  // Handle login and logout
+  async function handleAuthChange(user) {
+    const newUserId = user?.id || null;
+    const oldUserId = currentUser?.id || null;
 
-  renderApplications();
+    currentUser = user || null;
 
-  if (storageAvailable) {
-    showMessage("Your Job Tracker is ready.", true);
+    if (!currentUser) {
+      applications = [];
+      resetForm();
+      renderApplications();
+      setFormEnabled(false);
+
+      showMessage("Please login to use your Job Tracker.");
+      return;
+    }
+
+    setFormEnabled(true);
+
+    if (newUserId !== oldUserId) {
+      resetForm();
+      applications = [];
+    }
+
+    await loadApplications();
+  }
+
+  // Check Supabase library
+  if (!window.supabase) {
+    setFormEnabled(false);
+    showMessage("Supabase library failed to load. Refresh the page.");
+    return;
+  }
+
+  // Create Supabase client
+  sb = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  setFormEnabled(false);
+  showMessage("Checking your GlobalAI Tech login...");
+
+  // Listen for login/logout changes
+  sb.auth.onAuthStateChange((event, session) => {
+    setTimeout(() => {
+      handleAuthChange(session?.user || null);
+    }, 0);
+  });
+
+  // Restore existing login session
+  try {
+    const { data, error } = await sb.auth.getUser();
+
+    if (error && error.name !== "AuthSessionMissingError") {
+      throw error;
+    }
+
+    await handleAuthChange(data?.user || null);
+
+  } catch (error) {
+    console.error("Authentication error:", error);
+    setFormEnabled(false);
+    showMessage("Login verification failed: " + error.message);
   }
 });
